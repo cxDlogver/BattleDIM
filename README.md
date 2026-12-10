@@ -7,7 +7,7 @@
 | 入口 | 研究内容和产物 |
 | --- | --- |
 | [datasets/](datasets/) | L-Town 管网模型、2018–2019 基准观测、泄漏真值、无漏及有漏仿真情景和情景生成。保留 LeakDB、LeakG3PD 外部基准。 |
-| [leak_detection/](leak_detection/) | RFLOMA 检测方法、分析 Notebook、年度压力特征、在线检测指标、消融和模型迁移。[检测文档与论文](leak_detection/documentation/README.md) |
+| [leak_detection/](leak_detection/) | RFLOMA 检测方法、分析 Notebook、年度压力特征、在线检测指标、消融和模型迁移。[检测文档与论文](<leak_detection/documentation/泄漏检测研究与RFLOMA论文索引.md>) |
 | [leak_localization/](leak_localization/) | 以 SARLL 为主的并发泄漏定位。阶段输入含管段簇、簇级灵敏度和情景压力差，阶段输出含定位明细、λ 扫描与汇总。 |
 | [experimental_results/](experimental_results/) | 两阶段共同使用的 2018 无漏基线、灵敏度矩阵、AB/C 水泵模型、多漏缓存，及 RFLOMA 向原定位评估提供的告警与压力特征。 |
 | [documentation/](documentation/) | [课题总览与开题](documentation/study_overview/)、[定位研究](documentation/leak_localization/)、[相关工作](documentation/related_work/)和[复现维护](documentation/reproducibility/)。 |
