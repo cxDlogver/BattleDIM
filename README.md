@@ -7,12 +7,14 @@
 | 入口 | 研究内容和产物 |
 | --- | --- |
 | [datasets/](datasets/) | L-Town 管网模型、2018–2019 基准观测、泄漏真值、无漏及有漏仿真情景和情景生成。保留 LeakDB、LeakG3PD 外部基准。 |
-| [leak_detection/](leak_detection/) | RFLOMA 检测方法、分析 Notebook、年度压力特征、在线检测指标、消融和模型迁移。[检测文档与论文](<leak_detection/documentation/泄漏检测研究与RFLOMA论文索引.md>) |
+| [leak_detection/](leak_detection/) | RFLOMA 检测方法、分析 Notebook、年度压力特征、在线检测指标、消融和模型迁移。[RFLOMA 复现与数据清单](documentation/reproducibility/RFLOMA复现与数据清单.md) · [方法与论文（本地）](leak_detection/documentation/RFLOMA方法与实验梳理.md) |
 | [leak_localization/](leak_localization/) | 以 SARLL 为主的并发泄漏定位。阶段输入含管段簇、簇级灵敏度和情景压力差，阶段输出含定位明细、λ 扫描与汇总。 |
 | [experimental_results/](experimental_results/) | 两阶段共同使用的 2018 无漏基线、灵敏度矩阵、AB/C 水泵模型、多漏缓存，及 RFLOMA 向原定位评估提供的告警与压力特征。 |
 | [documentation/](documentation/) | [课题总览与开题](documentation/study_overview/)、[定位研究](documentation/leak_localization/)、[相关工作](documentation/related_work/)和[复现维护](documentation/reproducibility/)。 |
 
 RFLOMA 的识别结果包含检测时刻和对应的传感器压力，原定位评估按这些时刻计算管段概率和泄漏重心。SARLL 使用多漏仿真情景、共享灵敏度矩阵和簇映射独立评估。
+
+各阶段的代码和活跃 Notebook 统一放在 `methods/` 中，早期脚本、Notebook 与原型放在同阶段的 `methods/history/`。RFLOMA 当前论文源稿和冻结投稿包在 `leak_detection/documentation/manuscript/asce_jwrpm/`，早期论文和草稿在 `leak_detection/documentation/history/`。
 
 ## 运行与复现
 
@@ -20,15 +22,15 @@ RFLOMA 的识别结果包含检测时刻和对应的传感器压力，原定位�
 
 ~~~powershell
 python -m pip install -e .
-python -m wdn_ld.simulation.single_leak --pipe p100
-python -m wdn_ld.rfloma.experiment --help
-python -m wdn_ld.sarll.experiment --help
-python -m wdn_ld.sarll.report
+python -m wdn_ld --help
+python -m wdn_ld run all
 ~~~
 
-- `python -m wdn_ld.rfloma.experiment 2019` 执行 2019 基准实验。RFLOMA 的识别结果包写到 `experimental_results/runs/<run_id>/detection_to_localization/`，定位明细写到 `leak_localization/analysis_outputs/`，在线检测指标写到 `leak_detection/analysis_outputs/`。
-- `python -m wdn_ld.sarll.experiment --lambda 0.05 --min-leaks 1` 对一档 λ 评估 1–5 漏情景。报告默认读取 `leak_localization/analysis_outputs/historical/sarll/`，指定新运行时可传入 `--input leak_localization/analysis_outputs/runs/<run_id>/sarll`。
-- 单管仿真默认导出配置传感器的压力。`--type abrupt` 选择突发场景，`--full-nodes` 导出全节点压力。新情景存放在 `datasets/l_town/simulated_scenarios/runs/<run_id>/`。
+- `python -m wdn_ld prepare` 拼接归档年度压力特征与真值。`python -m wdn_ld dhfc` 从年度仿真和泵模型重算压力特征并拼接输入。
+- `python -m wdn_ld sfli baseline` 生成 AB/C 识别包。`python -m wdn_ld localization-evaluation baseline` 读取同一运行编号的告警压力，输出定位明细和检测评分。用 `2019`、`transfer` 或 `all` 切换实验。
+- `python -m wdn_ld ablation` 运行主稿四组消融。`python -m wdn_ld report --from-localization` 可从历史定位明细重建评分。`report --run` 汇总当前运行的评分。
+- `python -m wdn_ld simulate --pipe p100 --type abrupt` 生成突发单管场景。`--full-nodes` 导出全节点压力。新情景存放在 `datasets/l_town/simulated_scenarios/runs/<run_id>/`。
+- `python -m wdn_ld sarll --lambda 0.05 --min-leaks 1` 对一档 λ 评估 1–5 漏情景。`python -m wdn_ld sarll-report` 汇总历史结果，传入 `--input leak_localization/analysis_outputs/runs/<run_id>/sarll` 可指定新运行。
 
 `WDN_RUN_ID` 默认为 `local`。在 PowerShell 执行 `$env:WDN_RUN_ID = "ltown-2019-reproduction"` 可将同一实验的阶段文件和共享文件归到相同运行编号。`WDN_RUN_ROOT` 可将这套运行目录结构写到另一个位置。`WDN_DATA_ROOT` 可指向同结构的外部 `datasets/`，其中应有 `l_town/network_models`、`l_town/benchmark_observations` 与 `l_town/simulated_scenarios`。相对路径以仓库根解析。
 

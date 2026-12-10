@@ -5,8 +5,9 @@ import pandas as pd
 import multiprocessing
 from wdn_ld.paths import DETECTION, output_directory, prepared_input
 from deap import base, creator, tools, algorithms
-from wdn_ld.detection import Main, init_fis_params, leak_2018_data, leak_2019_data
-from wdn_ld.model import DMA_AB_sensors, DMA_C_sensors
+from wdn_ld.data_preprocessing.benchmark import DMA_C_sensors, leak_2018_data, leak_2019_data
+from wdn_ld.rfloma.diagnostics import ConcurrentLeakDiagnostic
+from wdn_ld.sequential_fuzzy_leakage_identification.fuzzy_inference import init_fis_params
 from multiprocessing import Pool
 
 # ======================
@@ -72,14 +73,14 @@ def fitness_function(individual):
     fis_params = init_fis_params(dma)
     fis_params.update(zip(param_keys, individual))
     try:
-        detector_2018 = Main(
+        detector_2018 = ConcurrentLeakDiagnostic(
             year=2018,
             select_sensors=global_select_sensors,
             fix_pressure=global_fix_pressure_2018,
             fis_params=fis_params,
             leak_data=leak_2018_data,
         )
-        detector_2019 = Main(
+        detector_2019 = ConcurrentLeakDiagnostic(
             year=2019,
             select_sensors=global_select_sensors,
             fix_pressure=global_fix_pressure_2019,

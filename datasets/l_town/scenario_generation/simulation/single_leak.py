@@ -269,12 +269,12 @@ class Leak_Generatior:
             print('Results empty.')
             return -1
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description="Generate single-leak L-Town scenarios.")
     parser.add_argument("--pipe", action="append", required=True, help="Pipe ID. Repeat for multiple pipes.")
     parser.add_argument("--type", choices=("incipient", "abrupt"), default="incipient")
     parser.add_argument("--full-nodes", action="store_true", help="Export pressure for all junctions.")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     scenario = f"full_node_{args.type}" if args.full_nodes else "single_leak"
     generator = Leak_Generatior(simulation_output(scenario), args.full_nodes)
     for pipe in args.pipe:

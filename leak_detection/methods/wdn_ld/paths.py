@@ -61,6 +61,26 @@ LOCALIZATION_INPUTS = {
     "pipe_values_fuzzy.pickle": "historical_estimates",
 }
 GROUND_TRUTH = {"2018_leak_demand.csv", "2019_leak_demand.csv"}
+DETECTION_INPUTS = {
+    **{
+        f"{stem}{suffix}.pickle": "pressure_features"
+        for stem in ("pressure", "fix_pressure", "real_pressure", "real_fix_pressure")
+        for suffix in ("", "_2018", "_2019")
+    },
+    **{
+        f"{stem}_{year}.pickle": "annual_simulation_cache"
+        for stem in ("leak_dataset", "no_leak_dataset", "real_dataset", "real_no_dataset")
+        for year in (2018, 2019)
+    },
+    "leak_demands.csv": "evaluation_inputs",
+    "sensor_sort.pickle": "evaluation_inputs",
+    "PUMP_DMA_AB.pickle": "pump_response_calibration",
+    "PUMP_DMA_C.pickle": "pump_response_calibration",
+    "pressure_reset.pickle": "hydraulic_validation",
+    "pump_response_trials": "hydraulic_validation",
+    "pumps_diff_Q.csv": "hydraulic_validation",
+    "sensors_diff_P.csv": "hydraulic_validation",
+}
 
 
 def _relative(*parts):
@@ -94,9 +114,17 @@ def _run(directory):
     return path
 
 
-def _read(directory, filename):
-    local = _isolated_path(_run(directory), filename)
-    return local if local.exists() else _isolated_path(_historical(directory), filename)
+def _read(directory, filename, legacy=None):
+    roots = (_run(directory), _historical(directory))
+    if legacy is not None:
+        for root in roots:
+            for candidate in (filename, legacy):
+                path = _isolated_path(root, candidate)
+                if path.exists():
+                    return path
+        return _isolated_path(roots[-1], filename)
+    local = _isolated_path(roots[0], filename)
+    return local if local.exists() else _isolated_path(roots[-1], filename)
 
 
 def _write(directory, filename):
@@ -135,6 +163,8 @@ def _prepared_artifact(filename):
             _stage_directory(LOCALIZATION, "analysis_inputs"),
             _relative(LOCALIZATION_INPUTS[name.name], name),
         )
+    if name.parts and name.parts[0] in DETECTION_INPUTS:
+        name = _relative(DETECTION_INPUTS[name.parts[0]], name)
     return _stage_directory(DETECTION, "analysis_inputs"), name
 
 
@@ -143,7 +173,8 @@ def prepared_input(filename):
     if name.name in GROUND_TRUTH:
         return _isolated_path(OBSERVATIONS, "leakage_ground_truth", name)
     directory, artifact = _prepared_artifact(name)
-    return _read(directory, artifact)
+    legacy = name if directory == _stage_directory(DETECTION, "analysis_inputs") and name != artifact else None
+    return _read(directory, artifact, legacy=legacy)
 
 
 def prepared_output(filename):
@@ -154,6 +185,10 @@ def prepared_output(filename):
 
 def handoff_input(filename):
     return _read(_relative(SHARED), _relative("detection_to_localization", filename))
+
+
+def handoff_run_input(filename):
+    return _isolated_path(_run(_relative(SHARED)), "detection_to_localization", filename)
 
 
 def handoff_output(filename):

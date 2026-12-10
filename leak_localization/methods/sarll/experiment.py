@@ -1,4 +1,28 @@
-from wdn_ld.detection import *
+
+import numpy as np
+import os
+import pandas as pd
+import pickle
+import wntr
+from pathlib import Path
+from wdn_ld.data_preprocessing.benchmark import DMA_AB_sensors, DMA_C_sensors
+from wdn_ld.localization_evaluation.geometry import get_coordinate
+from wdn_ld.localization_evaluation.scoring import (
+    calculate_economic_value,
+    generate_detection_correction,
+)
+from wdn_ld.localization_evaluation.sparse_inversion import (
+    compute_leakage_center,
+    leak_probability_cluster,
+)
+from wdn_ld.paths import (
+    LOCALIZATION,
+    NETWORKS,
+    output_directory,
+    prepared_input,
+    prepared_output,
+    simulation_input,
+)
 
 def read_multiple_leak_pressures():
     if os.path.exists(prepared_input("multiple_leak_pressures.pickle")):
@@ -357,13 +381,13 @@ def simulate(params, pipe_coords):
     print("[INFO] CSV 导出全部完成")
 
 
-def main():
+def main(argv=None):
     import argparse
 
     parser = argparse.ArgumentParser(description="Run the SARLL leakage sweep.")
     parser.add_argument("--lambda", dest="lasso_lambda", type=float, default=0.05)
     parser.add_argument("--min-leaks", type=int, choices=range(1, 6), default=3)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     global RESULT_PATH, pipe_cluster_df, cluster_sens_df, sensor_sort
     global multiple_leak_pressures, multiple_leak_demands
     lambda_ = args.lasso_lambda
@@ -376,7 +400,7 @@ def main():
 
     multiple_leak_pressures, multiple_leak_demands = read_multiple_leak_pressures()
 
-    wn = wntr.network.WaterNetworkModel(f"{DATA_PATH}/L-TOWN_v2_Model.inp")
+    wn = wntr.network.WaterNetworkModel(f"{NETWORKS}/L-TOWN_v2_Model.inp")
     pipe_coords = get_coordinate(wn)
 
     params = {

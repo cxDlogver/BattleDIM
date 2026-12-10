@@ -1,8 +1,9 @@
+
+from wdn_ld.localization_evaluation.sparse_inversion import solve_sparse_weights_scaled
 import numpy as np
 import pandas as pd
 from typing import Dict, Any, Tuple
 from sklearn.preprocessing import StandardScaler
-from wdn_ld.detection import *
 
 class TwoStageLeakLocator:
     """

@@ -187,12 +187,12 @@ def write_csv(rows: list[dict], report_csv: Path) -> None:
             )
 
 
-def main() -> None:
+def main(argv=None) -> None:
     import argparse
 
     parser = argparse.ArgumentParser(description="Summarize SARLL threshold and lambda results.")
     parser.add_argument("--input", type=Path, default=historical_outputs(LOCALIZATION, "sarll"))
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     rows = load_rows(args.input)
     if not rows:
         raise SystemExit("No summary_all_thresholds.csv files were found.")

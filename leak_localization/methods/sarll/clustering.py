@@ -1,3 +1,8 @@
+
+import pickle
+import wntr
+from wdn_ld.localization_evaluation.geometry import get_coordinate
+from wdn_ld.paths import NETWORKS, prepared_input, prepared_output
 import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
@@ -555,10 +560,9 @@ class PipeClusterer:
         return self.metrics
 
 if __name__ == "__main__":
-    from wdn_ld.detection import *
 
     # from cluser import PipeClusterer
-    wn = wntr.network.WaterNetworkModel(f"{DATA_PATH}/L-TOWN_v2_Model.inp")
+    wn = wntr.network.WaterNetworkModel(f"{NETWORKS}/L-TOWN_v2_Model.inp")
     pipe_coords = get_coordinate(wn)
 
     with open(prepared_input("Sensitivity_Matrix.pickle"), "rb") as f:
@@ -1197,11 +1201,11 @@ if __name__ == "__main__":
 # # =======================
 # if __name__ == "__main__":
 #     import pickle
-#     from wdn_ld.detection import DATA_PATH, File_PATH, get_coordinate
+#     from wdn_ld.localization_evaluation.geometry import NETWORKS, OBSERVATIONS, get_coordinate
 #     import wntr
 #
 #     # 1. 加载管网与坐标
-#     wn = wntr.network.WaterNetworkModel(f"{DATA_PATH}/L-TOWN_v2_Model.inp")
+#     wn = wntr.network.WaterNetworkModel(f"{NETWORKS}/L-TOWN_v2_Model.inp")
 #     pipe_coords = get_coordinate(wn)  # index=pipe_id, columns=[x, y]
 #
 #     # 2. 加载敏感度矩阵（传感器 × 管段）
