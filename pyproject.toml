@@ -27,6 +27,16 @@ notebooks = ["ipykernel", "jupyterlab", "statsmodels"]
 
 [tool.setuptools]
 py-modules = ["detection", "model"]
+packages = [
+    "wdn_ld",
+    "wdn_ld.rfloma",
+    "wdn_ld.simulation",
+    "wdn_ld.sarll",
+    "wdn_ld.sarll.prototypes",
+    "Experiment",
+]
 
-[tool.setuptools.packages.find]
-include = ["wdn_ld*", "Experiment"]
+[tool.setuptools.package-dir]
+"" = "leak_detection/methods"
+"wdn_ld.simulation" = "datasets/l_town/scenario_generation/simulation"
+"wdn_ld.sarll" = "leak_localization/methods/sarll"
