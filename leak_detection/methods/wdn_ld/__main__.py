@@ -9,6 +9,7 @@ from wdn_ld.rfloma.cases import CASES
 
 DELEGATED_STAGES = {
     "report": ("wdn_ld.rfloma.report", "Rebuild RFLOMA scores and comparison tables."),
+    "generate-annual": ("wdn_ld.simulation.generate_annual", "Generate annual L-Town hydraulic scenarios."),
     "simulate": ("wdn_ld.simulation.single_leak", "Generate L-Town single-leak scenarios."),
     "sarll": ("wdn_ld.sarll.experiment", "Run the SARLL concurrent localization experiment."),
     "sarll-report": ("wdn_ld.sarll.report", "Rebuild the SARLL localization report."),

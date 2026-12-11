@@ -61,6 +61,8 @@
 
 ## 如何还原
 
+如需从 INP 重新生成八组年度原始水力观测，先执行 `python -m wdn_ld generate-annual --all --dry-run` 检查输入，再执行 `python -m wdn_ld generate-annual --all`。使用新的 `WDN_RUN_ID`，之后以相同编号执行 `dhfc`。新生成数据是按现行配置仿真的结果，并非已经验证与历史缓存数值一致，也不替代基准观测或泄漏真值。[年度生成说明](../../datasets/l_town/scenario_generation/simulation/README.md)
+
 在仓库根安装 `python -m pip install -e .`。随后可以在其他目录运行。`WDN_RUN_ID`用于关联不同阶段，建议重算和历史结果重建各用一个编号。
 
 ~~~powershell

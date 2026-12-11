@@ -1,337 +1,214 @@
 # -*- coding: utf-8 -*-
-"""
-Dataset Generator
-Copyright: (C) 2019, KIOS Research Center of Excellence
-"""
-import pandas as pd
-import numpy as np
-import wntr
-import pickle
-import os
-import sys
-import yaml
-import shutil
-import time
+"""Configured WNTR hydraulic simulation (annual or short-term).
 
-from wdn_ld.paths import CONFIG_ROOT, network_path, simulation_output
+Based on the Dataset Generator, Copyright (C) 2019, KIOS Research Center
+of Excellence. Preserve the historical PDD leakage equations and XLSX schema.
+"""
+
+import hashlib
+import json
+import tempfile
 from math import sqrt
+from pathlib import Path
 
-def run(filename):
-    # Read input arguments from yalm file
-    try:
-        with open(CONFIG_ROOT / filename, 'r') as f:
-            leak_pipes = yaml.safe_load(f)
-    except:
-        print('"dataset_configuration" file not found.')
-        sys.exit()
+import numpy as np
+import pandas as pd
+import wntr
+import yaml
 
-    start_time = leak_pipes['times']['StartTime']
-    end_time = leak_pipes['times']['EndTime']
-    leakages = leak_pipes['leakages']
-    leakages = leakages[1:]
-    number_of_leaks = len(leakages)
-    inp_file = str(network_path(leak_pipes['Network']['filename']))
-    print(f'Run input file: "{inp_file}"')
-    results_folder = str(simulation_output("annual_dma_461")) + "/"
-
-    # pressure_sensors = leak_pipes['pressure_sensors']
-
-    def get_sensors(leak_pipes, field):
-        sensors = []
-        [sensors.append(str(sens)) for sens in leak_pipes[field]]
-        return sensors
-
-    # flow_sensors = get_sensors(leak_pipes, 'flow_sensors')
-    pressure_sensors = get_sensors(leak_pipes, 'pressure_sensors')
-    amrs = get_sensors(leak_pipes, 'amrs')
-    flow_sensors = get_sensors(leak_pipes, 'flow_sensors')
-    level_sensors = get_sensors(leak_pipes, 'level_sensors')
-
-    # demand-driven (DD) or pressure dependent demand (PDD)
-    Mode_Simulation = 'PDD'  # 'PDD'#'PDD'
-
-    class LeakDatasetCreator:
-        def __init__(self):
-
-            # Create Results folder
-            self.create_folder(results_folder)
-
-            # self.scenario_num = 1
-            # self.unc_range = np.arange(0, 0.25, 0.05)
-
-            # Load EPANET network file
-            self.wn = wntr.network.WaterNetworkModel(inp_file)
-
-            for name, node in self.wn.junctions():
-                node.required_pressure = 25
-                # print(node.nominal_pressure)
-                # print(node.minimum_pressure)
-
-            # self.inp = os.path.basename(self.wn.name)[0:-4]
-            # Get the name of input file
-            # self.net_name = f'{results_folder}{self.inp}'
-
-            # Get time step
-            self.time_step = round(self.wn.options.time.hydraulic_timestep)
-            # Create time_stamp
-            self.time_stamp = pd.date_range(start_time, end_time, freq=str(self.time_step / 60) + "min")
-
-            # Simulation duration in steps
-            self.wn.options.time.duration = (len(self.time_stamp) - 1) * 300  # 5min step
-            self.TIMESTEPS = int(self.wn.options.time.duration / self.wn.options.time.hydraulic_timestep)
-
-        def create_csv_file(self, values, time_stamp, columnname, pathname):
-            file = pd.DataFrame(values)
-            file['time_stamp'] = time_stamp
-            file = file.set_index(['time_stamp'])
-            file.columns.values[0] = columnname
-            file.to_csv(pathname)
-            del file, time_stamp, values
-
-        def create_folder(self, _path_):
-
-            try:
-                if os.path.exists(_path_):
-                    shutil.rmtree(_path_)
-                os.makedirs(_path_)
-            except Exception as error:
-                pass
-
-        def dataset_generator(self):
-            # Path of EPANET Input File
-            print(f"Dataset Generator run...")
-
-            # Initialize parameters for the leak
-            leak_node = {}
-            leak_diameter = {}
-            leak_area = {}
-            leak_type = {}
-            leak_starts = {}
-            leak_ends = {}
-            leak_peak_time = {}
-            leak_param = {}
-
-            for leak_i in range(0, number_of_leaks):
-                # Split pipe and add a leak node
-                # leakages: pipeID, startTime, endTime, leakDiameter, leakType (abrupt, incipient)
-                leakage_line = leakages[leak_i].split(',')
-
-                # Start time of leak
-                ST = self.time_stamp.get_loc(leakage_line[1])
-
-                # End Time of leak
-                ET = self.time_stamp.get_loc(leakage_line[2])
-
-                # Get leak type
-                leak_type[leak_i] = leakage_line[4]
-
-                # Split pipe to add a leak
-                pipe_id = self.wn.get_link(leakage_line[0])
-                node_leak = f'{pipe_id}_leaknode'
-                self.wn = wntr.morph.split_pipe(self.wn, pipe_id, f'{pipe_id}_Bleak', node_leak)
-                leak_node[leak_i] = self.wn.get_node(self.wn.node_name_list[self.wn.node_name_list.index(node_leak)])
-
-                if 'incipient' in leak_type[leak_i]:
-                    # END TIME
-                    ET = ET + 1
-                    PT = self.time_stamp.get_loc(leakage_line[5]) + 1
-
-                    # Leak diameter as max magnitude for incipient
-                    required_pressure = 100
-                    leak_diameter[leak_i] = float(leakage_line[3])
-                    leak_area[leak_i] = 3.14159 * (leak_diameter[leak_i] / 2) ** 2
-
-                    # incipient
-                    leak_param[leak_i] = 'demand'
-                    increment_leak_diameter = leak_diameter[leak_i] / (PT - ST)
-                    increment_leak_diameter = np.arange(increment_leak_diameter, leak_diameter[leak_i],
-                                                        increment_leak_diameter)
-                    increment_leak_area = 0.75 * sqrt(2 / 1000) * 990.27 * 3.14159 * (increment_leak_diameter / 2) ** 2
-                    leak_magnitude = 0.75 * sqrt(2 / 1000) * 990.27 * leak_area[leak_i]
-                    pattern_array = [0] * (ST) + increment_leak_area.tolist() + [leak_magnitude] * (ET - PT + 1) + [
-                        0] * (self.TIMESTEPS - ET)
-
-                    # basedemand
-                    leak_node[leak_i].demand_timeseries_list[0]._base = 1
-                    pattern_name = f'{str(leak_node[leak_i])}'
-                    self.wn.add_pattern(pattern_name, pattern_array)
-                    leak_node[leak_i].demand_timeseries_list[0].pattern_name = pattern_name
-                    leak_node[leak_i].required_pressure = required_pressure
-                    leak_node[leak_i].minimum_pressure = 0
-
-                    # save times of leak
-                    leak_starts[leak_i] = self.time_stamp[ST]
-                    leak_starts[leak_i] = leak_starts[leak_i]._date_repr + ' ' + leak_starts[leak_i]._time_repr
-                    leak_ends[leak_i] = self.time_stamp[ET - 1]
-                    leak_ends[leak_i] = leak_ends[leak_i]._date_repr + ' ' + leak_ends[leak_i]._time_repr
-                    leak_peak_time[leak_i] = self.time_stamp[PT - 1]._date_repr + ' ' + self.time_stamp[
-                        PT - 1]._time_repr
-
-                else:
-                    leak_param[leak_i] = 'leak_demand'
-                    PT = ST
-                    leak_diameter[leak_i] = float(leakage_line[3])
-                    leak_area[leak_i] = 3.14159 * (leak_diameter[leak_i] / 2) ** 2
-
-                    leak_node[leak_i]._leak_end_control_name = str(leak_i) + 'end'
-                    leak_node[leak_i]._leak_start_control_name = str(leak_i) + 'start'
-
-                    leak_node[leak_i].add_leak(self.wn, discharge_coeff=0.75,
-                                               area=leak_area[leak_i],
-                                               start_time=ST * self.time_step,
-                                               end_time=(ET + 1) * self.time_step)
-
-                    leak_starts[leak_i] = self.time_stamp[ST]
-                    leak_starts[leak_i] = leak_starts[leak_i]._date_repr + ' ' + leak_starts[leak_i]._time_repr
-                    leak_ends[leak_i] = self.time_stamp[ET]
-                    leak_ends[leak_i] = leak_ends[leak_i]._date_repr + ' ' + leak_ends[leak_i]._time_repr
-                    leak_peak_time[leak_i] = self.time_stamp[PT]._date_repr + ' ' + self.time_stamp[PT]._time_repr
-
-            # Save/Write input file with new settings
-            leakages_folder = f'{results_folder}Leakages'
-            self.create_folder(leakages_folder)
-            # self.wn.write_inpfile(f'{leakages_folder}\\{self.inp}_with_leaknodes.inp')
-
-            # Save the water network model to a file before using it in a simulation
-            with open(os.path.join(results_folder, 'network-state.pickle'), 'wb') as f:
-                pickle.dump(self.wn, f)
-
-            # Run wntr simulator
-            self.wn.options.hydraulic.demand_model = Mode_Simulation
-            sim = wntr.sim.WNTRSimulator(self.wn)
-            results = sim.run_sim()
-            if results.node["pressure"].empty:
-                print("Negative pressures.")
-                return -1
-
-                # Create leak XLS files
-            decimal_size = 2
-            if results:
-                # Create CSV files
-                for leak_i in range(0, number_of_leaks):
-                    if 'leaknode' in str(leak_node[leak_i]):
-                        NODEID = str(leak_node[leak_i]).split('_')[0]
-                    totals_info = {'Description': ['Leak Pipe', 'Leak Area', 'Leak Diameter', 'Leak Type', 'Leak Start',
-                                                   'Leak End', 'Peak Time'],
-                                   'Value': [NODEID, str(leak_area[leak_i]), str(leak_diameter[leak_i]),
-                                             leak_type[leak_i],
-                                             str(leak_starts[leak_i]), str(leak_ends[leak_i]),
-                                             str(leak_peak_time[leak_i])]}
-
-                    leaks = results.node[leak_param[leak_i]][str(leak_node[leak_i])].values
-                    # Convert m^3/s (wntr default units) to m^3/h
-                    # https://wntr.readthedocs.io/en/latest/units.html#epanet-unit-conventions
-                    leaks = [elem * 3600 for elem in leaks]
-                    leaks = [round(elem, decimal_size) for elem in leaks]
-                    leaks = leaks[:len(self.time_stamp)]
-
-                    total_Leaks = {'Timestamp': self.time_stamp}
-                    total_Leaks[NODEID] = leaks
-                    # self.create_csv_file(leaks, self.time_stamp, 'Description', f'{leakages_folder}\\Leak_{str(leak_node[leak_i])}_demand.csv')
-                    df1 = pd.DataFrame(totals_info)
-                    df2 = pd.DataFrame(total_Leaks)
-                    file_path = f'{leakages_folder}\\Leak_{NODEID}.xlsx'
-
-                    # 使用 with 语句来确保自动关闭
-                    with pd.ExcelWriter(file_path, engine='xlsxwriter') as writer:
-                        df1.to_excel(writer, sheet_name='Info', index=False)
-                        df2.to_excel(writer, sheet_name='Demand (m3_h)', index=False)
-                        # 不需要手动调用 save 或 close，with 块结束时会自动保存并关闭
-
-                # Create xlsx file with Measurements
-                total_pressures = {'Timestamp': self.time_stamp}
-                total_demands = {'Timestamp': self.time_stamp}
-                total_flows = {'Timestamp': self.time_stamp}
-                total_levels = {'Timestamp': self.time_stamp}
-                total_leak_demand = {'Timestamp': self.time_stamp}
-                for j in range(0, self.wn.num_nodes):
-                    node_id = self.wn.node_name_list[j]
-                    if node_id in pressure_sensors:
-                        pres = results.node['pressure'][node_id]
-                        pres = pres[:len(self.time_stamp)]
-                        pres = [round(elem, decimal_size) for elem in pres]
-                        total_pressures[node_id] = pres
-
-                    if node_id in amrs:
-                        dem = results.node['demand'][node_id]
-                        dem = dem[:len(self.time_stamp)]
-                        dem = [elem * 3600 * 1000 for elem in dem]  # CMH / L/s
-                        dem = [round(elem, decimal_size) for elem in dem]  # CMH / L/s
-                        total_demands[node_id] = dem
-
-                    if node_id in level_sensors:
-                        level_pres = results.node['pressure'][node_id]
-                        level_pres = level_pres[:len(self.time_stamp)]
-                        level_pres = [round(elem, decimal_size) for elem in level_pres]
-                        total_levels[node_id] = level_pres
-
-                for leak_i in range(0, number_of_leaks):
-                    if 'leaknode' in str(leak_node[leak_i]):
-                        if 'incipient' in leak_type[leak_i]:
-                            node_id = str(leak_node[leak_i])
-                            leak_demand = results.node['demand'][node_id]
-                            leak_demand = leak_demand[:len(self.time_stamp)]
-                            leak_demand = [elem * 3600 * 1000 for elem in leak_demand]  # CMH / L/s
-                            leak_demand = [round(elem, decimal_size) for elem in leak_demand]  # CMH / L/s
-                            total_leak_demand[node_id] = leak_demand
-                        else:
-                            node_id = str(leak_node[leak_i])
-                            leak_demand = results.node['leak_demand'][node_id]
-                            leak_demand = leak_demand[:len(self.time_stamp)]
-                            leak_demand = [elem * 3600 * 1000 for elem in leak_demand]  # CMH / L/s
-                            leak_demand = [round(elem, decimal_size) for elem in leak_demand]  # CMH / L/s
-                            total_leak_demand[node_id] = leak_demand
-
-                for j in range(0, self.wn.num_links):
-                    link_id = self.wn.link_name_list[j]
-
-                    if link_id not in flow_sensors:
-                        continue
-                    flows = results.link['flowrate'][link_id]
-                    flows = [elem * 3600 for elem in flows]
-                    flows = [round(elem, decimal_size) for elem in flows]
-                    flows = flows[:len(self.time_stamp)]
-                    total_flows[link_id] = flows
-
-                # Create a Pandas dataframe from the data.
-                df1 = pd.DataFrame(total_pressures)
-                df2 = pd.DataFrame(total_demands)
-                df3 = pd.DataFrame(total_flows)
-                df4 = pd.DataFrame(total_levels)
-                df5 = pd.DataFrame(total_leak_demand)
-                # Create a Pandas Excel writer using XlsxWriter as the engine.
-                writer = pd.ExcelWriter(f'{results_folder}Measurements.xlsx', engine='xlsxwriter')
-
-                # Convert the dataframe to an XlsxWriter Excel object.
-                # Pressures (m), Demands (m^3/h), Flows (m^3/h), Levels (m)
-                df1.to_excel(writer, sheet_name='Pressures (m)', index=False)
-                df2.to_excel(writer, sheet_name='Demands (L_h)', index=False)
-                df3.to_excel(writer, sheet_name='Flows (m3_h)', index=False)
-                df4.to_excel(writer, sheet_name='Levels (m)', index=False)
-                df5.to_excel(writer, sheet_name='LeakDemands (L_h)', index=False)
-
-                # Close the Pandas Excel writer and output the Excel file.
-                writer.close()
-
-                os.remove(os.path.join(results_folder, 'network-state.pickle'))
-            else:
-                print('Results empty.')
-                return -1
-
-    # Call leak dataset creator
-    L = LeakDatasetCreator()
-    # Create scenario one-by-one
-    L.dataset_generator()
-
-    # results = wntr.sim.WNTRSimulator(L.wn).run_sim()
-    # results.node['pressure'].to_csv('pressure_2018_2.csv')
-
-if __name__ == '__main__':
-    filenames = ["dataset_configuration2.yalm"]
-    # Create tic / toc
+from wdn_ld.paths import CONFIG_ROOT, network_path, simulation_run_path
 
 
-    for filename in filenames:
-        t = time.time()
-        run(filename)
-        print(f'Elapsed time is {str(time.time() - t)} seconds.')
+def load_config(filename):
+    with (CONFIG_ROOT / filename).open(encoding="utf-8") as stream:
+        return yaml.safe_load(stream)
+
+
+def configured_events(config):
+    # Historical YAML files have a null list entry on the comment/header line.
+    return [entry for entry in (config.get("leakages") or []) if entry is not None]
+
+
+def _digest(path):
+    with path.open("rb") as stream:
+        return hashlib.sha256(stream.read()).hexdigest()
+
+
+def _event_rows(config, timestamps):
+    events = []
+    seen = set()
+    for entry in configured_events(config):
+        pipe, start, end, diameter, kind, peak = (
+            part.strip() for part in entry.split(",")
+        )
+        st, et, pt = (
+            timestamps.get_loc(pd.Timestamp(value)) for value in (start, end, peak)
+        )
+        diameter = float(diameter)
+        if (pipe in seen or kind not in ("incipient", "abrupt")
+                or not np.isfinite(diameter) or diameter <= 0
+                or not st <= pt <= et or (kind == "abrupt" and pt != st)):
+            raise ValueError(f"Invalid or duplicate leakage event: {entry}")
+        seen.add(pipe)
+        events.append((pipe, st, et, diameter, kind, pt))
+    return events
+
+
+def _incipient_pattern(count, start, end, peak, diameter):
+    """Inclusive end; diameter increases linearly, discharge scales by area."""
+    pattern = np.zeros(count, dtype=float)
+    # A leak whose peak equals its start is already at full strength.
+    ramp = np.arange(1, peak - start + 2, dtype=float) / (peak - start + 1)
+    coefficient = 0.75 * sqrt(2 / 1000) * 990.27 * 3.14159
+    pattern[start:peak + 1] = coefficient * (diameter * ramp / 2) ** 2
+    pattern[peak + 1:end + 1] = coefficient * (diameter / 2) ** 2
+    return pattern
+
+
+def _table(frame, columns, timestamps, scale=1):
+    # Preserve the configured network's order (as in the original generator).
+    # Reject missing or incomplete data instead of silently truncating a year.
+    selected = frame.loc[:, columns].mul(scale).round(2).reset_index(drop=True)
+    if len(selected) != len(timestamps) or selected.isna().any().any():
+        raise RuntimeError("Incomplete hydraulic measurement table.")
+    selected.insert(0, "Timestamp", timestamps)
+    return selected
+
+
+def run(filename, *, scenario=None, network=None, leakage=None, full_nodes=False):
+    """Simulate a YAML configuration and publish a complete scenario atomically.
+
+    network is an optional INP filename override; leakage=False clears events.
+    Without an override, use the configured model and leakage events.
+    Never replace an existing scenario; select a different WDN_RUN_ID instead.
+    """
+    config = load_config(filename)
+    if network is not None:
+        config["Network"]["filename"] = network
+    if leakage is False:
+        config["leakages"] = []
+    elif leakage is True and not configured_events(config):
+        raise ValueError("A leakage scenario needs at least one event.")
+
+    inp = network_path(config["Network"]["filename"])
+    output = simulation_run_path(scenario or Path(filename).stem)
+    if output.exists():
+        raise FileExistsError(f"Scenario already exists: {output}; use a new WDN_RUN_ID.")
+    if not inp.is_file():
+        raise FileNotFoundError(f"Missing network model: {inp}")
+
+    wn = wntr.network.WaterNetworkModel(str(inp))
+    for _, node in wn.junctions():
+        node.required_pressure = 25
+    step = int(wn.options.time.hydraulic_timestep)
+    if step <= 0 or wn.options.time.report_timestep != step or wn.options.time.pattern_timestep != step:
+        raise ValueError("Hydraulic, report and pattern timesteps must agree.")
+    if wn.options.time.report_start != 0:
+        raise ValueError("Report start must be zero.")
+    start, end = (pd.Timestamp(config["times"][key]) for key in ("StartTime", "EndTime"))
+    if end < start or (end - start).total_seconds() % step:
+        raise ValueError("Invalid simulation time range or timestep alignment.")
+    timestamps = pd.date_range(start, end, freq=pd.Timedelta(seconds=step))
+    wn.options.time.duration = (len(timestamps) - 1) * step
+    wn.options.hydraulic.demand_model = "PDD"
+
+    # Select sensors before adding leak nodes, including original junctions only.
+    def sensors(field, available):
+        requested = set(str(value) for value in config[field])
+        missing = requested.difference(available)
+        if missing:
+            raise ValueError(f"Unknown {field}: {sorted(missing)}")
+        return [name for name in available if name in requested]
+
+    pressure = sensors("pressure_sensors", wn.node_name_list)
+    if full_nodes:
+        pressure = list(wn.junction_name_list)
+    demand = sensors("amrs", wn.node_name_list)
+    levels = sensors("level_sensors", wn.node_name_list)
+    flows = sensors("flow_sensors", wn.link_name_list)
+
+    events = _event_rows(config, timestamps)
+    records = []
+    for pipe, st, et, diameter, kind, pt in events:
+        node_name = f"{pipe}_leaknode"
+        wn = wntr.morph.split_pipe(wn, pipe, f"{pipe}_Bleak", node_name)
+        node = wn.get_node(node_name)
+        area = 3.14159 * (diameter / 2) ** 2
+        if kind == "incipient":
+            pattern = _incipient_pattern(len(timestamps), st, et, pt, diameter)
+            wn.add_pattern(node_name, pattern)
+            node.demand_timeseries_list[0].base_value = 1
+            node.demand_timeseries_list[0].pattern_name = node_name
+            node.required_pressure = 100
+            node.minimum_pressure = 0
+            key = "demand"
+        else:
+            node.add_leak(wn, discharge_coeff=0.75, area=area,
+                          start_time=st * step, end_time=(et + 1) * step)
+            key = "leak_demand"
+        records.append((pipe, node_name, key, area, diameter, kind, st, et, pt))
+
+    print(f"Simulating {inp.name}: {start} to {end}, {len(events)} events -> {output}")
+    results = wntr.sim.WNTRSimulator(wn).run_sim(convergence_error=True)
+    expected = np.arange(len(timestamps)) * step
+    if not np.array_equal(results.node["pressure"].index.to_numpy(), expected):
+        raise RuntimeError("Simulation did not return the complete expected timeline.")
+
+    tables = {
+        "Pressures (m)": _table(results.node["pressure"], pressure, timestamps),
+        "Demands (L_h)": _table(results.node["demand"], demand, timestamps, 3600000),
+        "Flows (m3_h)": _table(results.link["flowrate"], flows, timestamps, 3600),
+        "Levels (m)": _table(results.node["pressure"], levels, timestamps),
+    }
+    leak_table = pd.DataFrame({"Timestamp": timestamps})
+    for _, node_name, key, *_ in records:
+        leak_table[node_name] = _table(
+            results.node[key], [node_name], timestamps, 3600000
+        )[node_name]
+    tables["LeakDemands (L_h)"] = leak_table
+
+    # Write in an adjacent temporary directory; incomplete runs are not inputs.
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".annual-", dir=output.parent) as temp:
+        staging = Path(temp) / "scenario"
+        staging.mkdir()
+        leakages_dir = staging / "Leakages"
+        leakages_dir.mkdir()
+        for pipe, node_name, key, area, diameter, kind, st, et, pt in records:
+            info = pd.DataFrame({
+                "Description": ["Leak Pipe", "Leak Area", "Leak Diameter", "Leak Type",
+                                "Leak Start", "Leak End", "Peak Time"],
+                "Value": [pipe, str(area), str(diameter), kind, str(timestamps[st]),
+                          str(timestamps[et]), str(timestamps[pt])],
+            })
+            series = _table(results.node[key], [node_name], timestamps, 3600)
+            with pd.ExcelWriter(leakages_dir / f"Leak_{pipe}.xlsx", engine="xlsxwriter") as writer:
+                info.to_excel(writer, sheet_name="Info", index=False)
+                series.rename(columns={node_name: pipe}).to_excel(
+                    writer, sheet_name="Demand (m3_h)", index=False)
+        with pd.ExcelWriter(staging / "Measurements.xlsx", engine="xlsxwriter") as writer:
+            for name, table in tables.items():
+                table.to_excel(writer, sheet_name=name, index=False)
+        with (staging / "configuration.yalm").open("w", encoding="utf-8") as stream:
+            yaml.safe_dump(config, stream, sort_keys=False, allow_unicode=True)
+        manifest = {
+            "network": inp.name, "network_sha256": _digest(inp),
+            "source_configuration": str(filename),
+            "start": str(start), "end": str(end), "step_seconds": step,
+            "samples": len(timestamps), "leak_events": len(events),
+            "full_nodes": full_nodes, "demand_model": "PDD",
+            "wntr_version": wntr.__version__,
+            "configuration_sha256": _digest(staging / "configuration.yalm"),
+            "measurements_sha256": _digest(staging / "Measurements.xlsx"),
+        }
+        (staging / "manifest.json").write_text(
+            json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        if output.exists():
+            raise FileExistsError(f"Scenario already exists: {output}")
+        staging.rename(output)
+    return output
+
+
+if __name__ == "__main__":
+    from wdn_ld.simulation.generate_annual import main
+    main()

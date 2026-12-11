@@ -33,6 +33,7 @@ python -m wdn_ld run all
 - `python -m wdn_ld prepare` 拼接归档年度压力特征与真值。`python -m wdn_ld dhfc` 从年度仿真和泵模型重算压力特征并拼接输入。
 - `python -m wdn_ld sfli baseline` 生成 AB/C 识别包。`python -m wdn_ld localization-evaluation baseline` 读取同一运行编号的告警压力，输出定位明细和检测评分。用 `2019`、`transfer` 或 `all` 切换实验。
 - `python -m wdn_ld ablation` 运行主稿四组消融。`python -m wdn_ld report --from-localization` 可从历史定位明细重建评分。`report --run` 汇总当前运行的评分。
+- `python -m wdn_ld generate-annual --all` 从两份年度泄漏配置和 Model/Real INP 生成八组年度水力数据。可用 `--dry-run` 查看计划；使用独立的 `WDN_RUN_ID`，不覆盖历史数据。详见[年度数据生成](datasets/l_town/scenario_generation/simulation/README.md)。
 - `python -m wdn_ld simulate --pipe p100 --type abrupt` 生成突发单管场景。`--full-nodes` 导出全节点压力。新情景存放在 `datasets/l_town/simulated_scenarios/runs/<run_id>/`。
 - `python -m wdn_ld sarll --lambda 0.05 --min-leaks 1` 对一档 λ 评估 1–5 漏情景。`python -m wdn_ld sarll-report` 汇总历史结果，传入 `--input leak_localization/analysis_outputs/runs/<run_id>/sarll` 可指定新运行。
 

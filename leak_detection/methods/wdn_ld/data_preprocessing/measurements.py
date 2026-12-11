@@ -3,7 +3,8 @@
 import os
 import pandas as pd
 import pickle
-from wdn_ld.paths import prepared_input, prepared_output
+from pathlib import Path
+from wdn_ld.paths import prepared_input, prepared_output, simulation_run_path
 
 
 def read_dataset(dir="", filename=None):
@@ -14,11 +15,18 @@ def read_dataset(dir="", filename=None):
     :return: pandas DataFrame，表示读取的数据集
     """
     pickle_file = prepared_input(f"{filename}.pickle")
-    if os.path.exists(pickle_file):
+    workbook = Path(dir) / filename / "Measurements.xlsx"
+    active_workbook = simulation_run_path(filename) / "Measurements.xlsx"
+    # Explicit fresh simulation takes precedence over an unrelated historical cache.
+    if active_workbook.is_file() and workbook.resolve() == active_workbook.resolve():
+        dataset = pd.read_excel(workbook, sheet_name=None)
+        with open(prepared_output(f'{filename}.pickle'), 'wb') as f:
+            pickle.dump(dataset, f)
+    elif os.path.exists(pickle_file):
         with open(pickle_file, 'rb') as f:
             dataset = pickle.load(f)
     else:
-        dataset = pd.read_excel(f"{dir}/{filename}/Measurements.xlsx", sheet_name=None)
+        dataset = pd.read_excel(workbook, sheet_name=None)
         with open(prepared_output(f'{filename}.pickle'), 'wb') as f:
             pickle.dump(dataset, f)
     return dataset
