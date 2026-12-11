@@ -2,7 +2,7 @@ Comments:
   - Configuration file for HISTORICAL and EVALUATION DATASET
 
 Network:
-  filename: L-TOWN_v2_Model.inp
+  filename: L-TOWN_v2_Model_PumpAuto.inp
 
 times:
   EndTime: 2018-01-13 23:45

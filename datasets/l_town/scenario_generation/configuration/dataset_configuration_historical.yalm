@@ -2,7 +2,7 @@ Comments:
   - Configuration file for HISTORICAL DATASET
 
 Network:
-# filename: L-TOWN_v2_Model.inp
+# filename: L-TOWN_v2_Model_PumpAuto.inp
   filename: L-TOWN_v2_Real.inp
 
 times:

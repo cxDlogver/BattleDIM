@@ -562,7 +562,7 @@ class PipeClusterer:
 if __name__ == "__main__":
 
     # from cluser import PipeClusterer
-    wn = wntr.network.WaterNetworkModel(f"{NETWORKS}/L-TOWN_v2_Model.inp")
+    wn = wntr.network.WaterNetworkModel(f"{NETWORKS}/L-TOWN_v2_Model_PumpAuto.inp")
     pipe_coords = get_coordinate(wn)
 
     with open(prepared_input("Sensitivity_Matrix.pickle"), "rb") as f:
@@ -1205,7 +1205,7 @@ if __name__ == "__main__":
 #     import wntr
 #
 #     # 1. 加载管网与坐标
-#     wn = wntr.network.WaterNetworkModel(f"{NETWORKS}/L-TOWN_v2_Model.inp")
+#     wn = wntr.network.WaterNetworkModel(f"{NETWORKS}/L-TOWN_v2_Model_PumpAuto.inp")
 #     pipe_coords = get_coordinate(wn)  # index=pipe_id, columns=[x, y]
 #
 #     # 2. 加载敏感度矩阵（传感器 × 管段）

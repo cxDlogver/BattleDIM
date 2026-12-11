@@ -400,7 +400,7 @@ def main(argv=None):
 
     multiple_leak_pressures, multiple_leak_demands = read_multiple_leak_pressures()
 
-    wn = wntr.network.WaterNetworkModel(f"{NETWORKS}/L-TOWN_v2_Model.inp")
+    wn = wntr.network.WaterNetworkModel(f"{NETWORKS}/L-TOWN_v2_Model_PumpAuto.inp")
     pipe_coords = get_coordinate(wn)
 
     params = {

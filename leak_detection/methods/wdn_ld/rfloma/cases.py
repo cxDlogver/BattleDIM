@@ -16,7 +16,7 @@ class ExperimentCase:
 
     @property
     def model_path(self):
-        name = "Real" if self.real_network else "Model"
+        name = "Real" if self.real_network else "Model_PumpAuto"
         return network_path(f"L-TOWN_v2_{name}.inp")
 
     @property
