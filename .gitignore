@@ -11,7 +11,7 @@ __pycache__/
 /datasets/l_town/simulated_scenarios/
 /datasets/l_town/scenario_generation/history/programs/
 /datasets/l_town/network_models/*
-!/datasets/l_town/network_models/L-TOWN_v2_Model_PumpAuto.inp
+!/datasets/l_town/network_models/L-TOWN_v2_Model.inp
 !/datasets/l_town/network_models/L-TOWN_v2_Model_PumpOff.inp
 /leak_detection/analysis_inputs/
 /leak_detection/analysis_outputs/

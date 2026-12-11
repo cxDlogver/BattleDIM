@@ -89,7 +89,7 @@ def RFLOMA():
     with open(prepared_input("fix_pressure.pickle"), 'rb') as f:
         fix_pressure = pickle.load(f)
 
-    inp_file = os.path.join(DATA_PATH, "L-TOWN_v2_Model_PumpAuto.inp")
+    inp_file = os.path.join(DATA_PATH, "L-TOWN_v2_Model.inp")
 
     DMA = 'AB'
     run_experiment(DMA, fix_pressure, inp_file, leak_data)
@@ -161,7 +161,7 @@ def NO_Correction():
     with open(prepared_input("pressure.pickle"), 'rb') as f:
         fix_pressure = pickle.load(f)
 
-    inp_file = os.path.join(DATA_PATH, "L-TOWN_v2_Model_PumpAuto.inp")
+    inp_file = os.path.join(DATA_PATH, "L-TOWN_v2_Model.inp")
 
     DMA = 'AB'
     run_experiment(DMA, fix_pressure, inp_file, leak_data,
@@ -321,7 +321,7 @@ def NO_Removal():
     with open(prepared_input("fix_pressure.pickle"), 'rb') as f:
         fix_pressure = pickle.load(f)
 
-    inp_file = os.path.join(DATA_PATH, "L-TOWN_v2_Model_PumpAuto.inp")
+    inp_file = os.path.join(DATA_PATH, "L-TOWN_v2_Model.inp")
 
 
 
@@ -399,7 +399,7 @@ def NO_FIS():
     with open(prepared_input("fix_pressure.pickle"), 'rb') as f:
         fix_pressure = pickle.load(f)
 
-    inp_file = os.path.join(DATA_PATH, "L-TOWN_v2_Model_PumpAuto.inp")
+    inp_file = os.path.join(DATA_PATH, "L-TOWN_v2_Model.inp")
 
     def run_no_FIS(fix_pressure, fis_param, sensors=None):
         day_pressure = fix_pressure.resample('D').mean()
@@ -622,7 +622,7 @@ def NO_State():
     with open(prepared_input("fix_pressure.pickle"), 'rb') as f:
         fix_pressure = pickle.load(f)
 
-    inp_file = os.path.join(DATA_PATH, "L-TOWN_v2_Model_PumpAuto.inp")
+    inp_file = os.path.join(DATA_PATH, "L-TOWN_v2_Model.inp")
 
     def run_no_state(fix_pressure, fis_param, sensors=None):
         """

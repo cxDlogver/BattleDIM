@@ -14,7 +14,7 @@ conf_path = SARLL_CONFIG
 # 导入管网配置
 with open(conf_path, "r") as f:
     wn_config = yaml.safe_load(f)
-inp_file = f"{NETWORKS}/L-TOWN_v2_Model_PumpAuto.inp"
+inp_file = f"{NETWORKS}/L-TOWN_v2_Model.inp"
 wn = wntr.network.WaterNetworkModel(inp_file)
 
 pipe_cluster_df = pd.read_csv(prepared_input("pipe_clusters.csv"), index_col=0)

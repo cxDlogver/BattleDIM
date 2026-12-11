@@ -18,7 +18,7 @@ RFLOMA 的识别结果包含检测时刻和对应的传感器压力，原定位�
 
 ## 管网模型命名
 
-`datasets/l_town/network_models/` 中的 `L-TOWN_v2_Model_PumpAuto.inp` 保留原标称模型的水箱水位自动启停规则；`L-TOWN_v2_Model_PumpOff.inp` 保留相同拓扑及水力参数，但 PUMP_1 初始关闭且移除自动启停规则。二者仅重命名，模型内容未改动。`L-TOWN_v2_Real.inp` 的名称保持不变。本地旧数据根中的对应 INP 文件需同步使用新文件名。
+`datasets/l_town/network_models/` 中的 `L-TOWN_v2_Model.inp` 保留原标称模型的水箱水位自动启停规则；`L-TOWN_v2_Model_PumpOff.inp` 保留相同拓扑及水力参数，但 PUMP_1 初始关闭且移除自动启停规则。原标称模型文件名保持不变；仅关闭水泵对照模型由 `L-TOWN_v2_Model_2.inp` 重命名，模型内容未改动。`L-TOWN_v2_Real.inp` 的名称保持不变。本地旧数据根中的关闭水泵对照模型需同步使用新文件名。
 
 ## 运行与复现
 

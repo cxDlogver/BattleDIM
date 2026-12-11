@@ -27,7 +27,7 @@ class ConcurrentLeakDiagnostic:
         self.fis_params = fis_params
         self.leak_demands = leak_demands
 
-        self.wn = wntr.network.WaterNetworkModel(f"{NETWORKS}/L-TOWN_v2_Model_PumpAuto.inp")
+        self.wn = wntr.network.WaterNetworkModel(f"{NETWORKS}/L-TOWN_v2_Model.inp")
         self.pipe_coords = get_coordinate(self.wn)
         self.leak_data = leak_data
         self.leak_events = pd.DataFrame(leak_data, columns=["linkID", "startTime", "endTime"])

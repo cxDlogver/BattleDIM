@@ -1,7 +1,7 @@
 Comments:
 - Configuration file for HISTORICAL and EVALUATION DATASET
 Network:
-  filename: L-TOWN_v2_Model_PumpAuto.inp
+  filename: L-TOWN_v2_Model.inp
 amrs:
 - n1
 - n2
