@@ -1,232 +1,585 @@
-# 数据集与水力仿真复现
+# 数据集与水力仿真
 
-`datasets/` 提供 L-Town 泄漏检测与定位实验的输入、仿真代码和场景数据。RFLOMA 用年度有漏与无漏工况的压力差检测泄漏，用基准漏量评价结果。单漏响应可用于构建灵敏度矩阵，SARLL 结合该矩阵和多漏样本评估泄漏位置与数量。
+`datasets/` 是项目的数据资产与水力场景生成目录。它保存 L-Town 的管网模型、基准观测、泄漏真值、仿真配置和场景产物，同时收录 LeakDB、LeakG3PD 两套独立的外部基准。本文说明这些资产的内容、组织方式、数据格式及生成方法。
 
-[目录与输入](#目录与输入) · [13 组仿真数据](#13-组仿真数据) · [生成代码](#生成代码) · [运行与复现](#运行与复现) · [输出与读取](#输出与读取)
+阅读时应区分三种数据：**管网与场景定义**描述需要模拟的物理系统和泄漏工况；**基准观测与泄漏真值**是已经发布或整理的固定数据；**仿真场景**是依据指定模型、时间范围和泄漏事件重新计算的水力测量数据。仿真结果不等同于基准观测，即使两者使用同一管道编号和时间范围。
+
+## 目录
+
+- [目录与输入](#目录与输入)
+- [L-Town 管网模型](#l-town-管网模型)
+- [基准观测与泄漏真值](#基准观测与泄漏真值)
+- [13 组仿真数据](#13-组仿真数据)
+- [场景配置](#场景配置)
+- [生成代码](#生成代码)
+- [运行与复现](#运行与复现)
+- [输出与读取](#输出与读取)
+- [外部基准](#外部基准)
 
 ## 目录与输入
 
 ```text
 datasets/
-├── external_benchmarks/          外部基准与配套工具
-│   ├── leakdb/
-│   └── leakg3pd/
-└── l_town/
-    ├── network_models/           管网拓扑、用水模式和水泵控制规则
-    ├── benchmark_observations/   基准观测与评价依据
-    │   └── leakage_ground_truth/ 年度逐管泄漏流量
-    ├── scenario_generation/      仿真方法与参数
-    │   ├── configuration/        场景配置和样本清单
-    │   └── simulation/           命令入口与水力计算
-    └── simulated_scenarios/      各场景的测量数据
-        └── runs/<run_id>/        运行时创建，存放新生成的场景
+├── README.md
+├── l_town/
+│   ├── network_models/
+│   │   ├── L-TOWN_v2_Model.inp
+│   │   ├── L-TOWN_v2_Real.inp
+│   │   ├── L-TOWN_v2_Model_PumpOff.inp
+│   │   └── upstream_snapshot/
+│   ├── benchmark_observations/
+│   │   ├── 2018_real_leak.xlsx
+│   │   ├── 2019_SCADA.xlsx
+│   │   └── leakage_ground_truth/
+│   ├── scenario_generation/
+│   │   ├── configuration/
+│   │   └── simulation/
+│   └── simulated_scenarios/
+│       ├── leak_dataset_2018/
+│       ├── no_leak_dataset_2018/
+│       ├── leak_dataset_2019/
+│       ├── no_leak_dataset_2019/
+│       ├── real_dataset_2018/
+│       ├── real_no_dataset_2018/
+│       ├── real_dataset_2019/
+│       ├── real_no_dataset_2019/
+│       ├── PUMP_DMA_AB/
+│       ├── PUMP_DMA_C/
+│       ├── strong_weak_leak_masking/
+│       ├── single_leak/
+│       └── multiple_leak/
+└── external_benchmarks/
+    ├── leakdb/
+    └── leakg3pd/
 ```
 
-各处的 `history/` 仅用于归档。下文的 L-Town 数据路径均相对于 `datasets/l_town/`。配置文件使用 YAML 语法，项目中的实际扩展名为 `.yalm`。
+| 目录 | 资产性质 | 说明 |
+| --- | --- | --- |
+| [network_models/](l_town/network_models/) | 模型输入 | EPANET INP 文件，描述管道、节点、水箱、水泵、用水模式和控制规则。 |
+| [benchmark_observations/](l_town/benchmark_observations/) | 固定数据 | 2018、2019 年基准观测工作簿，以及按管道和时间记录的泄漏流量真值。 |
+| [configuration/](l_town/scenario_generation/configuration/) | 生成依据 | YAML 场景参数和 CSV 样本清单，决定使用什么管网、何时泄漏、泄漏多大以及生成哪些样本。 |
+| [simulation/](l_town/scenario_generation/simulation/) | 生成程序 | 统一水力仿真核心、年度任务入口、单漏/多漏入口与批量调度。 |
+| [simulated_scenarios/](l_town/simulated_scenarios/) | 场景产物 | 八组年度场景、三组专项场景的测量工作簿；单漏、多漏样本按清单本地生成。 |
+| [external_benchmarks/](external_benchmarks/) | 独立外部基准 | 上游数据、管网、生成程序及配套说明，和 L-Town 生成器互相独立。 |
 
-### 管网模型
+L-Town 的生成关系如下。原始模型与场景配置是仿真输入，测量文件是仿真输出；固定基准观测及真值不由该生成流程覆盖。
 
-| `network_models/` 中的文件 | 用途 |
-| --- | --- |
-| [L-TOWN_v2_Model.inp](l_town/network_models/L-TOWN_v2_Model.inp) | 标称管网。水泵 `PUMP_1` 随水箱 `T1` 水位自动启停。用于年度主实验、泵响应校准和单漏、多漏仿真。 |
-| `L-TOWN_v2_Real.inp` | L-Town 的 Real 管网模型，用于生成迁移实验的有漏与无漏场景。Real 仍是仿真模型。 |
-| [L-TOWN_v2_Model_PumpOff.inp](l_town/network_models/L-TOWN_v2_Model_PumpOff.inp) | 关闭水泵的对照模型，保留标称管网的拓扑与水力参数，移除水泵自动启停规则。 |
+```mermaid
+flowchart LR
+    A["network_models<br/>INP 管网"] --> D["simulation<br/>水力仿真"]
+    B["configuration<br/>YAML 参数"] --> D
+    C["configuration<br/>CSV 样本清单"] --> D
+    D --> E["simulated_scenarios<br/>测量数据与泄漏记录"]
+    F["benchmark_observations<br/>基准观测与真值"]
+```
 
-`upstream_snapshot/L-TOWN_v2_Real.inp` 是 Git LFS 指针。运行 Real 场景需要在 `network_models/` 直属目录放置完整的 INP 文件。
+`history/`（若本地存在）仅用于归档，不属于现行生成入口。
 
-### 基准观测与泄漏真值
+## L-Town 管网模型
 
-`benchmark_observations/` 中两个工作簿各覆盖一年，每 5 分钟记录一次，共 105,120 个时点。两者均含 33 个压力测点、82 个用水量测点、3 个流量测点和 1 个水箱水位测点。
+### 标称管网与 Real 管网
 
-| 文件 | 含义与用途 |
-| --- | --- |
-| `2018_real_leak.xlsx` | 2018 年基准观测，另含泄漏需水量表，可用于核对漏量曲线。 |
-| `2019_SCADA.xlsx` | 2019 年 SCADA 基准观测，用于对照压力、用水量、流量和水位。 |
-| `leakage_ground_truth/2018_leak_demand.csv` | 2018 年 14 根管道的逐时点漏量。 |
-| `leakage_ground_truth/2019_leak_demand.csv` | 2019 年 23 根管道的逐时点漏量，供 2019 单年评分和两年合并评分使用。 |
+L-Town 是用于供水管网泄漏研究的基准系统。INP 文件包含管网拓扑及水力求解所需的参数，例如管长、管径、粗糙度、节点高程、用水需求及其时间模式，以及水箱、水泵和控制规则。同一模型可以通过不同泄漏事件配置产生多个相互独立的场景。
 
-[benchmark.py](../leak_detection/methods/wdn_ld/benchmark.py) 从年度配置读取泄漏管道和起止时间，将 4 起跨年延续的泄漏合并，得到 33 起连续事件。[assemble.py](../leak_detection/methods/wdn_ld/data_preprocessing/assemble.py) 按时间拼接两份 CSV，将当年缺少的管道列补零，生成评价用的 `leak_demands.csv`。重新仿真只生成场景数据，评分仍使用独立的基准真值。
+| 模型文件 | 物理含义 | 适用场景 |
+| --- | --- | --- |
+| [L-TOWN_v2_Model.inp](l_town/network_models/L-TOWN_v2_Model.inp) | 标称（Ideal）管网；`PUMP_1` 随水箱 `T1` 水位自动启停。 | 标称年度有漏/无漏、水泵响应校准、强弱漏、单漏和多漏。 |
+| [L-TOWN_v2_Real.inp](l_town/network_models/L-TOWN_v2_Real.inp) | L-Town 的另一套水力参数模型（Real）。仍是 INP 仿真模型，并非 SCADA 实测文件。 | Real 年度有漏/无漏场景。 |
+| [L-TOWN_v2_Model_PumpOff.inp](l_town/network_models/L-TOWN_v2_Model_PumpOff.inp) | 与标称模型保持相同拓扑及主要水力参数，水泵初始关闭并移除两条自动启停规则。 | 专门研究关闭水泵条件下的水力响应；不是默认年度或 PUMP 校准场景使用的模型。 |
 
-### 外部基准
+Real 模型的直属 INP 由 Git LFS 管理，检出后必须取得完整文件。`upstream_snapshot/` 保存上游模型快照，其中的 Real 文件是指针记录，不作为仿真输入。不要将指针文本当成 INP 文件，也不要用 Model 或 PumpOff 替代 Real。
 
-`external_benchmarks/leakdb/` 提供多管网泄漏样例、生成器、检测算法和 MATLAB 评分工具。`external_benchmarks/leakg3pd/` 提供 Python 生成器、管网和用水模式。两者各有独立的 `README.md`，可用于跨管网对照，运行下述 L-Town 命令无需加载它们。
+### 监测变量与区域
+
+标准 L-Town 配置设置 33 个压力传感器、82 个 AMR 用水量测点、3 个流量测点（`PUMP_1`、`p227`、`p235`）以及 1 个水箱水位测点（`T1`）。压力测点中，DMA AB 合并区域有 30 个，DMA C 有 3 个（`n1`、`n4`、`n31`）。DMA 是独立计量区域；区域划分与单个传感器编号、管道编号是不同的概念。
+
+测点由场景 YAML 中的 `pressure_sensors`、`amrs`、`flow_sensors`、`level_sensors` 指定。标准场景只导出配置选定的测点；全节点压力场景则可通过 `--full-nodes` 扩展压力输出范围，而不改变泄漏事件定义。
+
+## 基准观测与泄漏真值
+
+[benchmark_observations/](l_town/benchmark_observations/) 保存独立于本项目重新仿真的基准数据。两个年度工作簿各覆盖一个完整非闰年，以 5 分钟为时间间隔，理论上各有 105,120 个时间点。它们记录压力、用水量、流量和水箱水位；2018 年工作簿还包含泄漏需水量表。
+
+| 文件 | 时间范围 | 数据含义 |
+| --- | --- | --- |
+| [2018_real_leak.xlsx](l_town/benchmark_observations/2018_real_leak.xlsx) | 2018 全年 | 基准有漏观测及相关水力测量。 |
+| [2019_SCADA.xlsx](l_town/benchmark_observations/2019_SCADA.xlsx) | 2019 全年 | 基准 SCADA 观测数据。 |
+| [2018_leak_demand.csv](l_town/benchmark_observations/leakage_ground_truth/2018_leak_demand.csv) | 2018 全年 | 14 根泄漏管道的随时间变化的漏量真值。 |
+| [2019_leak_demand.csv](l_town/benchmark_observations/leakage_ground_truth/2019_leak_demand.csv) | 2019 全年 | 23 根泄漏管道的随时间变化的漏量真值，其中包含 4 根跨年延续泄漏管道。 |
+
+泄漏事件描述的是管道、开始和结束时刻，以及仿真配置中的漏口大小、类型与峰值时间。漏量真值则是逐时点的泄漏流量序列，两者不是同一种数据。2018 年的 14 条事件与 2019 年的 23 条事件中，`p257`、`p427`、`p810`、`p654` 从 2018 年延续到 2019 年，因此跨年连续计数为 33 起事件。年度场景仍按各自年份分别设置 14 条和 23 条事件，不将跨年事件从 2019 年配置中删除。
 
 ## 13 组仿真数据
 
-`simulated_scenarios/` 下有 8 组年度数据和 5 组专项数据。目录名也是生成命令使用的场景名。以下数量和采样长度按配置与样本清单统计，时间步均为 5 分钟。
+场景目录按照物理工况组织，而不是按照文件格式组织。同一工况内的压力、流量、需水量、水位和泄漏量属于同一次水力求解的结果。下表中的采样点数是根据现行配置和 5 分钟步长计算的理论值。
 
 ### 年度场景
 
-同一年、同一管网的有漏与无漏数据配对使用。无漏工况提供基线，二者按时间对齐后可计算压降与水泵流量差。每组按 5 分钟时间步生成 105,120 个时点。
+八组年度场景由 **年份 × 管网 × 泄漏工况** 三个维度组成。无漏工况保留相同年份和管网的用水模式、正常水泵控制及其他水力条件，但不注入人工泄漏；有漏工况在此基础上按照年度清单加入泄漏。两类工况按时间和测点配对，可描述泄漏条件相对于正常条件的水力差异。
 
-| 年份 | 管网 | 有漏场景 | 无漏基线 | 实验用途 |
-| --- | --- | --- | --- | --- |
-| 2018 | Model | `leak_dataset_2018` | `no_leak_dataset_2018` | 主实验。无漏基线还用于泵响应校准和定位分析。 |
-| 2019 | Model | `leak_dataset_2019` | `no_leak_dataset_2019` | 2019 单年实验及两年连续检测。 |
-| 2018 | Real | `real_dataset_2018` | `real_no_dataset_2018` | 迁移实验的 2018 年压力特征。 |
-| 2019 | Real | `real_dataset_2019` | `real_no_dataset_2019` | 迁移实验的 2019 年压力特征。 |
+| 年份 | 管网 | 有漏目录（事件数） | 无漏目录 | 每组理论时点 |
+| --- | --- | --- | --- | ---: |
+| 2018 | Model | [leak_dataset_2018](l_town/simulated_scenarios/leak_dataset_2018/)（14） | [no_leak_dataset_2018](l_town/simulated_scenarios/no_leak_dataset_2018/) | 105,120 |
+| 2019 | Model | [leak_dataset_2019](l_town/simulated_scenarios/leak_dataset_2019/)（23） | [no_leak_dataset_2019](l_town/simulated_scenarios/no_leak_dataset_2019/) | 105,120 |
+| 2018 | Real | [real_dataset_2018](l_town/simulated_scenarios/real_dataset_2018/)（14） | [real_no_dataset_2018](l_town/simulated_scenarios/real_no_dataset_2018/) | 105,120 |
+| 2019 | Real | [real_dataset_2019](l_town/simulated_scenarios/real_dataset_2019/)（23） | [real_no_dataset_2019](l_town/simulated_scenarios/real_no_dataset_2019/) | 105,120 |
 
-### 专项场景
+每个年份均从 1 月 1 日 00:00 至 12 月 31 日 23:55。Model 与 Real 使用同一年度事件清单，但水力模型不同，测量值不能互换。八组目录均提供 `Measurements.xlsx`；部分有漏目录还保存逐管泄漏工作簿，完整复现会按配置生成相应文件。不要将某个目录缺少单独的泄漏工作簿解释为无漏工况。
 
-| 场景 | 数据内容 | 实验用途 |
-| --- | --- | --- |
-| `PUMP_DMA_AB` | AB 区的 `p232`、`p461` 各注入一个直径 0.50 m 的渐进漏口。 | 与 2018 无漏基线配对，为水泵流量与压力响应的随机森林回归提供校准数据。 |
-| `PUMP_DMA_C` | C 区的 `p257` 注入一个直径 0.02 m 的渐进漏口。 | 提供 C 区泄漏工况下的泵流量差和传感器压差。 |
-| `strong_weak_leak_masking` | 强漏 `p461` 和弱漏 `p427` 的泄漏时段重叠。 | 观察压力校正前后，弱漏信号能否从强漏影响中识别出来。 |
-| [`single_leak`](l_town/simulated_scenarios/single_leak/README.md) | 每个样本仅一根管道泄漏。905 个渐进式、609 个突发式，共 1,514 个样本。 | 比较不同管道泄漏时各传感器的响应，构建管道与传感器的灵敏度矩阵。 |
-| [`multiple_leak`](l_town/simulated_scenarios/multiple_leak/README.md) | 每个样本有 1 至 5 根泄漏管道。3,005 个渐进式、1,000 个突发式，共 4,005 个样本。 | 在相同评价流程下比较单漏与并发泄漏的定位误差和数量识别效果。 |
+### 水泵响应校准场景
+
+[PUMP_DMA_AB/](l_town/simulated_scenarios/PUMP_DMA_AB/) 与 [PUMP_DMA_C/](l_town/simulated_scenarios/PUMP_DMA_C/) 是两组明确指定泄漏位置的专项场景。其名称表示**泄漏发生区域**，而不是观测区域。通过只在指定区域设置泄漏，可以单独观察该区域扰动发生时全管网压力、水箱水位及水泵流量的变化。
+
+两组均使用自动启停的 `L-TOWN_v2_Model.inp`，从 2018-01-01 00:00 至 2018-12-31 23:45，5 分钟采样，理论上各有 105,118 个时间点。所有事件均为渐进式泄漏，开始于 2 月 1 日 00:00，峰值为 8 月 31 日 23:45，结束于 11 月 30 日 23:45。
+
+| 场景 | 泄漏管道 | 最大漏口直径 | 事件数 | 生成配置 |
+| --- | --- | ---: | ---: | --- |
+| PUMP_DMA_AB | p232、p461 | 每处 0.50 m | 2 | [PUMP_DMA_AB.yalm](l_town/scenario_generation/configuration/PUMP_DMA_AB.yalm) |
+| PUMP_DMA_C | p257 | 0.02 m | 1 | [PUMP_DMA_C.yalm](l_town/scenario_generation/configuration/PUMP_DMA_C.yalm) |
+
+AB 场景的 0.50 m 是专用配置的扰动参数，不代表一般泄漏的典型尺寸，不应擅自替换为年度配置中的漏口直径。两组数据均包含完整测点的水力响应；它们不是随机 DMA 泄漏样本，也不是关闭水泵的场景。
+
+### 强漏遮蔽弱漏场景
+
+[strong_weak_leak_masking/](l_town/simulated_scenarios/strong_weak_leak_masking/) 描述强弱程度不同的两起渐进泄漏在时间上的重叠。该场景用于观察强泄漏背景下，较小泄漏造成的压力扰动及其随时间变化的规律。
+
+配置使用 Model 管网，仿真从 2018-01-01 00:00 至 2018-04-30 23:55，共 34,560 个理论时点。两处泄漏均持续到仿真结束。
+
+| 管道 | 最大漏口直径 | 开始时间 | 峰值时间 |
+| --- | ---: | --- | --- |
+| p461（强漏） | 0.020 m | 2018-01-15 00:00 | 2018-01-31 23:55 |
+| p427（弱漏） | 0.009 m | 2018-01-20 00:00 | 2018-03-31 23:55 |
+
+相较于全年有漏场景，该场景只有两个可控事件，可以明确区分无漏、强漏单独增长、强弱漏共同增长以及共同持续等时段。生成依据为 [strong_weak_leak_masking.yalm](l_town/scenario_generation/configuration/strong_weak_leak_masking.yalm)。
+
+### 单管道泄漏样本
+
+[single_leak/](l_town/simulated_scenarios/single_leak/) 将每根管道的泄漏作为独立场景。每个样本仅设置一个直径为 0.02 m 的漏口，其他管道不注入泄漏。这样可以比较不同位置、不同泄漏类型对应的水力响应，而不引入其他人工泄漏事件的干扰。
+
+| 类型 | 样本数 | 场景目录示例 |
+| --- | ---: | --- |
+| 渐进式（incipient） | 905 | `p100_incipient/` |
+| 突发式（abrupt） | 609 | `p100_abrupt/` |
+| 合计 | 1,514 | — |
+
+每个样本使用 Model 管网，从 2018-01-01 00:00 至 2018-01-13 23:45，5 分钟采样，共 3,742 个理论时点。漏口从仿真开始设置，渐进式峰值为 2018-01-12 23:45，突发式峰值为开始时刻。两种类型并非所有管道均成对存在，复现的权威范围是 [single_leak_cases.csv](l_town/scenario_generation/configuration/single_leak_cases.csv)，不是自行枚举 905 根管道与两种类型的笛卡尔积。
+
+Git 中仅保留 [单漏目录说明](l_town/simulated_scenarios/single_leak/README.md)；具体测量文件根据 CSV 清单或明确指定的管道在本地生成。
+
+### 多管道泄漏样本
+
+[multiple_leak/](l_town/simulated_scenarios/multiple_leak/) 包含 1 至 5 根管道同时发生泄漏的场景，其中 1 根管道的样本是同类组合的单管对照。与单漏样本相比，多漏样本不仅描述漏点位置，还描述多处泄漏共同作用时的水力响应以及不同泄漏数量和时间方案的变化。
+
+[multiple_leak_cases.csv](l_town/scenario_generation/configuration/multiple_leak_cases.csv) 共列出 4,005 个样本：
+
+| 泄漏管道数 | 14d 渐进式 | 14d 突发式 | 1d 渐进式 | 合计 |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 200 | 200 | 429 | 829 |
+| 2 | 200 | 200 | 358 | 758 |
+| 3 | 200 | 200 | 422 | 822 |
+| 4 | 200 | 200 | 391 | 791 |
+| 5 | 200 | 200 | 405 | 805 |
+| 合计 | 1,000 | 1,000 | 2,005 | 4,005 |
+
+两种时间方案都使用 Model 管网和 5 分钟步长：
+
+| 方案 | 仿真时间 | 漏口直径 | 理论时点 |
+| --- | --- | ---: | ---: |
+| `14d` | 2018-01-01 00:00 至 2018-01-14 23:45 | 0.02 m | 4,030 |
+| `1d` | 2018-01-01 00:00 至 2018-01-01 23:55 | 0.01 m | 288 |
+
+14d 渐进式样本按 CSV 内的管道顺序，将相邻管道的峰值和结束时间依次推迟 5 分钟；突发式样本的峰值等于开始时间。1d 样本峰值与结束时间均为 23:50，生成器沿用对应的离散模式，最后一个采样点重复模式起点。管道顺序是配置的一部分，不能为了方便而排序。
+
+样本编号在泄漏管道数和类型各自的目录下解释。例如 `3/0/` 是三管渐进式样本 0，`3_abrupt/0/` 是三管突发式样本 0。相同编号不必然意味着所有物理参数完全相同。Git 中仅保留 [多漏目录说明](l_town/simulated_scenarios/multiple_leak/README.md)，测量文件在本地生成。
+
+## 场景配置
+
+[configuration/](l_town/scenario_generation/configuration/) 保存全部现行场景定义。配置采用 YAML 语法，实际文件扩展名为 `.yalm`。场景参数和样本清单与生成程序分离，生成器读取它们后构造有效的仿真输入。
+
+### 配置文件索引
+
+| 文件 | 定义内容 |
+| --- | --- |
+| [dataset_configuration_historical.yalm](l_town/scenario_generation/configuration/dataset_configuration_historical.yalm) | 2018 年全年、14 条年度泄漏事件、标准测点。 |
+| [dataset_configuration_evaluation.yalm](l_town/scenario_generation/configuration/dataset_configuration_evaluation.yalm) | 2019 年全年、23 条年度泄漏事件、标准测点。 |
+| [PUMP_DMA_AB.yalm](l_town/scenario_generation/configuration/PUMP_DMA_AB.yalm) | AB 区 p232、p461 两处专项渐进泄漏。 |
+| [PUMP_DMA_C.yalm](l_town/scenario_generation/configuration/PUMP_DMA_C.yalm) | C 区 p257 专项渐进泄漏。 |
+| [strong_weak_leak_masking.yalm](l_town/scenario_generation/configuration/strong_weak_leak_masking.yalm) | p461 强漏、p427 弱漏的重叠场景。 |
+| [dataset_configuration.yalm](l_town/scenario_generation/configuration/dataset_configuration.yalm) | Model 管网 2018 年前 13 天无漏基线（3,744 个理论时点）。 |
+| [dataset_configuration2.yalm](l_town/scenario_generation/configuration/dataset_configuration2.yalm) | p232、p461 专项渐进泄漏配置；与 PUMP_DMA_AB 的生效事件相同，正式 PUMP 生成使用专用配置。 |
+| [dataset_configuration_upstream.yalm](l_town/scenario_generation/configuration/dataset_configuration_upstream.yalm) | p613、p461 双漏对照，模拟至 2018-02-28 23:55。 |
+| [single_leak_configuration.yalm](l_town/scenario_generation/configuration/single_leak_configuration.yalm) | 单漏样本的共同管网、时间范围和测点。 |
+| [single_leak_cases.csv](l_town/scenario_generation/configuration/single_leak_cases.csv) | 单漏清单，字段为 `pipe,type`。 |
+| [multiple_leak_configuration.yalm](l_town/scenario_generation/configuration/multiple_leak_configuration.yalm) | 多漏默认时间参数、测点及 1d、14d 方案；清单模式的样本选择由 CSV 决定。 |
+| [multiple_leak_cases.csv](l_town/scenario_generation/configuration/multiple_leak_cases.csv) | 多漏清单，字段为 `id,type,profile,pipes`，管道以空格分隔并保留顺序。 |
+
+两份年度 YAML 中的默认管网均为 Real；年度生成入口根据 `--network` 显式选择 Model 或 Real，因此不需要修改 YAML 来生成八组年度数据。
+
+### YAML 的字段与泄漏记录
+
+下面是 PUMP_DMA_C 配置中的主要字段（仅摘录，完整的测点列表见源文件）：
+
+```yaml
+Network:
+  filename: L-TOWN_v2_Model.inp
+times:
+  StartTime: 2018-01-01 00:00
+  EndTime: 2018-12-31 23:45
+leakages:
+- p257, 2018-02-01 00:00, 2018-11-30 23:45, 0.02, incipient, 2018-08-31 23:45
+```
+
+| 字段 | 含义 |
+| --- | --- |
+| `Network.filename` | 要加载的 INP 文件名。 |
+| `times.StartTime`、`times.EndTime` | 整个仿真的起止时间，包含两个端点。 |
+| `leakages` | 泄漏事件列表；无漏工况使用空列表。 |
+| `pressure_sensors` | 输出压力的节点 ID。 |
+| `amrs` | 输出用水量的节点 ID。 |
+| `flow_sensors` | 输出流量的管道或水泵 ID。 |
+| `level_sensors` | 输出水位的节点 ID。 |
+| `profiles` | 多漏样本的命名时间方案，可覆盖共同的时间与直径参数。 |
+
+单条泄漏记录的字段顺序为：
+
+```text
+管道ID, 开始时间, 结束时间, 最大漏口直径(m), 类型, 峰值时间
+```
+
+最大漏口直径是漏口尺寸而不是管道直径。渐进式泄漏（`incipient`）从开始时刻逐渐增长，在峰值时间达到最大漏口尺寸；突发式泄漏（`abrupt`）直接设置固定漏口面积，其峰值时间必须与开始时间相同。时间应与仿真步长对齐，开始、峰值、结束必须顺序合法且落在仿真时间范围内。现行统一生成器不接受同一场景内重复的泄漏管道。
 
 ## 生成代码
 
-[simulation/](l_town/scenario_generation/simulation/) 对应 Python 包 `wdn_ld.simulation`。所有场景共用 `annual.py` 的水力计算，入口脚本负责确定本次运行的管网、泄漏事件与样本范围。
+[simulation/](l_town/scenario_generation/simulation/) 对应 Python 包 `wdn_ld.simulation`，由三个场景入口、一份批量调度代码和统一水力仿真核心组成。
 
-| 文件 | 职责 |
-| --- | --- |
-| [annual.py](l_town/scenario_generation/simulation/annual.py) | 读取 INP 和配置，校验时间步，注入泄漏，调用 WNTR 执行压力驱动需水量仿真，写出结果。 |
-| [generate_annual.py](l_town/scenario_generation/simulation/generate_annual.py) | 按年份、管网及有漏或无漏条件组合年度任务，也解析 `--config` 指定的自定义场景。 |
-| [single_leak.py](l_town/scenario_generation/simulation/single_leak.py) | 从单漏清单或 `--pipe` 参数选取管道，可导出全部用水节点的压力。 |
-| [multiple_leak.py](l_town/scenario_generation/simulation/multiple_leak.py) | 按清单选择并发样本，或根据灵敏度矩阵和随机种子生成新组合。 |
-| [batch_simulation.py](l_town/scenario_generation/simulation/batch_simulation.py) | 将清单行转换为仿真参数，校验已有输出，调度单漏和多漏任务。 |
-| `__init__.py` | 标识 Python 包。 |
+```text
+simulation/
+├── __init__.py
+├── annual.py
+├── generate_annual.py
+├── batch_simulation.py
+├── single_leak.py
+└── multiple_leak.py
+```
 
-[configuration/](l_town/scenario_generation/configuration/) 中的配置文件指定管网、时间范围、传感器与泄漏参数。手动指定事件时，`leakages` 每条记录依次填写管道、开始时间、结束时间、漏口直径（米）、类型和峰值时间。`incipient` 表示渐进式，`abrupt` 表示突发式，突发式的峰值时间等于开始时间。
+| 文件 | 主要接口 | 负责的工作 |
+| --- | --- | --- |
+| [annual.py](l_town/scenario_generation/simulation/annual.py) | `run()`、`run_config()` | 加载配置和管网、生成泄漏节点、执行 PDD 水力求解、校验并写出测量数据。既支持年度场景，也支持短期与单漏、多漏样本。 |
+| [generate_annual.py](l_town/scenario_generation/simulation/generate_annual.py) | `annual_plan()`、`generate_annual()`、`main()` | 按年份、模型、工况组织八组年度任务；接受自定义配置生成专项场景。 |
+| [batch_simulation.py](l_town/scenario_generation/simulation/batch_simulation.py) | `Case`、`historical_cases()`、`run_cases()` | 从 CSV 构造单漏/多漏任务，解析时间方案、检查管道及样本输出、串行或并行调用核心生成器。 |
+| [single_leak.py](l_town/scenario_generation/simulation/single_leak.py) | `main()` | 从清单复现全部单漏样本，或指定一根/多根管道及泄漏类型。 |
+| [multiple_leak.py](l_town/scenario_generation/simulation/multiple_leak.py) | `main()`、`random_cases()` | 按既定样本编号复现多漏组合，或按种子生成新的组合。 |
+| `__init__.py` | — | Python 包标识。 |
+
+### 统一水力计算
+
+`annual.py` 的名称保留年度场景含义，但它实际是通用的水力仿真引擎。所有 L-Town 现行场景都经由 `run_config()` 计算，不为每种数据集重复维护独立的求解器。
+
+1. 加载指定的 EPANET 模型并设置压力驱动需水量（PDD）模式，校验水力、模式及报告步长是否一致。根据起止时刻构造完整时间轴；将仿真时长设为相邻采样间隔之和。
+2. 解析每条泄漏事件，通过 `wntr.morph.split_pipe()` 在指定管道上插入泄漏节点。突发式通过 WNTR `add_leak()` 设置漏口面积、排放系数及启停时间；渐进式根据漏口增长过程构造需水量模式，结合 PDD 压力关系模拟泄漏。
+3. 使用 `WNTRSimulator` 求解水力状态，检查返回时间轴与预期一致，再提取配置中的压力、用水量、流量和水位测点，以及各泄漏节点的泄漏流量。对流量、需水量作单位转换，按两位小数输出。
+4. 将测量工作簿、逐管漏量曲线、生效配置及校验清单写入临时目录，完整写入后发布场景目录；不覆盖同名已有结果。
+
+对于年度与专项场景，渐进式模式由 `_incipient_pattern()` 生成，显式处理峰值及结束边界。单漏、多漏使用 `format: leak_sample`，保留原样本的离散序列构造方式（`_sample_pattern()`），包括浮点步进与模式循环的边界行为，因此不能简单用年度渐进式模式代替。
 
 ## 运行与复现
 
-下列 PowerShell 命令均在仓库根目录运行。使用 Python 3.9 或 3.10，[pyproject.toml](../pyproject.toml) 指定了 WNTR 及其他依赖。首次运行可先预览一个只依赖标称模型的场景。
+### 环境准备
 
-```powershell
-python -m pip install -e .
-$env:WDN_RUN_ID = "ltown-replay"
-python -m wdn_ld generate-annual --year 2018 --network Model --condition no-leak --dry-run
-```
-
-为下方任一仿真命令添加 `--dry-run` 即可预览任务和输出位置。运行前检查预览中是否提示缺少模型或目标目录已存在。年度、PUMP 和双漏场景拒绝覆盖同名结果，重跑时更换 `WDN_RUN_ID`。需要在后续步骤共用数据时保持同一运行编号。
-
-| 环境变量 | 作用 |
-| --- | --- |
-| `WDN_DATA_ROOT` | 输入数据根目录，默认为仓库的 `datasets/`。外部目录应直接包含 `l_town/`，生成配置仍从仓库读取。 |
-| `WDN_RUN_ROOT` | 运行产物根目录，默认为仓库根。可指向空间充足的其他磁盘，须位于输入数据目录之外。 |
-| `WDN_RUN_ID` | 区分不同实验，默认值为 `local`。 |
-
-Real 管网和各场景下的 ~Leakages/Leak_*.xlsx~ 由 Git LFS 管理。基准工作簿、~Measurements.xlsx~ 和外部基准压缩包随普通 Git 文件提供。在已克隆的仓库根目录执行以下命令获取 LFS 文件。单漏和多漏目录只提供说明，按对应清单在本地生成样本。
+在 WDN_LD 仓库根目录执行以下 PowerShell 命令。L-Town 生成器使用 Python 3.9 或 3.10，依赖由 [pyproject.toml](../pyproject.toml) 统一声明，其中 WNTR 固定为 1.2.0。
 
 ```powershell
 git lfs install --local
 git lfs pull
+python -m pip install -e .
+$env:WDN_RUN_ID = "ltown-replay"
 ```
+
+Real 模型和各场景 `Leakages/Leak_*.xlsx` 由 Git LFS 管理；基准观测、已有 `Measurements.xlsx`、外部基准压缩包和样本清单为普通 Git 文件。成功克隆仓库不代表 LFS 对象已经下载，运行 Real 场景前确认 INP 是完整模型文件。单漏和多漏目录没有完整的样本工作簿，需要本地生成。
+
+| 环境变量 | 默认值 | 含义 |
+| --- | --- | --- |
+| `WDN_DATA_ROOT` | 仓库的 `datasets/` | 输入根目录；使用外部数据目录时，该目录应直接包含 `l_town/`，配置仍从仓库读取。 |
+| `WDN_RUN_ROOT` | 仓库根目录 | 生成产物根目录，必须位于输入数据和受保护的历史结果目录之外。 |
+| `WDN_RUN_ID` | `local` | 运行编号，用于区分独立生成任务。 |
+
+例如将输出保存至空间充足的磁盘：
+
+```powershell
+$env:WDN_RUN_ROOT = "D:\WDN_Results"
+$env:WDN_RUN_ID = "ltown-replay"
+```
+
+下文所有命令以同一运行根目录为基础。年度、PUMP、强弱漏等单独场景拒绝覆盖同名输出，重复执行时应使用不同编号或选择未生成的场景。单漏、多漏批量入口允许在同一编号下校验并跳过完整样本，配置冲突或不完整结果会报错。所有入口都支持 `--dry-run`，用于查看任务而不执行水力求解；年度入口的预览只检查路径是否存在，不能代替完整 INP 格式检查。
 
 ### 年度数据生成
 
-[2018 年配置](l_town/scenario_generation/configuration/dataset_configuration_historical.yalm) 和 [2019 年配置](l_town/scenario_generation/configuration/dataset_configuration_evaluation.yalm) 分别定义 14 和 23 条事件。年度入口根据 `--network` 选择管网，生成无漏工况时清空事件列表。
+`generate-annual` 是八组年度场景的统一入口。它根据年份选择配置、根据模型参数覆盖 INP 名称、根据工况保留或清空泄漏列表。
 
 ```powershell
+# 预览全部八组年度场景
 python -m wdn_ld generate-annual --all --dry-run
+
+# 生成全部八组
 python -m wdn_ld generate-annual --all
 ```
 
-也可单独选择场景。第一条命令生成 2018 年标称管网的有漏、无漏两组数据。第二条命令使用 [dataset_configuration.yalm](l_town/scenario_generation/configuration/dataset_configuration.yalm) 生成 13 天无漏对照，`--full-nodes` 将压力输出扩展至全部用水节点。
+也可以选择部分场景，下面三条是独立的选择示例，避免在同一个编号下重复生成：
 
 ```powershell
-python -m wdn_ld generate-annual --year 2018 --network Model --condition both
-python -m wdn_ld generate-annual --config dataset_configuration.yalm --scenario baseline_13d --full-nodes
+python -m wdn_ld generate-annual --year 2018 --network Model --condition no-leak
+python -m wdn_ld generate-annual --year 2019 --network Real --condition both
+python -m wdn_ld generate-annual --network Model --condition leak
 ```
 
-### 水泵响应校准场景
+`--year` 支持 2018、2019；`--network` 支持 Model、Real；`--condition` 支持 leak、no-leak、both。未指定的维度默认包含所有选项。`--all` 不与这些选择参数混用。
 
-[PUMP_DMA_AB.yalm](l_town/scenario_generation/configuration/PUMP_DMA_AB.yalm) 和 [PUMP_DMA_C.yalm](l_town/scenario_generation/configuration/PUMP_DMA_C.yalm) 均使用自动启停的标称模型。文件名中的区域表示泄漏注入位置。仿真覆盖 2018-01-01 00:00 至 2018-12-31 23:45，每组 105,118 个时点。
+### 专项场景与短期基线
+
+使用统一核心的自定义配置模式，可直接运行有明确泄漏记录的专项 YAML 文件。默认输出场景名与配置文件的主文件名相同，也可使用 `--scenario` 指定新名称。
 
 ```powershell
 python -m wdn_ld.simulation.annual --config PUMP_DMA_AB.yalm
 python -m wdn_ld.simulation.annual --config PUMP_DMA_C.yalm
-```
-
-[dataset_configuration2.yalm](l_town/scenario_generation/configuration/dataset_configuration2.yalm) 也配置了 `p232` 和 `p461`。复现校准数据时使用上面的专用配置，以便输出目录名与检测模块读取的名称一致。
-
-### 强漏遮蔽弱漏
-
-[strong_weak_leak_masking.yalm](l_town/scenario_generation/configuration/strong_weak_leak_masking.yalm) 从 2018-01-01 00:00 模拟至 2018-04-30 23:55，共 34,560 个时点。两处泄漏均持续到仿真结束。
-
-| 管道 | 漏口直径 | 开始时间 | 峰值时间 |
-| --- | --- | --- | --- |
-| `p461` 强漏 | 0.020 m | 2018-01-15 00:00 | 2018-01-31 23:55 |
-| `p427` 弱漏 | 0.009 m | 2018-01-20 00:00 | 2018-03-31 23:55 |
-
-```powershell
 python -m wdn_ld.simulation.annual --config strong_weak_leak_masking.yalm
 ```
 
-[dataset_configuration_upstream.yalm](l_town/scenario_generation/configuration/dataset_configuration_upstream.yalm) 描述另一组双漏对照，涉及 `p613` 和 `p461`，仿真至 2 月底。
+上述命令分别生成 `PUMP_DMA_AB/`、`PUMP_DMA_C/`、`strong_weak_leak_masking/`。生成前可分别添加 `--dry-run` 检查配置、管网及输出位置。
 
-### 单漏和多漏批量复现
-
-| 场景 | 生成参数 | 管道与样本编号 | 每个样本的时点数 |
-| --- | --- | --- | ---: |
-| 单漏 | [single_leak_configuration.yalm](l_town/scenario_generation/configuration/single_leak_configuration.yalm) | [single_leak_cases.csv](l_town/scenario_generation/configuration/single_leak_cases.csv) | 3,742 |
-| 多漏 | [multiple_leak_configuration.yalm](l_town/scenario_generation/configuration/multiple_leak_configuration.yalm) | [multiple_leak_cases.csv](l_town/scenario_generation/configuration/multiple_leak_cases.csv) | 288 或 4,030 |
-
-先按管道或样本编号生成少量数据。`--type both` 同时生成渐进式和突发式。多漏的 `--count` 表示同时泄漏的管道数，`--id` 在每种管道数量和泄漏类型下分别编号。
+其他自定义场景示例：
 
 ```powershell
-python -m wdn_ld simulate --pipe p100 --type both
-python -m wdn_ld.simulation.multiple_leak --all --count 3 --id 0 --type both
-python -m wdn_ld.simulation.multiple_leak --all --count 3 --id 200 --type incipient
+# 13 天无漏基线，标准测点
+python -m wdn_ld generate-annual --config dataset_configuration.yalm --scenario baseline_13d
+
+# 13 天无漏基线，全部用水节点压力
+python -m wdn_ld generate-annual --config dataset_configuration.yalm --scenario baseline_13d_full --full-nodes
+
+# p613 和 p461 的双漏对照
+python -m wdn_ld generate-annual --config dataset_configuration_upstream.yalm --scenario upstream_two_leaks
 ```
 
-完整复现按 CSV 中的管道顺序执行，无需已有测量文件或灵敏度矩阵。两套样本的测量与泄漏文件合计约 23.5 GiB，还需预留临时空间。`--workers` 控制并行进程数，默认 1。同一运行编号下再次执行会校验并跳过已完成的样本。若已有结果不完整或配置冲突，请换用新的运行编号。
+### 单漏样本复现
+
+单漏入口支持从清单选择全部记录（`--all`），也支持显式指定管道（`--pipe`，可重复）。两种选择方式互斥。`--type both` 在指定管道时生成两种类型，在清单模式下则保留清单中已有的两类记录。
 
 ```powershell
+# 预览已有清单中的全部 1,514 个样本
 python -m wdn_ld simulate --all --dry-run
-python -m wdn_ld.simulation.multiple_leak --all --dry-run
+
+# 先生成 p100 的两种泄漏样本
+python -m wdn_ld simulate --pipe p100 --type both
+
+# 复现清单中的全部样本，使用 2 个并行进程
 python -m wdn_ld simulate --all --workers 2
+```
+
+指定管道生成的样本与清单样本使用相同的基础配置；若该样本与清单记录完全匹配，后续全量命令会校验并复用已生成结果。添加 `--full-nodes` 可导出全部用水节点压力，输出改为 `full_node_<type>/<pipe>_<type>/`。
+
+### 多漏样本复现
+
+```powershell
+# 预览全部 4,005 个样本
+python -m wdn_ld.simulation.multiple_leak --all --dry-run
+
+# 三管样本 0：渐进式和突发式
+python -m wdn_ld.simulation.multiple_leak --all --count 3 --id 0 --type both
+
+# 三管渐进式样本 200
+python -m wdn_ld.simulation.multiple_leak --all --count 3 --id 200 --type incipient
+
+# 全量复现
 python -m wdn_ld.simulation.multiple_leak --all --workers 2
 ```
 
-多漏清单中的 `profile` 对应配置里的 `profiles`。`14d` 使用 0.02 m 漏口，渐进式样本中相邻管道的峰值和结束时间按清单顺序依次推迟 5 分钟。`1d` 使用 0.01 m 漏口，最后一个时点重复曲线起点。调整管道顺序或时间范围会改变仿真结果。
+`--count` 选择 1 至 5 根泄漏管道，`--id` 选择清单中的编号（可重复），`--type` 选择泄漏类型。按 CSV 复现不依赖已有测量文件、随机数或灵敏度矩阵，时间方案和管道顺序直接取自清单。
 
-#### 随机抽样
+单漏和多漏全量数据体积较大，原有样本规模估计分别约 9.1 GiB 与 14.4 GiB；新产物同时含 Excel、Pickle 和校验文件，实际空间需求可能更高。建议先预览并试运行少量样本，再根据内存和磁盘空间设置 `--workers`（默认 1）。
 
-如需生成清单以外的组合，使用独立运行编号和 `--seed`。此模式需要 `Sensitivity_Matrix.pickle`，按每根管道响应最大的传感器分组，从 DMA AB 的不同组中各选一根管道。下面的预览包含 10 组三管组合，每组各有两种泄漏类型。去掉 `--dry-run` 即可生成。
+### 随机抽样
+
+多漏入口还支持从清单以外生成可重复的新管道组合。此模式额外需要已有的 `Sensitivity_Matrix.pickle`：按每根管道最大响应的传感器划分候选组，从 DMA AB 的不同组中各选一根管道，使用指定随机种子确定组合并排除重复。它与直接复现 CSV 清单是两种独立的生成方式。
 
 ```powershell
 $env:WDN_RUN_ID = "random-42"
 python -m wdn_ld.simulation.multiple_leak --seed 42 --count 3 --samples 10 --type both --dry-run
-$env:WDN_RUN_ID = "ltown-replay"
 ```
+
+该示例选择 10 组三管组合，每组生成两种泄漏类型。确认额外输入存在后，去掉 `--dry-run` 执行。随机模式使用多漏基础时间参数，而不是清单中的 1d 或 14d profile；`--seed` 不与 `--all` 或 `--id` 混用。
 
 ## 输出与读取
 
-新场景写入 `<WDN_RUN_ROOT>/datasets/l_town/simulated_scenarios/runs/<WDN_RUN_ID>/`。例如，按清单生成的三管渐进式样本 0 位于 `multiple_leak/3/0/`，突发式样本 0 位于 `multiple_leak/3_abrupt/0/`。
+### 生成目录
 
-| 生成文件 | 内容 |
-| --- | --- |
-| `Measurements.xlsx` | 五张表按 `Timestamp` 对齐。`Pressures (m)` 为压力，`Demands (L_h)` 为用水量，`Flows (m3_h)` 为流量，`Levels (m)` 为水位，`LeakDemands (L_h)` 为漏量。 |
-| `Leak_<pipe>.xlsx` | `Info` 表给出泄漏管道、漏口面积与直径、类型、起止时间和峰值时间，`Demand (m3_h)` 表给出流量曲线。年度、PUMP 和双漏场景放在 `Leakages/` 下，单漏和多漏样本放在样本目录下。 |
-| `configuration.yalm`、`manifest.json` | 实际生效的配置，以及管网、仿真时段、时间步、事件数、时点数、WNTR 版本和文件校验值。 |
-| `Measurements.pickle` | 单漏、多漏样本同时写出的五张测量表，供定位代码直接读取。 |
+所有新仿真产物统一写入：
 
-### 下游实验如何使用数据
-
-[paths.py](../leak_detection/methods/wdn_ld/paths.py) 负责查找场景和缓存。沿用生成时的 `WDN_RUN_ROOT` 与 `WDN_RUN_ID`，可让下游代码读取同一实验的结果。
-
-- **年度检测**　`python -m wdn_ld dhfc` 读取有漏、无漏工况，计算压力特征并拼接年度真值。显式生成的年度工作簿优先于已有年度缓存。若已具备年度压力特征，只需执行 `python -m wdn_ld prepare` 完成拼接。两条命令均需年度真值 CSV。
-- **水泵校准**　[校准流程](../leak_detection/methods/wdn_ld/dynamic_hydraulic_feature_correction/workflow.py) 优先读取 `PUMP_AB_model.pickle` 和 `PUMP_C_model.pickle`。缺少对应模型时，[随机森林训练](../leak_detection/methods/wdn_ld/dynamic_hydraulic_feature_correction/pump_response.py) 需要以时间戳为索引的 `no_leak_dataset_2018.pickle` 和对应的 `PUMP_DMA_AB.pickle` 或 `PUMP_DMA_C.pickle`。仿真命令只生成 PUMP 工作簿与配套文件，不会自动训练模型。
-- **双漏绘图**　[论文绘图 Notebook](../leak_detection/methods/notebooks/paper_figures.ipynb) 读取 `strong_weak_leak_masking.pickle`。生成双漏工作簿后，在同一运行环境调用 [read_dataset](../leak_detection/methods/wdn_ld/data_preprocessing/measurements.py) 写入检测模块的运行缓存。
-
-```python
-from wdn_ld.data_preprocessing.measurements import read_dataset
-from wdn_ld.paths import simulation_run_path
-
-scene = simulation_run_path("strong_weak_leak_masking")
-if not (scene / "Measurements.xlsx").is_file():
-    raise FileNotFoundError(scene / "Measurements.xlsx")
-read_dataset(scene.parent, scene.name)
+```text
+<WDN_RUN_ROOT>/datasets/l_town/simulated_scenarios/runs/<WDN_RUN_ID>/
 ```
 
-### 检查复现结果
+`WDN_RUN_ROOT` 默认为仓库根目录。已有场景工作簿位于 `simulated_scenarios/<scenario>/`，而新场景使用运行编号下的隔离目录。生成不会替换已有基准数据或已有场景目录。
 
-对照 `manifest.json` 中的 `samples` 与 `leak_events` 核实采样长度和事件数，再按时间戳与传感器列对齐测量值。验证代码和配置可在仓库根目录执行以下命令，无需全量重建场景。
+年度和专项场景的生成结构：
+
+```text
+runs/<run_id>/PUMP_DMA_C/
+├── Measurements.xlsx
+├── configuration.yalm
+├── manifest.json
+└── Leakages/
+    └── Leak_p257.xlsx
+```
+
+单漏和多漏样本的生成结构：
+
+```text
+runs/<run_id>/
+├── single_leak/
+│   └── p100_incipient/
+│       ├── Measurements.xlsx
+│       ├── Measurements.pickle
+│       ├── configuration.yalm
+│       ├── manifest.json
+│       └── Leak_p100.xlsx
+└── multiple_leak/
+    ├── 3/0/
+    └── 3_abrupt/0/
+```
+
+单漏、多漏将各管道泄漏工作簿直接放在对应样本目录下，每个样本仍然是独立的完整水力场景。
+
+### Measurements.xlsx 数据结构
+
+标准水力测量工作簿使用五张工作表，每张表均以 `Timestamp` 为第一列，其余列为相应测点、管道或泄漏节点。每行表示同一时刻的测量记录。
+
+| 工作表名称 | 物理量 | 单位 | 列的含义 |
+| --- | --- | --- | --- |
+| `Pressures (m)` | 节点压力水头 | m | 压力传感器节点；全节点模式可包含全部原始用水节点。 |
+| `Demands (L_h)` | 节点用水量 | L/h | AMR 测点。 |
+| `Flows (m3_h)` | 管道或水泵流量 | m³/h | 流量传感器对应的管道或水泵。 |
+| `Levels (m)` | 水箱水位 | m | 水箱测点。 |
+| `LeakDemands (L_h)` | 泄漏流量 | L/h | 注入的泄漏节点或样本中的泄漏管道；无漏场景只有时间列。 |
+
+例如标准压力表的结构如下，数值仅用于示意：
+
+| Timestamp | n1 | n4 | n31 | … |
+| --- | ---: | ---: | ---: | --- |
+| 2018-01-01 00:00 | 35.20 | 34.80 | 36.10 | … |
+| 2018-01-01 00:05 | 35.18 | 34.77 | 36.05 | … |
+
+相同工作表名称并不保证不同工况的测点顺序或数据完全相同，比较场景时应以时间戳和列名对齐。新生成的普通场景漏量列使用泄漏节点名，如 `p257_leaknode`；单漏、多漏样本按管道编号保存漏量列。
+
+### 泄漏详情、配置与校验文件
+
+| 文件 | 内容 |
+| --- | --- |
+| `Leak_<pipe>.xlsx` | `Info` 表记录管道编号、最大漏口面积和直径、类型、起止及峰值时间；`Demand (m3_h)` 表记录该管道每个时点的泄漏流量，单位 m³/h。 |
+| `configuration.yalm` | 生成时真正生效的模型、时间范围、泄漏事件与测点配置。年度 Model/Real 覆盖和清空泄漏列表等操作均体现在这里。 |
+| `manifest.json` | 记录 INP 文件名与 SHA-256、配置来源、时间范围、采样步长、时点数、事件数、测点模式、求解模式、WNTR 版本和输出文件校验值。 |
+| `Measurements.pickle` | 单漏、多漏样本额外提供的 Python 序列化测量表字典，与 Excel 中的五张表对应。只应加载可信来源的 Pickle。 |
+
+已有归档工作簿不一定包含新生成器的配置和校验清单。新产物以实际生效配置为依据；清单中的哈希用于确认文件身份与完整性，不能单独证明与既有数据数值一致。
+
+### 数据读取和复现检查
+
+下面的代码仅演示读取数据目录中的测量文件，并不依赖任何检测、定位或训练流程：
+
+```python
+from pathlib import Path
+import pandas as pd
+
+scene = Path("datasets/l_town/simulated_scenarios/PUMP_DMA_C")
+tables = pd.read_excel(scene / "Measurements.xlsx", sheet_name=None)
+pressure = tables["Pressures (m)"].set_index("Timestamp")
+flow = tables["Flows (m3_h)"].set_index("Timestamp")
+pressure.index = pd.to_datetime(pressure.index)
+flow.index = pd.to_datetime(flow.index)
+print(pressure.shape, flow["PUMP_1"].head())
+```
+
+读取新生成的数据时，将 `scene` 指向对应运行编号下的场景目录即可。完整复现应核实时间范围、采样点数、事件数、传感器列和物理量单位；对于同一配置生成的产物，还应核对实际 INP 与配置的哈希。若需要与已有工作簿比较，应按时间戳和列名对齐后进行数值比较，而不是仅比较 Excel 文件大小或哈希。
+
+仓库根目录可运行配置与代码测试：
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
+
+## 外部基准
+
+### LeakDB
+
+[external_benchmarks/leakdb/](external_benchmarks/leakdb/) 是 Leakage Diagnosis Benchmark，保存多管网、多工况下的人工泄漏基准与配套工具。该目录收录 CCWI-WDSA 2018 的 Hanoi 示例、生成程序、MATLAB 基准算法和评分函数，不意味着所有上游网络的完整数据均在本仓库内。
+
+```text
+leakdb/
+├── README.md
+├── BENCHMARK/
+├── LICENSE.md/
+└── CCWI-WDSA2018/
+    ├── Benchmarks/
+    │   ├── Hanoi_CMH.zip
+    │   └── Hanoi_CMH/Hanoi_CMH.inp
+    ├── Dataset_Generator/
+    ├── Dataset_Generator_Py3/
+    ├── Detection Algorithms/
+    ├── Detection Algorithm Results/
+    ├── Scoring Function/
+    ├── Paper/
+    └── main.m
+```
+
+| 文件或目录 | 内容 |
+| --- | --- |
+| `Benchmarks/Hanoi_CMH.zip` | Hanoi 水力泄漏基准样例压缩包；相邻 INP 为对应管网。 |
+| `Dataset_Generator/`、`Dataset_Generator_Py3/` | 上游场景生成器及 Python 3 版本；`leakDataset.py` 组织泄漏和水力仿真，`demandGenerator.py` 生成需水模式。 |
+| `networks/`、`weekPat_*.mat`、`yearOffset_*.mat`、`wn.pickle` | 生成器配套的管网、周期性用水模式、年度偏移参数及序列化管网对象。 |
+| `Detection Algorithms/`、`Detection Algorithm Results/` | MNF、NULL、RAND 三类示例算法及 Hanoi 场景 1–10 的标签结果。 |
+| `Scoring Function/`、`main.m` | 上游 MATLAB 评分程序及示例入口。 |
+| `Paper/`、`LICENSE.md/` | 上游论文与许可文件。 |
+
+**复现方法：**按照 [LeakDB 原始说明](external_benchmarks/leakdb/README.md)，在 MATLAB 中将工作目录设为 `CCWI-WDSA2018/` 并执行 `main.m` 可进入 Hanoi 示例。Python 生成程序应在各自的生成器目录内执行，先核对源码的 `INP`、场景数量、仿真时长和输出路径；Python 3 目录的说明指定 WNTR 0.2.1，应单独建立兼容环境，不能直接套用 L-Town 的 WNTR 1.2.0。
+
+```powershell
+cd datasets/external_benchmarks/leakdb/CCWI-WDSA2018/Dataset_Generator_Py3
+# 已安装兼容依赖并检查生成参数后
+python leakDataset.py
+```
+
+完整上游数据的获取方式以该目录 README 为准。
+
+### LeakG3PD
+
+[external_benchmarks/leakg3pd/](external_benchmarks/leakg3pd/) 是 LeakDB 的扩展版本。其生成方法强调压力与泄漏流量的物理一致性、在管段内部插入泄漏节点、更加多样的用水模式以及不同规模管网的模拟。此处保存生成器与多种管网模型，并非完整上游测量数据集。
+
+```text
+leakg3pd/
+├── README.md
+├── LICENSE.md
+├── inspectcomplementScenarios050325.py
+└── LeakG3PD_Dataset_Generator_Py3/
+    ├── leakG3PDDatasetGenerator.py
+    ├── demandGenerator.py
+    ├── demandGenerator2.py
+    ├── networks/
+    ├── weekPat_*.mat
+    ├── yearOffset_*.mat
+    └── wn.pickle
+```
+
+| 文件或目录 | 内容 |
+| --- | --- |
+| `leakG3PDDatasetGenerator.py` | 主生成器，按选定管网和场景参数生成水力数据及泄漏信息。 |
+| `demandGenerator.py`、`demandGenerator2.py` | 用水需求模式生成及扩展。 |
+| `networks/` | Net1、Hanoi、EPANET Net 3、Balerma、CalibrationNetworks、DMAs、LongTermImprovement、MarchiRural、NJ1、PA1、Water Sensor Network 2、多个 ky 系列及 modena 等管网；部分附有 `.LN` 文件。 |
+| `weekPat_*.mat`、`yearOffset_*.mat`、`wn.pickle` | 生成器依赖的需求模式和管网资产。 |
+| `inspectcomplementScenarios050325.py` | 上游场景检查与补充工具。 |
+
+**复现方法：**参考 [LeakG3PD 原始说明](external_benchmarks/leakg3pd/README.md) 选择所需管网和数据。生成脚本中的 `INP` 默认选择 Net1，仿真时长默认设置为一年；运行前需要检查相对路径、场景规模、输入模型及兼容依赖。
+
+```powershell
+cd datasets/external_benchmarks/leakg3pd/LeakG3PD_Dataset_Generator_Py3
+# 在独立的兼容 Python 环境中核对参数后
+python leakG3PDDatasetGenerator.py
+```
+
+LeakDB 和 LeakG3PD 的上游脚本采用各自的目录和依赖约定，部分路径使用 Windows 分隔符，不能将它们当作 `wdn_ld.simulation` 的入口。其完整环境及全部场景生成未在本项目统一环境中验证；原始 README 与许可文件是获取数据及复现的参考。
