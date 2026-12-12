@@ -5,7 +5,7 @@ import pandas as pd
 import multiprocessing
 from wdn_ld.paths import DETECTION, output_directory, prepared_input
 from deap import base, creator, tools, algorithms
-from wdn_ld.data_preprocessing.benchmark import DMA_C_sensors, leak_2018_data, leak_2019_data
+from wdn_ld.benchmark import DMA_C_sensors, leak_2018_data, leak_2019_data
 from wdn_ld.rfloma.diagnostics import ConcurrentLeakDiagnostic
 from wdn_ld.sequential_fuzzy_leakage_identification.fuzzy_inference import init_fis_params
 from multiprocessing import Pool

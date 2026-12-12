@@ -2,7 +2,7 @@
 import itertools
 import multiprocessing as mp
 from copy import deepcopy
-from wdn_ld.data_preprocessing.benchmark import DMA_AB_sensors
+from wdn_ld.benchmark import DMA_AB_sensors
 from wdn_ld.dynamic_hydraulic_feature_correction.pump_response import evaluate_pump_model
 from wdn_ld.paths import (
     LOCALIZATION,

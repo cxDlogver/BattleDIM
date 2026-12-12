@@ -17,7 +17,7 @@ DELEGATED_STAGES = {
 
 
 def _assemble(args):
-    from wdn_ld.data_preprocessing.workflow import assemble_benchmark_inputs
+    from wdn_ld.data_preprocessing.assemble import assemble_benchmark_inputs
 
     assemble_benchmark_inputs(export_pressure_csv=args.export_pressure_csv)
 

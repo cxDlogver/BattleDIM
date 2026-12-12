@@ -3,13 +3,11 @@ import argparse
 import os
 from pathlib import Path
 
+from wdn_ld.benchmark import ANNUAL_CONFIGS
 from wdn_ld.paths import network_path, simulation_run_path
 from wdn_ld.simulation.annual import configured_events, load_config, run
 
-CONFIGS = {
-    2018: "dataset_configuration_historical.yalm",
-    2019: "dataset_configuration_evaluation.yalm",
-}
+CONFIGS = ANNUAL_CONFIGS
 NETWORKS = {"Model": "L-TOWN_v2_Model.inp", "Real": "L-TOWN_v2_Real.inp"}
 
 

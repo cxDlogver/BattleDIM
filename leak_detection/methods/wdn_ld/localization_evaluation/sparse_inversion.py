@@ -9,7 +9,7 @@ from pathlib import Path
 from sklearn.linear_model import ElasticNet, Lasso
 from sklearn.preprocessing import StandardScaler
 from typing import Optional, Union
-from wdn_ld.data_preprocessing.benchmark import DMA_AB_sensors
+from wdn_ld.benchmark import DMA_AB_sensors
 from wdn_ld.localization_evaluation.scoring import get_active_leaks
 from wdn_ld.paths import prepared_input
 

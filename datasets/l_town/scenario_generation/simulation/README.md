@@ -25,6 +25,8 @@ python -m wdn_ld generate-annual --config dataset_configuration.yalm --scenario 
 
 ## 产物与后续交接
 
+年度配置映射由 `wdn_ld.benchmark.ANNUAL_CONFIGS` 统一维护，检测评价的事件列表也来自相同配置。两年特征拼接由 `wdn_ld.data_preprocessing.assemble` 执行。
+
 `datasets/l_town/simulated_scenarios/runs/<run_id>/` 下生成：
 
 | Model | Real |

@@ -2,7 +2,7 @@
 
 import pickle
 
-from wdn_ld.data_preprocessing.benchmark import DMA_AB_sensors, DMA_C_sensors
+from wdn_ld.benchmark import DMA_AB_sensors, DMA_C_sensors
 from wdn_ld.data_preprocessing.measurements import read_dataset, write_pressure
 from wdn_ld.paths import prepared_input, prepared_output, simulation_input
 

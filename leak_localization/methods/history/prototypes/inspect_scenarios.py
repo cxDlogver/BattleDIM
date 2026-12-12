@@ -1,7 +1,7 @@
 
 import pickle
 from pathlib import Path
-from wdn_ld.data_preprocessing.benchmark import DMA_AB_sensors
+from wdn_ld.benchmark import DMA_AB_sensors
 from wdn_ld.dynamic_hydraulic_feature_correction.pump_response import evaluate_pump_model
 from wdn_ld.paths import prepared_input, prepared_output, simulation_input
 from wdn_ld.rfloma.diagnostics import ConcurrentLeakDiagnostic as Main

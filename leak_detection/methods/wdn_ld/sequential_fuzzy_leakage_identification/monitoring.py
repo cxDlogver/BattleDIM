@@ -3,7 +3,7 @@
 import pickle
 
 from wdn_ld.ablation_studies.detectors import run_no_fis, run_no_state
-from wdn_ld.data_preprocessing.benchmark import DMA_AB_sensors, DMA_C_sensors
+from wdn_ld.benchmark import DMA_AB_sensors, DMA_C_sensors
 from wdn_ld.paths import handoff_output, prepared_input
 from wdn_ld.rfloma.cases import CASES, ZONES
 

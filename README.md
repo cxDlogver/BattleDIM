@@ -22,6 +22,8 @@ RFLOMA 的识别结果包含检测时刻和对应的传感器压力，原定位�
 
 ## 运行与复现
 
+公共基准定义位于 `leak_detection/methods/wdn_ld/benchmark.py`，年度泄漏事件从原有两份 YAML 配置提取；两年压力与漏量真值的拼接位于 `data_preprocessing/assemble.py`。传感器顺序和跨年事件口径保持不变。
+
 在仓库根目录使用 Python 3.9 或 3.10 安装可编辑包。Notebook 可使用 `python -m pip install -e ".[notebooks]"`。
 
 ~~~powershell

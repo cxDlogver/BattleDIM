@@ -2,7 +2,7 @@
 import os
 import pickle
 from pathlib import Path
-from wdn_ld.data_preprocessing.benchmark import DMA_AB_sensors, DMA_C_sensors
+from wdn_ld.benchmark import DMA_AB_sensors, DMA_C_sensors
 from wdn_ld.paths import prepared_input, prepared_output, simulation_input
 import pandas as pd
 

@@ -10,6 +10,7 @@ import numpy as np
 from multiprocessing import Pool
 import time
 
+from wdn_ld.benchmark import DMA_AB_sensors
 from wdn_ld.paths import CONFIG_ROOT, network_path, prepared_input, simulation_run_path
 
 results_folder = str(simulation_run_path("multiple_leak")) + "/"
@@ -287,10 +288,7 @@ if __name__ == "__main__":
     save_pipes = wn_config['save_pipes']
     wn = wntr.network.WaterNetworkModel(inp_file)
     # 传感器列表（按你提供）
-    DMA_AB_sensors = ['n54', 'n105', 'n114', 'n163', 'n188', 'n288', 'n296', 'n332', 'n342', 'n410', 'n415', 'n429',
-                     'n458', 'n469', 'n495', 'n506', 'n516', 'n519', 'n549', 'n613', 'n636', 'n644', 'n679', 'n722',
-                     'n726', 'n740', 'n752', 'n769', 'n229', 'n215']
-    DMA_C_sensors = ['n1', 'n4', 'n31']
+
 
     with open(prepared_input("sensor_max.pickle"), "rb") as f:
         sensor_max = pickle.load(f)

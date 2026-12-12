@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from wdn_ld.data_preprocessing.benchmark import leak_2019_data, leak_data
+from wdn_ld.benchmark import leak_2019_data, leak_data
 from wdn_ld.paths import network_path
 
 
