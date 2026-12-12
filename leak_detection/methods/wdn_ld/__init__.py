@@ -4,8 +4,9 @@ from .paths import REPOSITORY
 
 
 # Editable installs expose this package first. Include the other research stages
-# in its search path so the established wdn_ld.simulation/sarll imports still work.
+# in its search path so source checkouts use the same imports as installed packages.
 for package_parent in (
+    REPOSITORY / "datasets",
     REPOSITORY / "datasets/l_town/scenario_generation",
     REPOSITORY / "leak_localization/methods",
 ):

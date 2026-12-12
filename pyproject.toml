@@ -41,6 +41,7 @@ packages = [
 
 [tool.setuptools.package-dir]
 "" = "leak_detection/methods"
+"wdn_ld.data_preprocessing" = "datasets/data_preprocessing"
 "wdn_ld.simulation" = "datasets/l_town/scenario_generation/simulation"
 "wdn_ld.sarll" = "leak_localization/methods/sarll"
 "wdn_ld.sarll.prototypes" = "leak_localization/methods/history/prototypes"

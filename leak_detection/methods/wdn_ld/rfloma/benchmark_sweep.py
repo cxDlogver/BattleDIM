@@ -6,14 +6,14 @@ import pickle
 from copy import deepcopy
 from wdn_ld.benchmark import (DMA_AB_sensors, DMA_C_sensors,
                               leak_2018_data, leak_2019_data)
-from wdn_ld.paths import DETECTION, output_directory, prepared_input
+from wdn_ld.paths import DETECTION, output_directory, prepared_input, pressure_filename
 from wdn_ld.rfloma.diagnostics import ConcurrentLeakDiagnostic as Main
 
 
 
-with open(prepared_input("fix_pressure_2018.pickle"), "rb") as f:
+with open(prepared_input(pressure_filename("fix_pressure", 2018)), "rb") as f:
     fix_pressure_2018 = pickle.load(f)
-with open(prepared_input("fix_pressure_2019.pickle"), "rb") as f:
+with open(prepared_input(pressure_filename("fix_pressure", 2019)), "rb") as f:
     fix_pressure_2019 = pickle.load(f)
 
 

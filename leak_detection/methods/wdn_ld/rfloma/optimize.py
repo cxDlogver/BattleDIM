@@ -3,7 +3,7 @@ import pickle
 import numpy as np
 import pandas as pd
 import multiprocessing
-from wdn_ld.paths import DETECTION, output_directory, prepared_input
+from wdn_ld.paths import DETECTION, output_directory, prepared_input, pressure_filename
 from deap import base, creator, tools, algorithms
 from wdn_ld.benchmark import DMA_C_sensors, leak_2018_data, leak_2019_data
 from wdn_ld.rfloma.diagnostics import ConcurrentLeakDiagnostic
@@ -259,9 +259,9 @@ def optimize_fis_params_pso(
 # 7️⃣ 主程序入口
 # ======================
 if __name__ == "__main__":
-    with open(prepared_input("fix_pressure_2018.pickle"), "rb") as f:
+    with open(prepared_input(pressure_filename("fix_pressure", 2018)), "rb") as f:
         fix_pressure_2018 = pickle.load(f)
-    with open(prepared_input("fix_pressure_2019.pickle"), "rb") as f:
+    with open(prepared_input(pressure_filename("fix_pressure", 2019)), "rb") as f:
         fix_pressure_2019 = pickle.load(f)
 
     select_sensors = DMA_C_sensors

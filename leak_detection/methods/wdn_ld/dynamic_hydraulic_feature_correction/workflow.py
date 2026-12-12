@@ -2,9 +2,10 @@
 
 import pickle
 
+from wdn_ld.assemble import write_pressure
 from wdn_ld.benchmark import DMA_AB_sensors, DMA_C_sensors
-from wdn_ld.data_preprocessing.measurements import read_dataset, write_pressure
-from wdn_ld.paths import prepared_input, prepared_output, simulation_input
+from wdn_ld.data_preprocessing.measurements import read_dataset
+from wdn_ld.paths import prepared_input, prepared_output, save_pickle, simulation_input
 
 from .pump_response import evaluate_pump_model, get_dataset, train_pump_model
 
@@ -24,8 +25,7 @@ def load_pump_models():
                 prepared_input(f"PUMP_DMA_{zone}.pickle"),
             )
             zone_models = {sensor: train_pump_model(pressure[sensor], flow) for sensor in sensors}
-            with prepared_output(filename).open("wb") as stream:
-                pickle.dump(zone_models, stream)
+            save_pickle(prepared_output(filename), zone_models)
         models.update(zone_models)
     return models
 
@@ -42,5 +42,5 @@ def rebuild_annual_pressure():
                 read_dataset(simulation_input(name).parent, name) for name in simulations
             ]
             corrected, _, uncorrected, _ = evaluate_pump_model(models, leak, control)
-            write_pressure(f"{prefix}fix_pressure_{year}", corrected)
-            write_pressure(f"{prefix}pressure_{year}", uncorrected)
+            write_pressure(f"{prefix}fix_pressure", corrected, year=year)
+            write_pressure(f"{prefix}pressure", uncorrected, year=year)

@@ -14,6 +14,7 @@
 - [生成代码](#生成代码)
 - [运行与复现](#运行与复现)
 - [输出与读取](#输出与读取)
+- [data_preprocessing 源数据转换](#源数据转换)
 - [外部基准](#外部基准)
 
 ## 目录与输入
@@ -21,6 +22,10 @@
 ```text
 datasets/
 ├── README.md
+├── data_preprocessing/
+│   ├── __init__.py
+│   ├── measurements.py
+│   └── *.pickle                 # 11 份与源场景同名的测量缓存
 ├── l_town/
 │   ├── network_models/
 │   │   ├── L-TOWN_v2_Model.inp
@@ -55,6 +60,7 @@ datasets/
 
 | 目录 | 资产性质 | 说明 |
 | --- | --- | --- |
+| [data_preprocessing/](data_preprocessing/) | 源数据转换 | 将场景的 `Measurements.xlsx` 转换为同名缓存。详见[文件用途、读取和更新方法](#源数据转换)。 |
 | [network_models/](l_town/network_models/) | 模型输入 | EPANET INP 文件，描述管道、节点、水箱、水泵、用水模式和控制规则。 |
 | [benchmark_observations/](l_town/benchmark_observations/) | 固定数据 | 2018、2019 年基准观测工作簿，以及按管道和时间记录的泄漏流量真值。 |
 | [configuration/](l_town/scenario_generation/configuration/) | 生成依据 | YAML 场景参数和 CSV 样本清单，决定使用什么管网、何时泄漏、泄漏多大以及生成哪些样本。 |
@@ -73,6 +79,7 @@ flowchart TB
     A --> D["simulation<br/>WNTR 水力仿真"]
     B --> D
     D --> E["simulated_scenarios<br/>压力、流量、用水量、水位、漏量"]
+    E -->|年度、PUMP 与强弱漏场景| G["data_preprocessing<br/>测量缓存"]
     subgraph Reference["独立的基准数据"]
         F["benchmark_observations<br/>年度观测与逐管漏量真值"]
     end
@@ -743,7 +750,7 @@ runs/<run_id>/
 
 ### 数据读取和复现检查
 
-下面的代码仅演示读取数据目录中的测量文件，并不依赖任何检测、定位或训练流程：
+下面的示例直接从 Excel 读取测量表。要复用已有的 Pickle 缓存，请参阅[源数据转换](#源数据转换)。
 
 ```python
 from pathlib import Path
@@ -764,6 +771,81 @@ print(pressure.shape, flow["PUMP_1"].head())
 
 ```powershell
 python -m unittest discover -s tests -v
+```
+
+## 源数据转换
+
+### data_preprocessing 的职责
+
+[data_preprocessing/](data_preprocessing/) 将同名场景的 `Measurements.xlsx` 转成一份 `<场景名>.pickle`，供检测、定位和水力验证重复读取，省去每次解析大型 Excel 工作簿的开销。源工作簿保留在 [simulated_scenarios/](l_town/simulated_scenarios/) 下。
+
+以 C 区水泵响应校准场景为例，输入与缓存的对应关系如下。
+
+```text
+datasets/l_town/simulated_scenarios/PUMP_DMA_C/Measurements.xlsx
+    ↓ read_dataset()
+datasets/data_preprocessing/PUMP_DMA_C.pickle
+```
+
+[`__init__.py`](data_preprocessing/__init__.py) 声明 Python 包 `wdn_ld.data_preprocessing`。[measurements.py](data_preprocessing/measurements.py) 中的 `read_dataset(dir, filename)` 负责读取和转换。`dir` 是场景的父目录，`filename` 是场景目录名，例如 `PUMP_DMA_C`，无需添加扩展名。
+
+### 11 份缓存及其用途
+
+年度场景中的 `<年>` 分别取 `2018` 和 `2019`。下表中的每个文件都保留一个场景的测量数据。
+
+| 来源 | 缓存文件 | 数量 | 下游用途 |
+| --- | --- | ---: | --- |
+| Model 年度场景 | `leak_dataset_<年>.pickle`、`no_leak_dataset_<年>.pickle` | 4 | 同年有漏与无漏工况配对计算压力差。2018 年无漏缓存还用作泵响应校准和定位的基线。 |
+| Real 年度场景 | `real_dataset_<年>.pickle`、`real_no_dataset_<年>.pickle` | 4 | 在 Real 管网下计算同年工况差异，供模型迁移实验使用。 |
+| 水泵响应校准 | `PUMP_DMA_AB.pickle`、`PUMP_DMA_C.pickle` | 2 | 分别与 2018 年无漏基线配对，提供 AB、C 两区泵流量和压力的测量数据。 |
+| 强漏遮蔽弱漏 | `strong_weak_leak_masking.pickle` | 1 | 验证强漏 `p461` 对弱漏 `p427` 识别的影响。 |
+
+单漏和多漏的 `Measurements.pickle` 由仿真器直接写入各样本目录。`benchmark_observations/` 下的观测工作簿和真值 CSV 也不在这 11 份缓存中。压力差、修正压力差和训练好的泵模型由[泄漏检测流程](../leak_detection/methods/wdn_ld/目录结构与复现说明.md)生成，默认保存在 `experimental_results/leak_detection/`。
+
+### 读取测量表
+
+按[运行与复现](#运行与复现)安装项目后，在仓库根目录运行以下 Python 示例。`read_dataset()` 返回以[工作表原名](#measurementsxlsx-数据结构)为键、以 pandas DataFrame 为值的字典。只加载可信来源的 Pickle 文件。
+
+```python
+import pandas as pd
+from wdn_ld.data_preprocessing.measurements import read_dataset
+from wdn_ld.paths import prepared_input, simulation_input
+
+name = "PUMP_DMA_C"
+scene = simulation_input(name)
+tables = read_dataset(scene.parent, name)
+print(prepared_input(f"{name}.pickle"))
+
+def by_time(table):
+    frame = table.set_index("Timestamp") if "Timestamp" in table.columns else table.copy()
+    frame.index = pd.to_datetime(frame.index)
+    return frame
+
+pressure = by_time(tables["Pressures (m)"])
+pump_flow = by_time(tables["Flows (m3_h)"])["PUMP_1"]
+print(pressure.shape, pump_flow.head())
+```
+
+新转换的工作簿保留 `Timestamp` 列，部分已有缓存已将它设为索引。示例兼容两种布局，只在内存中整理时间索引。跨场景计算压力差或训练模型前，还需核对时间范围、采样间隔和测点名称。
+
+### 缓存复用与更新
+
+- **读取已有场景**时，优先复用缓存。找不到缓存才读取 Excel 的全部工作表并保存。直接替换原目录中的 Excel 不会触发修改时间检查。
+- **读取本次运行生成的场景**时，若传入的工作簿位于 `<WDN_RUN_ROOT>/datasets/l_town/simulated_scenarios/runs/<WDN_RUN_ID>/<场景名>/`，会重新转换并更新同名缓存。
+- **指定输出根目录**时，缓存写入 `<WDN_RUN_ROOT>/datasets/data_preprocessing/`。读取时优先查找该目录，再查找仓库内的同名缓存。相同输出根下的各个 `WDN_RUN_ID` 共用缓存。需要隔离不同版本时，请使用不同的 `WDN_RUN_ROOT`。
+
+若要逐个读取这 11 个场景并补齐缺少的缓存，可遍历 [paths.py](../leak_detection/methods/wdn_ld/paths.py) 中的 `PREPROCESSING_INPUTS`。以下代码按上述规则复用或更新缓存，不运行水力仿真或模型训练。`python -m wdn_ld prepare` 用于拼接已有年度压力差和漏量真值，不会批量转换工作簿。
+
+```python
+from pathlib import Path
+from wdn_ld.data_preprocessing.measurements import read_dataset
+from wdn_ld.paths import PREPROCESSING_INPUTS, prepared_input, simulation_input
+
+for filename in sorted(PREPROCESSING_INPUTS):
+    name = Path(filename).stem
+    scene = simulation_input(name)
+    read_dataset(scene.parent, name)
+    print(prepared_input(filename))
 ```
 
 ## 外部基准

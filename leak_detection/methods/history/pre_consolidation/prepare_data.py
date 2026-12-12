@@ -32,10 +32,10 @@ filename = "PUMP_DMA_AB"
 read_dataset(simulation_input(filename).parent, filename)
 print("模拟DMA AB区域泄漏数据加载完成")
 
-# 验证压力校正的数据
-filename = 'pressure_reset'
-read_dataset(simulation_input(filename).parent, filename)
-print("验证压力校正的数据加载完成")
+# 强漏遮蔽弱漏场景，用于验证压力校正
+scenario = simulation_input("strong_weak_leak_masking")
+read_dataset(scenario.parent, scenario.name)
+print("强漏遮蔽弱漏场景数据加载完成")
 
 
 # 2018 和 2019 数据 合并

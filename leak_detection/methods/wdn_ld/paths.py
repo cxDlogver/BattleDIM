@@ -1,14 +1,20 @@
 """Resolve datasets, stage-owned artifacts and cross-stage results."""
 
 import os
+import pickle
 import re
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 REPOSITORY = Path(__file__).resolve().parents[3]
 DETECTION = "leak_detection"
 LOCALIZATION = "leak_localization"
 SHARED = "experimental_results"
+PREPROCESSING = Path("datasets/data_preprocessing")
+DETECTION_RESULTS = Path(SHARED) / DETECTION
+LOCALIZATION_RESULTS = Path(SHARED) / LOCALIZATION
+DETECTION_CACHE = Path(DETECTION) / "cache"
 STAGES = {DETECTION, LOCALIZATION}
 
 
@@ -23,6 +29,7 @@ if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", RUN_ID):
     raise ValueError("WDN_RUN_ID must be a single directory name.")
 
 HISTORICAL_DIRECTORIES = (
+    REPOSITORY / PREPROCESSING / "historical",
     REPOSITORY / SHARED / "historical",
     *(REPOSITORY / stage / kind / "historical"
       for stage in STAGES for kind in ("analysis_inputs", "analysis_outputs")),
@@ -37,11 +44,9 @@ SIMULATED = LTOWN / "simulated_scenarios"
 CONFIG_ROOT = REPOSITORY / "datasets" / "l_town" / "scenario_generation" / "configuration"
 SARLL_CONFIG = REPOSITORY / LOCALIZATION / "methods" / "configuration" / "sarll_daily.yalm"
 
-SHARED_INPUTS = {
-    "no_leak_dataset_2018.pickle": "hydraulic_baselines",
-    "Sensitivity_Matrix.pickle": "hydraulic_sensitivity",
-    "PUMP_AB_model.pickle": "pump_response_models",
-    "PUMP_C_model.pickle": "pump_response_models",
+# Legacy groups are read only when a cache has not yet been migrated.
+DETECTION_CACHES = {
+    "leak_demands.csv": "evaluation_inputs",
     "MultipleLeak.pickle": "scenario_cache",
 }
 LOCALIZATION_INPUTS = {
@@ -61,22 +66,54 @@ LOCALIZATION_INPUTS = {
     "pipe_values_fuzzy.pickle": "historical_estimates",
 }
 GROUND_TRUTH = {"2018_leak_demand.csv", "2019_leak_demand.csv"}
-DETECTION_INPUTS = {
-    **{
-        f"{stem}{suffix}.pickle": "pressure_features"
-        for stem in ("pressure", "fix_pressure", "real_pressure", "real_fix_pressure")
-        for suffix in ("", "_2018", "_2019")
-    },
+MASKING_SCENARIO = "strong_weak_leak_masking"
+_LEGACY_MASKING_SCENARIO = "pressure_reset"
+PRESSURE_FEATURES = {
+    "pressure": ("leak_dataset", "pressure_diff"),
+    "fix_pressure": ("leak_dataset", "corrected_pressure_diff"),
+    "real_pressure": ("real_dataset", "pressure_diff"),
+    "real_fix_pressure": ("real_dataset", "corrected_pressure_diff"),
+}
+
+
+def pressure_filename(stem, year=None):
+    """Name a pressure difference after its leaking scenario and time span."""
+    source, feature = PRESSURE_FEATURES[stem]
+    period = "2018_2019" if year is None else str(year)
+    return f"{source}_{period}_{feature}.pickle"
+
+
+# Accept existing callers and older caches with names like fix_pressure_2018.
+_PRESSURE_ALIASES = {
+    f"{stem}{suffix}.pickle": pressure_filename(stem, year)
+    for stem in PRESSURE_FEATURES
+    for year, suffix in ((None, ""), (2018, "_2018"), (2019, "_2019"))
+}
+_ARTIFACT_ALIASES = {
+    **_PRESSURE_ALIASES,
+    f"{_LEGACY_MASKING_SCENARIO}.pickle": f"{MASKING_SCENARIO}.pickle",
+}
+_LEGACY_NAMES = {new: old for old, new in _ARTIFACT_ALIASES.items()}
+
+# Groups are used only to locate copies made before the flat layout.
+DETECTION_ARTIFACTS = {
+    **{name: "pressure_features" for name in _PRESSURE_ALIASES.values()},
+    "PUMP_AB_model.pickle": "pump_response_models",
+    "PUMP_C_model.pickle": "pump_response_models",
+}
+PREPROCESSING_INPUTS = {
     **{
         f"{stem}_{year}.pickle": "annual_simulation_cache"
         for stem in ("leak_dataset", "no_leak_dataset", "real_dataset", "real_no_dataset")
         for year in (2018, 2019)
     },
-    "leak_demands.csv": "evaluation_inputs",
-    "sensor_sort.pickle": "evaluation_inputs",
+    "no_leak_dataset_2018.pickle": "hydraulic_baselines",
     "PUMP_DMA_AB.pickle": "pump_response_calibration",
     "PUMP_DMA_C.pickle": "pump_response_calibration",
-    "pressure_reset.pickle": "hydraulic_validation",
+    f"{MASKING_SCENARIO}.pickle": "hydraulic_validation",
+}
+DETECTION_INPUTS = {
+    "sensor_sort.pickle": "evaluation_inputs",
     "pump_response_trials": "hydraulic_validation",
     "pumps_diff_Q.csv": "hydraulic_validation",
     "sensors_diff_P.csv": "hydraulic_validation",
@@ -114,17 +151,17 @@ def _run(directory):
     return path
 
 
-def _read(directory, filename, legacy=None):
-    roots = (_run(directory), _historical(directory))
-    if legacy is not None:
-        for root in roots:
-            for candidate in (filename, legacy):
+def _read(directory, filename, *alternatives, legacy_directory=None):
+    # An existing run always takes precedence over a historical copy.
+    directories = (directory,) if legacy_directory is None else (directory, legacy_directory)
+    for resolve in (_run, _historical):
+        for source in directories:
+            root = resolve(source)
+            for candidate in (filename, *alternatives):
                 path = _isolated_path(root, candidate)
                 if path.exists():
                     return path
-        return _isolated_path(roots[-1], filename)
-    local = _isolated_path(roots[0], filename)
-    return local if local.exists() else _isolated_path(roots[-1], filename)
+    return _isolated_path(_historical(directory), filename)
 
 
 def _write(directory, filename):
@@ -154,10 +191,21 @@ def output_input(stage, *parts):
     return _read(_stage_directory(stage, "analysis_outputs"), _relative(*parts))
 
 
-def _prepared_artifact(filename):
+def _prepared_artifact(filename, preprocessing_group=None):
     name = _relative(filename)
-    if name.name in SHARED_INPUTS:
-        return _relative(SHARED), _relative(SHARED_INPUTS[name.name], name)
+    name = Path(_ARTIFACT_ALIASES.get(str(name), name))
+    if str(name) in DETECTION_ARTIFACTS or preprocessing_group == "pressure_features":
+        if len(name.parts) != 1:
+            raise ValueError("Detection artifacts require a single filename.")
+        return DETECTION_RESULTS, name
+    if str(name) in PREPROCESSING_INPUTS or preprocessing_group is not None:
+        if len(name.parts) != 1:
+            raise ValueError("Preprocessing requires a single filename.")
+        return PREPROCESSING, name
+    if str(name) in DETECTION_CACHES:
+        return DETECTION_CACHE, name
+    if name == Path("Sensitivity_Matrix.pickle"):
+        return LOCALIZATION_RESULTS, name
     if name.name in LOCALIZATION_INPUTS:
         return (
             _stage_directory(LOCALIZATION, "analysis_inputs"),
@@ -168,31 +216,92 @@ def _prepared_artifact(filename):
     return _stage_directory(DETECTION, "analysis_inputs"), name
 
 
-def prepared_input(filename):
+def _flat_path(root, directory, filename):
+    return _isolated_path(_isolated_path(root, directory), filename)
+
+
+def _flat_input(directory, filename, group):
+    """Read new results first, falling back to pre-migration locations."""
+    alias = _LEGACY_NAMES.get(filename.name)
+    names = (filename,) if alias is None else (filename, Path(alias))
+    roots = tuple(dict.fromkeys((RUN_ROOT, REPOSITORY)))
+    locations = (directory, PREPROCESSING) if group == "pressure_features" else (directory,)
+    for location in locations:
+        for root in roots:
+            for name in names:
+                path = _flat_path(root, location, name)
+                if path.is_file():
+                    return path
+
+    # Legacy pump models were shared. Measurement and pressure caches were
+    # stored by run ID, either under datasets or in the stage input folders.
+    candidates = [p for name in names for p in (_relative(group, name), name)]
+    if group in ("pump_response_models", "scenario_cache", "hydraulic_sensitivity"):
+        previous = _read(Path(SHARED), *candidates)
+    elif directory == DETECTION_CACHE:
+        previous = _read(_stage_directory(DETECTION, "analysis_inputs"), *candidates)
+    else:
+        legacy = (_relative(SHARED) if group == "hydraulic_baselines"
+                  else _stage_directory(DETECTION, "analysis_inputs"))
+        previous = _read(PREPROCESSING, *candidates, legacy_directory=legacy)
+    return previous if previous.is_file() else _flat_path(RUN_ROOT, directory, filename)
+
+
+def prepared_input(filename, *, preprocessing_group=None):
     name = _relative(filename)
     if name.name in GROUND_TRUTH:
         return _isolated_path(OBSERVATIONS, "leakage_ground_truth", name)
-    directory, artifact = _prepared_artifact(name)
-    legacy = name if directory == _stage_directory(DETECTION, "analysis_inputs") and name != artifact else None
-    return _read(directory, artifact, legacy=legacy)
+    directory, artifact = _prepared_artifact(name, preprocessing_group)
+    if directory == DETECTION_CACHE:
+        return _flat_input(directory, artifact, DETECTION_CACHES[artifact.name])
+    if directory == LOCALIZATION_RESULTS:
+        return _flat_input(directory, artifact, "hydraulic_sensitivity")
+    if directory in (PREPROCESSING, DETECTION_RESULTS):
+        groups = DETECTION_ARTIFACTS if directory == DETECTION_RESULTS else PREPROCESSING_INPUTS
+        return _flat_input(directory, artifact, groups.get(artifact.name, preprocessing_group))
+    if directory == _stage_directory(DETECTION, "analysis_inputs") and name != artifact:
+        return _read(directory, artifact, name)
+    return _read(directory, artifact)
 
 
-def prepared_output(filename):
+def prepared_output(filename, *, preprocessing_group=None):
     if _relative(filename).name in GROUND_TRUTH:
         raise ValueError("Benchmark leakage ground truth is a read-only dataset input.")
-    return _write(*_prepared_artifact(filename))
+    directory, artifact = _prepared_artifact(filename, preprocessing_group)
+    if directory in (PREPROCESSING, DETECTION_RESULTS, LOCALIZATION_RESULTS, DETECTION_CACHE):
+        path = _flat_path(RUN_ROOT, directory, artifact)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        return path
+    return _write(directory, artifact)
+
+
+def save_pickle(target, data):
+    """Replace a pickle only after serialization succeeds."""
+    with TemporaryDirectory(dir=target.parent) as temp:
+        staged = Path(temp) / target.name
+        with staged.open("wb") as stream:
+            pickle.dump(data, stream)
+        staged.replace(target)
 
 
 def handoff_input(filename):
-    return _read(_relative(SHARED), _relative("detection_to_localization", filename))
+    """Figure notebooks may fall back to archived handoffs."""
+    current = handoff_run_input(filename)
+    if current.is_file():
+        return current
+    return _isolated_path(_historical(SHARED), "detection_to_localization", filename)
 
 
 def handoff_run_input(filename):
-    return _isolated_path(_run(_relative(SHARED)), "detection_to_localization", filename)
+    """Localization must use the alarms computed for this exact run."""
+    cache = _isolated_path(RUN_ROOT, DETECTION_CACHE, "detection_to_localization", RUN_ID)
+    return _isolated_path(cache, filename)
 
 
 def handoff_output(filename):
-    return _write(_relative(SHARED), _relative("detection_to_localization", filename))
+    path = handoff_run_input(filename)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
 
 
 def detection_result(filename):
@@ -218,8 +327,22 @@ def simulation_run_path(scenario):
 
 
 def simulation_input(scenario):
-    active = simulation_run_path(scenario)
-    return active if active.exists() else _isolated_path(SIMULATED, scenario)
+    """Look in this run first, then in the main and archived scenario directories."""
+    name = _relative(scenario)
+    candidates = (name,)
+    aliases = (MASKING_SCENARIO, _LEGACY_MASKING_SCENARIO)
+    if name.parts and name.parts[0] in aliases:
+        candidates = tuple(Path(alias, *name.parts[1:]) for alias in aliases)
+    for candidate in candidates:
+        active = simulation_run_path(candidate)
+        if active.exists():
+            return active
+    for prefix in ("", "history"):
+        for candidate in candidates:
+            path = _isolated_path(SIMULATED, prefix, candidate)
+            if path.exists():
+                return path
+    return _isolated_path(SIMULATED, candidates[0])
 
 
 def simulation_output(scenario):

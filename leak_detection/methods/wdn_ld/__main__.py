@@ -11,13 +11,14 @@ DELEGATED_STAGES = {
     "report": ("wdn_ld.rfloma.report", "Rebuild RFLOMA scores and comparison tables."),
     "generate-annual": ("wdn_ld.simulation.generate_annual", "Generate annual L-Town hydraulic scenarios."),
     "simulate": ("wdn_ld.simulation.single_leak", "Generate L-Town single-leak scenarios."),
+    "simulate-multiple": ("wdn_ld.simulation.multiple_leak", "Generate multiple-leak scenarios."),
     "sarll": ("wdn_ld.sarll.experiment", "Run the SARLL concurrent localization experiment."),
     "sarll-report": ("wdn_ld.sarll.report", "Rebuild the SARLL localization report."),
 }
 
 
 def _assemble(args):
-    from wdn_ld.data_preprocessing.assemble import assemble_benchmark_inputs
+    from wdn_ld.assemble import assemble_benchmark_inputs
 
     assemble_benchmark_inputs(export_pressure_csv=args.export_pressure_csv)
 
