@@ -7,6 +7,7 @@ of Excellence. Preserve the historical PDD leakage equations and XLSX schema.
 
 import hashlib
 import json
+import pickle
 import tempfile
 from math import sqrt
 from pathlib import Path
@@ -65,6 +66,21 @@ def _incipient_pattern(count, start, end, peak, diameter):
     return pattern
 
 
+def _sample_pattern(count, start, end, peak, diameter):
+    """Preserve the original single/multiple sample ramps and WNTR wraparound."""
+    # Historical samples used arange with a floating step. For some diameters
+    # this includes an extra peak point. A 287-value day repeats at tick 288.
+    step = diameter / (peak - start + 1)
+    ramp = np.arange(step, diameter, step)
+    coefficient = 0.75 * sqrt(2 / 1000) * 990.27 * 3.14159
+    return np.concatenate((
+        np.zeros(start),
+        coefficient * (ramp / 2) ** 2,
+        np.full(end - peak + 1, coefficient * (diameter / 2) ** 2),
+        np.zeros(max(0, count - end - 2)),
+    ))
+
+
 def _table(frame, columns, timestamps, scale=1):
     # Preserve the configured network's order (as in the original generator).
     # Reject missing or incomplete data instead of silently truncating a year.
@@ -90,8 +106,14 @@ def run(filename, *, scenario=None, network=None, leakage=None, full_nodes=False
     elif leakage is True and not configured_events(config):
         raise ValueError("A leakage scenario needs at least one event.")
 
+    return run_config(config, filename, scenario or Path(filename).stem, full_nodes=full_nodes)
+
+
+def run_config(config, filename, scenario, *, full_nodes=False):
+    """Publish an effective configuration, preserving each dataset's output schema."""
+    sample = config.get("format") == "leak_sample"
     inp = network_path(config["Network"]["filename"])
-    output = simulation_run_path(scenario or Path(filename).stem)
+    output = simulation_run_path(scenario)
     if output.exists():
         raise FileExistsError(f"Scenario already exists: {output}; use a new WDN_RUN_ID.")
     if not inp.is_file():
@@ -135,7 +157,8 @@ def run(filename, *, scenario=None, network=None, leakage=None, full_nodes=False
         node = wn.get_node(node_name)
         area = 3.14159 * (diameter / 2) ** 2
         if kind == "incipient":
-            pattern = _incipient_pattern(len(timestamps), st, et, pt, diameter)
+            make_pattern = _sample_pattern if sample else _incipient_pattern
+            pattern = make_pattern(len(timestamps), st, et, pt, diameter)
             wn.add_pattern(node_name, pattern)
             node.demand_timeseries_list[0].base_value = 1
             node.demand_timeseries_list[0].pattern_name = node_name
@@ -161,8 +184,8 @@ def run(filename, *, scenario=None, network=None, leakage=None, full_nodes=False
         "Levels (m)": _table(results.node["pressure"], levels, timestamps),
     }
     leak_table = pd.DataFrame({"Timestamp": timestamps})
-    for _, node_name, key, *_ in records:
-        leak_table[node_name] = _table(
+    for pipe, node_name, key, *_ in records:
+        leak_table[pipe if sample else node_name] = _table(
             results.node[key], [node_name], timestamps, 3600000
         )[node_name]
     tables["LeakDemands (L_h)"] = leak_table
@@ -172,8 +195,13 @@ def run(filename, *, scenario=None, network=None, leakage=None, full_nodes=False
     with tempfile.TemporaryDirectory(prefix=".annual-", dir=output.parent) as temp:
         staging = Path(temp) / "scenario"
         staging.mkdir()
-        leakages_dir = staging / "Leakages"
-        leakages_dir.mkdir()
+        if sample:
+            leakages_dir = staging
+            with (staging / "Measurements.pickle").open("wb") as stream:
+                pickle.dump(tables, stream)
+        else:
+            leakages_dir = staging / "Leakages"
+            leakages_dir.mkdir()
         for pipe, node_name, key, area, diameter, kind, st, et, pt in records:
             info = pd.DataFrame({
                 "Description": ["Leak Pipe", "Leak Area", "Leak Diameter", "Leak Type",
@@ -201,6 +229,8 @@ def run(filename, *, scenario=None, network=None, leakage=None, full_nodes=False
             "configuration_sha256": _digest(staging / "configuration.yalm"),
             "measurements_sha256": _digest(staging / "Measurements.xlsx"),
         }
+        if sample:
+            manifest["pickle_sha256"] = _digest(staging / "Measurements.pickle")
         (staging / "manifest.json").write_text(
             json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         if output.exists():

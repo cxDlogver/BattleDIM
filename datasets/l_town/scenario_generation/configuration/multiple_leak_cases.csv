@@ -1,0 +1,4006 @@
+id,type,profile,pipes
+0,incipient,14d,p498
+1,incipient,14d,p457
+2,incipient,14d,p175
+3,incipient,14d,p77
+4,incipient,14d,p874
+5,incipient,14d,p544
+6,incipient,14d,p110
+7,incipient,14d,p780
+8,incipient,14d,p510
+9,incipient,14d,p731
+10,incipient,14d,p93
+11,incipient,14d,p741
+12,incipient,14d,p533
+13,incipient,14d,p198
+14,incipient,14d,p385
+15,incipient,14d,p698
+16,incipient,14d,p743
+17,incipient,14d,p423
+18,incipient,14d,p878
+19,incipient,14d,p742
+20,incipient,14d,p188
+21,incipient,14d,p61
+22,incipient,14d,p90
+23,incipient,14d,p480
+24,incipient,14d,p684
+25,incipient,14d,p726
+26,incipient,14d,p649
+27,incipient,14d,p189
+28,incipient,14d,p372
+29,incipient,14d,p756
+30,incipient,14d,p169
+31,incipient,14d,p437
+32,incipient,14d,p563
+33,incipient,14d,p551
+34,incipient,14d,p79
+35,incipient,14d,p729
+36,incipient,14d,p839
+37,incipient,14d,p609
+38,incipient,14d,p435
+39,incipient,14d,p393
+40,incipient,14d,p231
+41,incipient,14d,p448
+42,incipient,14d,p598
+43,incipient,14d,p135
+44,incipient,14d,p322
+45,incipient,14d,p764
+46,incipient,14d,p181
+47,incipient,14d,p549
+48,incipient,14d,p818
+49,incipient,14d,p766
+50,incipient,14d,p894
+51,incipient,14d,p754
+52,incipient,14d,p506
+53,incipient,14d,p559
+54,incipient,14d,p903
+55,incipient,14d,p511
+56,incipient,14d,p882
+57,incipient,14d,p752
+58,incipient,14d,p681
+59,incipient,14d,p477
+60,incipient,14d,p4
+61,incipient,14d,p540
+62,incipient,14d,p699
+63,incipient,14d,p538
+64,incipient,14d,p215
+65,incipient,14d,p548
+66,incipient,14d,p842
+67,incipient,14d,p483
+68,incipient,14d,p687
+69,incipient,14d,p716
+70,incipient,14d,p557
+71,incipient,14d,p693
+72,incipient,14d,p518
+73,incipient,14d,p637
+74,incipient,14d,p123
+75,incipient,14d,p125
+76,incipient,14d,p481
+77,incipient,14d,p706
+78,incipient,14d,p721
+79,incipient,14d,p357
+80,incipient,14d,p82
+81,incipient,14d,p330
+82,incipient,14d,p324
+83,incipient,14d,p41
+84,incipient,14d,p804
+85,incipient,14d,p812
+86,incipient,14d,p479
+87,incipient,14d,p88
+88,incipient,14d,p174
+89,incipient,14d,p178
+90,incipient,14d,p63
+91,incipient,14d,p884
+92,incipient,14d,p520
+93,incipient,14d,p719
+94,incipient,14d,p104
+95,incipient,14d,p81
+96,incipient,14d,p426
+97,incipient,14d,p344
+98,incipient,14d,p465
+99,incipient,14d,p482
+100,incipient,14d,p107
+101,incipient,14d,p896
+102,incipient,14d,p596
+103,incipient,14d,p420
+104,incipient,14d,p825
+105,incipient,14d,p395
+106,incipient,14d,p587
+107,incipient,14d,p210
+108,incipient,14d,p343
+109,incipient,14d,p854
+110,incipient,14d,p164
+111,incipient,14d,p329
+112,incipient,14d,p34
+113,incipient,14d,p237
+114,incipient,14d,p571
+115,incipient,14d,p672
+116,incipient,14d,p512
+117,incipient,14d,p757
+118,incipient,14d,p87
+119,incipient,14d,p634
+120,incipient,14d,p528
+121,incipient,14d,p619
+122,incipient,14d,p361
+123,incipient,14d,p560
+124,incipient,14d,p589
+125,incipient,14d,p492
+126,incipient,14d,p696
+127,incipient,14d,p40
+128,incipient,14d,p700
+129,incipient,14d,p656
+130,incipient,14d,p345
+131,incipient,14d,p449
+132,incipient,14d,p532
+133,incipient,14d,p69
+134,incipient,14d,p521
+135,incipient,14d,p163
+136,incipient,14d,p728
+137,incipient,14d,p841
+138,incipient,14d,p875
+139,incipient,14d,p536
+140,incipient,14d,p564
+141,incipient,14d,p586
+142,incipient,14d,p60
+143,incipient,14d,p490
+144,incipient,14d,p204
+145,incipient,14d,p200
+146,incipient,14d,p450
+147,incipient,14d,p456
+148,incipient,14d,p101
+149,incipient,14d,p167
+150,incipient,14d,p799
+151,incipient,14d,p740
+152,incipient,14d,p438
+153,incipient,14d,p655
+154,incipient,14d,p556
+155,incipient,14d,p615
+156,incipient,14d,p434
+157,incipient,14d,p755
+158,incipient,14d,p484
+159,incipient,14d,p180
+160,incipient,14d,p617
+161,incipient,14d,p405
+162,incipient,14d,p778
+163,incipient,14d,p674
+164,incipient,14d,p365
+165,incipient,14d,p228
+166,incipient,14d,p765
+167,incipient,14d,p473
+168,incipient,14d,p880
+169,incipient,14d,p664
+170,incipient,14d,p460
+171,incipient,14d,p130
+172,incipient,14d,p826
+173,incipient,14d,p168
+174,incipient,14d,p592
+175,incipient,14d,p205
+176,incipient,14d,p828
+177,incipient,14d,p613
+178,incipient,14d,p781
+179,incipient,14d,p879
+180,incipient,14d,p863
+181,incipient,14d,p67
+182,incipient,14d,p535
+183,incipient,14d,p770
+184,incipient,14d,p120
+185,incipient,14d,p332
+186,incipient,14d,p418
+187,incipient,14d,p601
+188,incipient,14d,p651
+189,incipient,14d,p558
+190,incipient,14d,p411
+191,incipient,14d,p106
+192,incipient,14d,p428
+193,incipient,14d,p62
+194,incipient,14d,p376
+195,incipient,14d,p86
+196,incipient,14d,p690
+197,incipient,14d,p378
+198,incipient,14d,p574
+199,incipient,14d,p3
+200,incipient,1d,p788
+201,incipient,1d,p299
+202,incipient,1d,p97
+203,incipient,1d,p319
+204,incipient,1d,p740
+205,incipient,1d,p550
+206,incipient,1d,p49
+207,incipient,1d,p307
+208,incipient,1d,p48
+209,incipient,1d,p486
+210,incipient,1d,p1
+211,incipient,1d,p119
+212,incipient,1d,p317
+213,incipient,1d,p554
+214,incipient,1d,p468
+215,incipient,1d,p673
+216,incipient,1d,p830
+217,incipient,1d,p857
+218,incipient,1d,p86
+219,incipient,1d,p338
+220,incipient,1d,p792
+221,incipient,1d,p593
+222,incipient,1d,p465
+223,incipient,1d,p497
+224,incipient,1d,p79
+225,incipient,1d,p321
+226,incipient,1d,p219
+227,incipient,1d,p262
+228,incipient,1d,p459
+229,incipient,1d,p777
+230,incipient,1d,p179
+231,incipient,1d,p175
+232,incipient,1d,p716
+233,incipient,1d,p860
+234,incipient,1d,p258
+235,incipient,1d,p876
+236,incipient,1d,p44
+237,incipient,1d,p723
+238,incipient,1d,p874
+239,incipient,1d,p856
+240,incipient,1d,p731
+241,incipient,1d,p652
+242,incipient,1d,p285
+243,incipient,1d,p601
+244,incipient,1d,p206
+245,incipient,1d,p670
+246,incipient,1d,p763
+247,incipient,1d,p609
+248,incipient,1d,p806
+249,incipient,1d,p439
+250,incipient,1d,p483
+251,incipient,1d,p7
+252,incipient,1d,p431
+253,incipient,1d,p371
+254,incipient,1d,p164
+255,incipient,1d,p128
+256,incipient,1d,p477
+257,incipient,1d,p248
+258,incipient,1d,p621
+259,incipient,1d,p848
+260,incipient,1d,p812
+261,incipient,1d,p404
+262,incipient,1d,p200
+263,incipient,1d,p373
+264,incipient,1d,p387
+265,incipient,1d,p20
+266,incipient,1d,p605
+267,incipient,1d,p491
+268,incipient,1d,p195
+269,incipient,1d,p784
+270,incipient,1d,p902
+271,incipient,1d,p290
+272,incipient,1d,p344
+273,incipient,1d,p109
+274,incipient,1d,p720
+275,incipient,1d,p228
+276,incipient,1d,p413
+277,incipient,1d,p762
+278,incipient,1d,p596
+279,incipient,1d,p398
+280,incipient,1d,p798
+281,incipient,1d,p440
+282,incipient,1d,p798
+283,incipient,1d,p493
+284,incipient,1d,p388
+285,incipient,1d,p489
+286,incipient,1d,p832
+287,incipient,1d,p754
+288,incipient,1d,p794
+289,incipient,1d,p90
+290,incipient,1d,p373
+291,incipient,1d,p39
+292,incipient,1d,p384
+293,incipient,1d,p346
+294,incipient,1d,p677
+295,incipient,1d,p158
+296,incipient,1d,p399
+297,incipient,1d,p458
+298,incipient,1d,p382
+299,incipient,1d,p717
+300,incipient,1d,p390
+301,incipient,1d,p583
+302,incipient,1d,p158
+303,incipient,1d,p714
+304,incipient,1d,p345
+305,incipient,1d,p157
+306,incipient,1d,p419
+307,incipient,1d,p476
+308,incipient,1d,p25
+309,incipient,1d,p72
+310,incipient,1d,p342
+311,incipient,1d,p594
+312,incipient,1d,p526
+313,incipient,1d,p301
+314,incipient,1d,p635
+315,incipient,1d,p664
+316,incipient,1d,p436
+317,incipient,1d,p512
+318,incipient,1d,p246
+319,incipient,1d,p152
+320,incipient,1d,p354
+321,incipient,1d,p761
+322,incipient,1d,p181
+323,incipient,1d,p482
+324,incipient,1d,p859
+325,incipient,1d,p83
+326,incipient,1d,p280
+327,incipient,1d,p615
+328,incipient,1d,p890
+329,incipient,1d,p413
+330,incipient,1d,p727
+331,incipient,1d,p113
+332,incipient,1d,p671
+333,incipient,1d,p495
+334,incipient,1d,p872
+335,incipient,1d,p300
+336,incipient,1d,p507
+337,incipient,1d,p332
+338,incipient,1d,p125
+339,incipient,1d,p650
+340,incipient,1d,p151
+341,incipient,1d,p273
+342,incipient,1d,p411
+343,incipient,1d,p872
+344,incipient,1d,p856
+345,incipient,1d,p171
+346,incipient,1d,p333
+347,incipient,1d,p890
+348,incipient,1d,p632
+349,incipient,1d,p394
+350,incipient,1d,p102
+351,incipient,1d,p26
+352,incipient,1d,p708
+353,incipient,1d,p285
+354,incipient,1d,p34
+355,incipient,1d,p633
+356,incipient,1d,p16
+357,incipient,1d,p279
+358,incipient,1d,p447
+359,incipient,1d,p512
+360,incipient,1d,p41
+361,incipient,1d,p625
+362,incipient,1d,p542
+363,incipient,1d,p305
+364,incipient,1d,p756
+365,incipient,1d,p81
+366,incipient,1d,p461
+367,incipient,1d,p870
+368,incipient,1d,p788
+369,incipient,1d,p359
+370,incipient,1d,p728
+371,incipient,1d,p84
+372,incipient,1d,p658
+373,incipient,1d,p496
+374,incipient,1d,p351
+375,incipient,1d,p826
+376,incipient,1d,p727
+377,incipient,1d,p19
+378,incipient,1d,p654
+379,incipient,1d,p30
+380,incipient,1d,p140
+381,incipient,1d,p717
+382,incipient,1d,p194
+383,incipient,1d,p467
+384,incipient,1d,p662
+385,incipient,1d,p125
+386,incipient,1d,p296
+387,incipient,1d,p378
+388,incipient,1d,p58
+389,incipient,1d,p282
+390,incipient,1d,p151
+391,incipient,1d,p141
+392,incipient,1d,p58
+393,incipient,1d,p276
+394,incipient,1d,p482
+395,incipient,1d,p563
+396,incipient,1d,p836
+397,incipient,1d,p21
+398,incipient,1d,p894
+399,incipient,1d,p134
+400,incipient,1d,p536
+401,incipient,1d,p10
+402,incipient,1d,p215
+403,incipient,1d,p670
+404,incipient,1d,p332
+405,incipient,1d,p202
+406,incipient,1d,p657
+407,incipient,1d,p652
+408,incipient,1d,p721
+409,incipient,1d,p180
+410,incipient,1d,p753
+411,incipient,1d,p309
+412,incipient,1d,p196
+413,incipient,1d,p14
+414,incipient,1d,p440
+415,incipient,1d,p771
+416,incipient,1d,p314
+417,incipient,1d,p357
+418,incipient,1d,p529
+419,incipient,1d,p887
+420,incipient,1d,p121
+421,incipient,1d,p593
+422,incipient,1d,p819
+423,incipient,1d,p738
+424,incipient,1d,p396
+425,incipient,1d,p617
+426,incipient,1d,p615
+427,incipient,1d,p855
+428,incipient,1d,p527
+429,incipient,1d,p84
+430,incipient,1d,p507
+431,incipient,1d,p19
+432,incipient,1d,p433
+433,incipient,1d,p582
+434,incipient,1d,p660
+435,incipient,1d,p422
+436,incipient,1d,p632
+437,incipient,1d,p397
+438,incipient,1d,p334
+439,incipient,1d,p79
+440,incipient,1d,p35
+441,incipient,1d,p566
+442,incipient,1d,p704
+443,incipient,1d,p590
+444,incipient,1d,p273
+445,incipient,1d,p121
+446,incipient,1d,p269
+447,incipient,1d,p73
+448,incipient,1d,p791
+449,incipient,1d,p636
+450,incipient,1d,p456
+451,incipient,1d,p652
+452,incipient,1d,p569
+453,incipient,1d,p14
+454,incipient,1d,p334
+455,incipient,1d,p872
+456,incipient,1d,p204
+457,incipient,1d,p652
+458,incipient,1d,p784
+459,incipient,1d,p347
+460,incipient,1d,p798
+461,incipient,1d,p708
+462,incipient,1d,p514
+463,incipient,1d,p132
+464,incipient,1d,p300
+465,incipient,1d,p3
+466,incipient,1d,p853
+467,incipient,1d,p459
+468,incipient,1d,p550
+469,incipient,1d,p324
+470,incipient,1d,p797
+471,incipient,1d,p252
+472,incipient,1d,p19
+473,incipient,1d,p847
+474,incipient,1d,p439
+475,incipient,1d,p865
+476,incipient,1d,p343
+477,incipient,1d,p615
+478,incipient,1d,p493
+479,incipient,1d,p287
+480,incipient,1d,p451
+481,incipient,1d,p75
+482,incipient,1d,p722
+483,incipient,1d,p143
+484,incipient,1d,p621
+485,incipient,1d,p129
+486,incipient,1d,p244
+487,incipient,1d,p338
+488,incipient,1d,p666
+489,incipient,1d,p468
+490,incipient,1d,p618
+491,incipient,1d,p698
+492,incipient,1d,p562
+493,incipient,1d,p162
+494,incipient,1d,p215
+495,incipient,1d,p631
+496,incipient,1d,p360
+497,incipient,1d,p726
+498,incipient,1d,p403
+499,incipient,1d,p252
+500,incipient,1d,p491
+501,incipient,1d,p256
+502,incipient,1d,p438
+503,incipient,1d,p10
+504,incipient,1d,p639
+505,incipient,1d,p684
+506,incipient,1d,p714
+507,incipient,1d,p456
+508,incipient,1d,p592
+509,incipient,1d,p505
+510,incipient,1d,p885
+511,incipient,1d,p283
+512,incipient,1d,p133
+513,incipient,1d,p192
+514,incipient,1d,p573
+515,incipient,1d,p133
+516,incipient,1d,p477
+517,incipient,1d,p847
+518,incipient,1d,p807
+519,incipient,1d,p224
+520,incipient,1d,p324
+521,incipient,1d,p330
+522,incipient,1d,p169
+523,incipient,1d,p550
+524,incipient,1d,p473
+525,incipient,1d,p290
+526,incipient,1d,p10
+527,incipient,1d,p720
+528,incipient,1d,p811
+529,incipient,1d,p163
+530,incipient,1d,p629
+531,incipient,1d,p835
+532,incipient,1d,p178
+533,incipient,1d,p171
+534,incipient,1d,p486
+535,incipient,1d,p103
+536,incipient,1d,p355
+537,incipient,1d,p185
+538,incipient,1d,p7
+539,incipient,1d,p694
+540,incipient,1d,p838
+541,incipient,1d,p110
+542,incipient,1d,p815
+543,incipient,1d,p674
+544,incipient,1d,p26
+545,incipient,1d,p269
+546,incipient,1d,p572
+547,incipient,1d,p549
+548,incipient,1d,p560
+549,incipient,1d,p812
+550,incipient,1d,p709
+551,incipient,1d,p812
+552,incipient,1d,p874
+553,incipient,1d,p553
+554,incipient,1d,p611
+555,incipient,1d,p452
+556,incipient,1d,p383
+557,incipient,1d,p337
+558,incipient,1d,p630
+559,incipient,1d,p788
+560,incipient,1d,p825
+561,incipient,1d,p428
+562,incipient,1d,p758
+563,incipient,1d,p372
+564,incipient,1d,p294
+565,incipient,1d,p354
+566,incipient,1d,p276
+567,incipient,1d,p110
+568,incipient,1d,p576
+569,incipient,1d,p798
+570,incipient,1d,p521
+571,incipient,1d,p475
+572,incipient,1d,p617
+573,incipient,1d,p589
+574,incipient,1d,p596
+575,incipient,1d,p444
+576,incipient,1d,p61
+577,incipient,1d,p571
+578,incipient,1d,p811
+579,incipient,1d,p825
+580,incipient,1d,p619
+581,incipient,1d,p125
+582,incipient,1d,p411
+583,incipient,1d,p215
+584,incipient,1d,p547
+585,incipient,1d,p313
+586,incipient,1d,p376
+587,incipient,1d,p120
+588,incipient,1d,p137
+589,incipient,1d,p61
+590,incipient,1d,p93
+591,incipient,1d,p560
+592,incipient,1d,p825
+593,incipient,1d,p151
+594,incipient,1d,p867
+595,incipient,1d,p765
+596,incipient,1d,p827
+597,incipient,1d,p182
+598,incipient,1d,p271
+599,incipient,1d,p181
+600,incipient,1d,p120
+601,incipient,1d,p413
+602,incipient,1d,p656
+603,incipient,1d,p4
+604,incipient,1d,p123
+605,incipient,1d,p220
+606,incipient,1d,p863
+607,incipient,1d,p548
+608,incipient,1d,p842
+609,incipient,1d,p579
+610,incipient,1d,p228
+611,incipient,1d,p456
+612,incipient,1d,p324
+613,incipient,1d,p682
+614,incipient,1d,p138
+615,incipient,1d,p428
+616,incipient,1d,p255
+617,incipient,1d,p25
+618,incipient,1d,p511
+619,incipient,1d,p773
+620,incipient,1d,p627
+621,incipient,1d,p550
+622,incipient,1d,p475
+623,incipient,1d,p467
+624,incipient,1d,p825
+625,incipient,1d,p466
+626,incipient,1d,p188
+627,incipient,1d,p428
+628,incipient,1d,p121
+0,abrupt,14d,p572
+1,abrupt,14d,p813
+2,abrupt,14d,p133
+3,abrupt,14d,p134
+4,abrupt,14d,p159
+5,abrupt,14d,p538
+6,abrupt,14d,p188
+7,abrupt,14d,p627
+8,abrupt,14d,p861
+9,abrupt,14d,p89
+10,abrupt,14d,p442
+11,abrupt,14d,p852
+12,abrupt,14d,p757
+13,abrupt,14d,p399
+14,abrupt,14d,p881
+15,abrupt,14d,p745
+16,abrupt,14d,p411
+17,abrupt,14d,p880
+18,abrupt,14d,p473
+19,abrupt,14d,p842
+20,abrupt,14d,p693
+21,abrupt,14d,p102
+22,abrupt,14d,p105
+23,abrupt,14d,p427
+24,abrupt,14d,p841
+25,abrupt,14d,p868
+26,abrupt,14d,p462
+27,abrupt,14d,p187
+28,abrupt,14d,p786
+29,abrupt,14d,p196
+30,abrupt,14d,p517
+31,abrupt,14d,p659
+32,abrupt,14d,p491
+33,abrupt,14d,p879
+34,abrupt,14d,p601
+35,abrupt,14d,p509
+36,abrupt,14d,p419
+37,abrupt,14d,p52
+38,abrupt,14d,p238
+39,abrupt,14d,p665
+40,abrupt,14d,p376
+41,abrupt,14d,p725
+42,abrupt,14d,p700
+43,abrupt,14d,p714
+44,abrupt,14d,p479
+45,abrupt,14d,p178
+46,abrupt,14d,p110
+47,abrupt,14d,p477
+48,abrupt,14d,p47
+49,abrupt,14d,p430
+50,abrupt,14d,p707
+51,abrupt,14d,p371
+52,abrupt,14d,p153
+53,abrupt,14d,p474
+54,abrupt,14d,p347
+55,abrupt,14d,p891
+56,abrupt,14d,p743
+57,abrupt,14d,p358
+58,abrupt,14d,p443
+59,abrupt,14d,p709
+60,abrupt,14d,p847
+61,abrupt,14d,p466
+62,abrupt,14d,p631
+63,abrupt,14d,p815
+64,abrupt,14d,p450
+65,abrupt,14d,p480
+66,abrupt,14d,p388
+67,abrupt,14d,p900
+68,abrupt,14d,p440
+69,abrupt,14d,p607
+70,abrupt,14d,p540
+71,abrupt,14d,p233
+72,abrupt,14d,p867
+73,abrupt,14d,p373
+74,abrupt,14d,p432
+75,abrupt,14d,p562
+76,abrupt,14d,p116
+77,abrupt,14d,p811
+78,abrupt,14d,p346
+79,abrupt,14d,p829
+80,abrupt,14d,p41
+81,abrupt,14d,p600
+82,abrupt,14d,p101
+83,abrupt,14d,p420
+84,abrupt,14d,p68
+85,abrupt,14d,p894
+86,abrupt,14d,p614
+87,abrupt,14d,p378
+88,abrupt,14d,p799
+89,abrupt,14d,p129
+90,abrupt,14d,p824
+91,abrupt,14d,p699
+92,abrupt,14d,p210
+93,abrupt,14d,p604
+94,abrupt,14d,p360
+95,abrupt,14d,p781
+96,abrupt,14d,p107
+97,abrupt,14d,p765
+98,abrupt,14d,p141
+99,abrupt,14d,p481
+100,abrupt,14d,p753
+101,abrupt,14d,p125
+102,abrupt,14d,p727
+103,abrupt,14d,p478
+104,abrupt,14d,p78
+105,abrupt,14d,p516
+106,abrupt,14d,p45
+107,abrupt,14d,p104
+108,abrupt,14d,p456
+109,abrupt,14d,p342
+110,abrupt,14d,p684
+111,abrupt,14d,p207
+112,abrupt,14d,p386
+113,abrupt,14d,p838
+114,abrupt,14d,p465
+115,abrupt,14d,p903
+116,abrupt,14d,p528
+117,abrupt,14d,p822
+118,abrupt,14d,p594
+119,abrupt,14d,p807
+120,abrupt,14d,p828
+121,abrupt,14d,p720
+122,abrupt,14d,p98
+123,abrupt,14d,p435
+124,abrupt,14d,p111
+125,abrupt,14d,p410
+126,abrupt,14d,p487
+127,abrupt,14d,p652
+128,abrupt,14d,p897
+129,abrupt,14d,p229
+130,abrupt,14d,p381
+131,abrupt,14d,p701
+132,abrupt,14d,p236
+133,abrupt,14d,p825
+134,abrupt,14d,p500
+135,abrupt,14d,p883
+136,abrupt,14d,p689
+137,abrupt,14d,p467
+138,abrupt,14d,p524
+139,abrupt,14d,p695
+140,abrupt,14d,p541
+141,abrupt,14d,p489
+142,abrupt,14d,p114
+143,abrupt,14d,p345
+144,abrupt,14d,p499
+145,abrupt,14d,p157
+146,abrupt,14d,p223
+147,abrupt,14d,p483
+148,abrupt,14d,p437
+149,abrupt,14d,p551
+150,abrupt,14d,p35
+151,abrupt,14d,p609
+152,abrupt,14d,p324
+153,abrupt,14d,p579
+154,abrupt,14d,p582
+155,abrupt,14d,p349
+156,abrupt,14d,p742
+157,abrupt,14d,p888
+158,abrupt,14d,p180
+159,abrupt,14d,p195
+160,abrupt,14d,p132
+161,abrupt,14d,p436
+162,abrupt,14d,p131
+163,abrupt,14d,p438
+164,abrupt,14d,p761
+165,abrupt,14d,p416
+166,abrupt,14d,p174
+167,abrupt,14d,p515
+168,abrupt,14d,p739
+169,abrupt,14d,p676
+170,abrupt,14d,p522
+171,abrupt,14d,p560
+172,abrupt,14d,p175
+173,abrupt,14d,p606
+174,abrupt,14d,p365
+175,abrupt,14d,p554
+176,abrupt,14d,p402
+177,abrupt,14d,p87
+178,abrupt,14d,p344
+179,abrupt,14d,p390
+180,abrupt,14d,p777
+181,abrupt,14d,p805
+182,abrupt,14d,p863
+183,abrupt,14d,p426
+184,abrupt,14d,p57
+185,abrupt,14d,p74
+186,abrupt,14d,p126
+187,abrupt,14d,p854
+188,abrupt,14d,p88
+189,abrupt,14d,p591
+190,abrupt,14d,p849
+191,abrupt,14d,p459
+192,abrupt,14d,p81
+193,abrupt,14d,p712
+194,abrupt,14d,p635
+195,abrupt,14d,p775
+196,abrupt,14d,p186
+197,abrupt,14d,p816
+198,abrupt,14d,p429
+199,abrupt,14d,p486
+0,incipient,14d,p713 p536
+1,incipient,14d,p342 p133
+2,incipient,14d,p480 p469
+3,incipient,14d,p563 p412
+4,incipient,14d,p115 p464
+5,incipient,14d,p444 p755
+6,incipient,14d,p661 p693
+7,incipient,14d,p220 p743
+8,incipient,14d,p73 p480
+9,incipient,14d,p178 p205
+10,incipient,14d,p110 p889
+11,incipient,14d,p823 p686
+12,incipient,14d,p396 p159
+13,incipient,14d,p2 p478
+14,incipient,14d,p91 p709
+15,incipient,14d,p837 p490
+16,incipient,14d,p488 p223
+17,incipient,14d,p683 p181
+18,incipient,14d,p98 p338
+19,incipient,14d,p579 p102
+20,incipient,14d,p520 p544
+21,incipient,14d,p199 p50
+22,incipient,14d,p237 p763
+23,incipient,14d,p110 p116
+24,incipient,14d,p488 p834
+25,incipient,14d,p825 p509
+26,incipient,14d,p423 p482
+27,incipient,14d,p849 p81
+28,incipient,14d,p339 p148
+29,incipient,14d,p774 p89
+30,incipient,14d,p726 p4
+31,incipient,14d,p352 p776
+32,incipient,14d,p863 p526
+33,incipient,14d,p85 p92
+34,incipient,14d,p130 p322
+35,incipient,14d,p479 p4
+36,incipient,14d,p477 p208
+37,incipient,14d,p216 p208
+38,incipient,14d,p899 p535
+39,incipient,14d,p62 p535
+40,incipient,14d,p840 p514
+41,incipient,14d,p740 p425
+42,incipient,14d,p54 p738
+43,incipient,14d,p839 p897
+44,incipient,14d,p342 p901
+45,incipient,14d,p436 p90
+46,incipient,14d,p827 p446
+47,incipient,14d,p639 p559
+48,incipient,14d,p824 p137
+49,incipient,14d,p535 p104
+50,incipient,14d,p460 p541
+51,incipient,14d,p167 p530
+52,incipient,14d,p878 p49
+53,incipient,14d,p342 p97
+54,incipient,14d,p474 p860
+55,incipient,14d,p741 p376
+56,incipient,14d,p120 p895
+57,incipient,14d,p531 p831
+58,incipient,14d,p367 p836
+59,incipient,14d,p903 p193
+60,incipient,14d,p141 p428
+61,incipient,14d,p96 p649
+62,incipient,14d,p903 p145
+63,incipient,14d,p695 p358
+64,incipient,14d,p535 p816
+65,incipient,14d,p582 p593
+66,incipient,14d,p74 p896
+67,incipient,14d,p835 p61
+68,incipient,14d,p467 p45
+69,incipient,14d,p740 p178
+70,incipient,14d,p783 p606
+71,incipient,14d,p106 p593
+72,incipient,14d,p579 p796
+73,incipient,14d,p742 p545
+74,incipient,14d,p381 p578
+75,incipient,14d,p330 p213
+76,incipient,14d,p479 p428
+77,incipient,14d,p139 p572
+78,incipient,14d,p694 p224
+79,incipient,14d,p485 p191
+80,incipient,14d,p597 p579
+81,incipient,14d,p513 p62
+82,incipient,14d,p440 p583
+83,incipient,14d,p726 p103
+84,incipient,14d,p96 p789
+85,incipient,14d,p617 p894
+86,incipient,14d,p59 p175
+87,incipient,14d,p77 p86
+88,incipient,14d,p826 p896
+89,incipient,14d,p3 p824
+90,incipient,14d,p538 p359
+91,incipient,14d,p428 p120
+92,incipient,14d,p90 p200
+93,incipient,14d,p387 p229
+94,incipient,14d,p494 p400
+95,incipient,14d,p604 p357
+96,incipient,14d,p602 p485
+97,incipient,14d,p676 p530
+98,incipient,14d,p333 p845
+99,incipient,14d,p837 p754
+100,incipient,14d,p410 p708
+101,incipient,14d,p343 p557
+102,incipient,14d,p190 p135
+103,incipient,14d,p82 p480
+104,incipient,14d,p582 p82
+105,incipient,14d,p782 p67
+106,incipient,14d,p362 p447
+107,incipient,14d,p344 p323
+108,incipient,14d,p496 p424
+109,incipient,14d,p679 p485
+110,incipient,14d,p592 p763
+111,incipient,14d,p432 p83
+112,incipient,14d,p81 p67
+113,incipient,14d,p541 p201
+114,incipient,14d,p863 p749
+115,incipient,14d,p105 p483
+116,incipient,14d,p563 p448
+117,incipient,14d,p777 p343
+118,incipient,14d,p112 p395
+119,incipient,14d,p823 p596
+120,incipient,14d,p98 p546
+121,incipient,14d,p183 p83
+122,incipient,14d,p868 p841
+123,incipient,14d,p531 p477
+124,incipient,14d,p392 p648
+125,incipient,14d,p564 p711
+126,incipient,14d,p223 p695
+127,incipient,14d,p34 p194
+128,incipient,14d,p541 p649
+129,incipient,14d,p178 p519
+130,incipient,14d,p443 p110
+131,incipient,14d,p101 p713
+132,incipient,14d,p530 p728
+133,incipient,14d,p535 p556
+134,incipient,14d,p62 p210
+135,incipient,14d,p651 p879
+136,incipient,14d,p600 p113
+137,incipient,14d,p735 p226
+138,incipient,14d,p213 p344
+139,incipient,14d,p531 p806
+140,incipient,14d,p586 p898
+141,incipient,14d,p36 p203
+142,incipient,14d,p175 p446
+143,incipient,14d,p444 p114
+144,incipient,14d,p883 p129
+145,incipient,14d,p444 p647
+146,incipient,14d,p519 p346
+147,incipient,14d,p480 p835
+148,incipient,14d,p895 p334
+149,incipient,14d,p560 p889
+150,incipient,14d,p101 p884
+151,incipient,14d,p117 p541
+152,incipient,14d,p572 p110
+153,incipient,14d,p816 p231
+154,incipient,14d,p753 p693
+155,incipient,14d,p378 p90
+156,incipient,14d,p899 p695
+157,incipient,14d,p432 p238
+158,incipient,14d,p398 p755
+159,incipient,14d,p81 p480
+160,incipient,14d,p824 p866
+161,incipient,14d,p802 p571
+162,incipient,14d,p450 p722
+163,incipient,14d,p580 p92
+164,incipient,14d,p174 p534
+165,incipient,14d,p371 p486
+166,incipient,14d,p671 p223
+167,incipient,14d,p67 p110
+168,incipient,14d,p137 p479
+169,incipient,14d,p452 p151
+170,incipient,14d,p801 p889
+171,incipient,14d,p758 p204
+172,incipient,14d,p479 p469
+173,incipient,14d,p851 p366
+174,incipient,14d,p604 p630
+175,incipient,14d,p433 p777
+176,incipient,14d,p841 p62
+177,incipient,14d,p333 p484
+178,incipient,14d,p146 p547
+179,incipient,14d,p723 p599
+180,incipient,14d,p482 p592
+181,incipient,14d,p727 p104
+182,incipient,14d,p57 p817
+183,incipient,14d,p213 p598
+184,incipient,14d,p213 p551
+185,incipient,14d,p599 p483
+186,incipient,14d,p213 p4
+187,incipient,14d,p444 p52
+188,incipient,14d,p815 p579
+189,incipient,14d,p764 p512
+190,incipient,14d,p841 p883
+191,incipient,14d,p876 p789
+192,incipient,14d,p541 p74
+193,incipient,14d,p129 p188
+194,incipient,14d,p890 p903
+195,incipient,14d,p518 p206
+196,incipient,14d,p212 p557
+197,incipient,14d,p656 p34
+198,incipient,14d,p200 p70
+199,incipient,14d,p700 p213
+200,incipient,1d,p843 p373
+201,incipient,1d,p590 p391
+202,incipient,1d,p765 p897
+203,incipient,1d,p742 p345
+204,incipient,1d,p883 p551
+205,incipient,1d,p131 p681
+206,incipient,1d,p269 p536
+207,incipient,1d,p77 p736
+208,incipient,1d,p405 p796
+209,incipient,1d,p418 p855
+210,incipient,1d,p458 p436
+211,incipient,1d,p302 p200
+212,incipient,1d,p234 p572
+213,incipient,1d,p580 p423
+214,incipient,1d,p750 p258
+215,incipient,1d,p801 p521
+216,incipient,1d,p809 p624
+217,incipient,1d,p37 p19
+218,incipient,1d,p367 p639
+219,incipient,1d,p842 p450
+220,incipient,1d,p710 p452
+221,incipient,1d,p482 p117
+222,incipient,1d,p25 p327
+223,incipient,1d,p82 p871
+224,incipient,1d,p882 p567
+225,incipient,1d,p58 p171
+226,incipient,1d,p379 p479
+227,incipient,1d,p771 p169
+228,incipient,1d,p339 p228
+229,incipient,1d,p44 p19
+230,incipient,1d,p767 p47
+231,incipient,1d,p890 p831
+232,incipient,1d,p660 p821
+233,incipient,1d,p120 p268
+234,incipient,1d,p697 p795
+235,incipient,1d,p615 p777
+236,incipient,1d,p512 p362
+237,incipient,1d,p196 p279
+238,incipient,1d,p221 p337
+239,incipient,1d,p43 p225
+240,incipient,1d,p246 p787
+241,incipient,1d,p475 p276
+242,incipient,1d,p732 p665
+243,incipient,1d,p891 p398
+244,incipient,1d,p881 p843
+245,incipient,1d,p795 p543
+246,incipient,1d,p558 p111
+247,incipient,1d,p540 p36
+248,incipient,1d,p571 p405
+249,incipient,1d,p617 p682
+250,incipient,1d,p15 p539
+251,incipient,1d,p559 p513
+252,incipient,1d,p207 p655
+253,incipient,1d,p574 p77
+254,incipient,1d,p851 p17
+255,incipient,1d,p241 p875
+256,incipient,1d,p574 p650
+257,incipient,1d,p234 p383
+258,incipient,1d,p836 p649
+259,incipient,1d,p194 p278
+260,incipient,1d,p701 p277
+261,incipient,1d,p621 p264
+262,incipient,1d,p44 p306
+263,incipient,1d,p192 p377
+264,incipient,1d,p694 p144
+265,incipient,1d,p832 p63
+266,incipient,1d,p819 p620
+267,incipient,1d,p500 p321
+268,incipient,1d,p727 p181
+269,incipient,1d,p388 p804
+270,incipient,1d,p474 p350
+271,incipient,1d,p63 p47
+272,incipient,1d,p555 p97
+273,incipient,1d,p67 p692
+274,incipient,1d,p647 p458
+275,incipient,1d,p197 p140
+276,incipient,1d,p567 p580
+277,incipient,1d,p625 p72
+278,incipient,1d,p364 p703
+279,incipient,1d,p409 p549
+280,incipient,1d,p200 p668
+281,incipient,1d,p430 p162
+282,incipient,1d,p759 p47
+283,incipient,1d,p30 p82
+284,incipient,1d,p794 p747
+285,incipient,1d,p657 p35
+286,incipient,1d,p501 p4
+287,incipient,1d,p21 p182
+288,incipient,1d,p883 p332
+289,incipient,1d,p880 p740
+290,incipient,1d,p457 p169
+291,incipient,1d,p265 p396
+292,incipient,1d,p583 p663
+293,incipient,1d,p242 p11
+294,incipient,1d,p99 p588
+295,incipient,1d,p905 p121
+296,incipient,1d,p293 p487
+297,incipient,1d,p831 p38
+298,incipient,1d,p529 p490
+299,incipient,1d,p10 p219
+300,incipient,1d,p428 p94
+301,incipient,1d,p763 p742
+302,incipient,1d,p414 p239
+303,incipient,1d,p848 p412
+304,incipient,1d,p777 p828
+305,incipient,1d,p128 p630
+306,incipient,1d,p19 p463
+307,incipient,1d,p770 p157
+308,incipient,1d,p569 p30
+309,incipient,1d,p256 p662
+310,incipient,1d,p469 p541
+311,incipient,1d,p161 p713
+312,incipient,1d,p882 p2
+313,incipient,1d,p194 p255
+314,incipient,1d,p33 p687
+315,incipient,1d,p681 p478
+316,incipient,1d,p667 p582
+317,incipient,1d,p470 p841
+318,incipient,1d,p13 p117
+319,incipient,1d,p209 p723
+320,incipient,1d,p592 p394
+321,incipient,1d,p140 p559
+322,incipient,1d,p676 p833
+323,incipient,1d,p426 p338
+324,incipient,1d,p601 p301
+325,incipient,1d,p10 p490
+326,incipient,1d,p465 p123
+327,incipient,1d,p404 p780
+328,incipient,1d,p46 p38
+329,incipient,1d,p816 p550
+330,incipient,1d,p707 p793
+331,incipient,1d,p159 p779
+332,incipient,1d,p71 p47
+333,incipient,1d,p46 p141
+334,incipient,1d,p113 p705
+335,incipient,1d,p235 p869
+336,incipient,1d,p483 p565
+337,incipient,1d,p674 p576
+338,incipient,1d,p755 p152
+339,incipient,1d,p22 p741
+340,incipient,1d,p582 p35
+341,incipient,1d,p46 p452
+342,incipient,1d,p221 p677
+343,incipient,1d,p206 p487
+344,incipient,1d,p189 p417
+345,incipient,1d,p403 p3
+346,incipient,1d,p730 p344
+347,incipient,1d,p156 p732
+348,incipient,1d,p122 p51
+349,incipient,1d,p438 p494
+350,incipient,1d,p253 p371
+351,incipient,1d,p704 p178
+352,incipient,1d,p890 p891
+353,incipient,1d,p288 p749
+354,incipient,1d,p193 p831
+355,incipient,1d,p410 p123
+356,incipient,1d,p448 p547
+357,incipient,1d,p631 p219
+358,incipient,1d,p496 p773
+359,incipient,1d,p870 p161
+360,incipient,1d,p764 p301
+361,incipient,1d,p661 p523
+362,incipient,1d,p14 p45
+363,incipient,1d,p340 p444
+364,incipient,1d,p136 p72
+365,incipient,1d,p176 p299
+366,incipient,1d,p40 p814
+367,incipient,1d,p207 p813
+368,incipient,1d,p114 p886
+369,incipient,1d,p140 p705
+370,incipient,1d,p327 p584
+371,incipient,1d,p500 p635
+372,incipient,1d,p208 p768
+373,incipient,1d,p789 p520
+374,incipient,1d,p144 p207
+375,incipient,1d,p419 p178
+376,incipient,1d,p448 p426
+377,incipient,1d,p838 p11
+378,incipient,1d,p473 p170
+379,incipient,1d,p322 p82
+380,incipient,1d,p748 p705
+381,incipient,1d,p861 p360
+382,incipient,1d,p869 p510
+383,incipient,1d,p330 p419
+384,incipient,1d,p563 p884
+385,incipient,1d,p750 p173
+386,incipient,1d,p482 p736
+387,incipient,1d,p210 p701
+388,incipient,1d,p426 p798
+389,incipient,1d,p765 p205
+390,incipient,1d,p207 p582
+391,incipient,1d,p821 p165
+392,incipient,1d,p572 p624
+393,incipient,1d,p683 p8
+394,incipient,1d,p6 p777
+395,incipient,1d,p174 p263
+396,incipient,1d,p139 p61
+397,incipient,1d,p521 p840
+398,incipient,1d,p269 p778
+399,incipient,1d,p487 p379
+400,incipient,1d,p58 p41
+401,incipient,1d,p207 p155
+402,incipient,1d,p656 p494
+403,incipient,1d,p63 p54
+404,incipient,1d,p430 p220
+405,incipient,1d,p137 p751
+406,incipient,1d,p894 p613
+407,incipient,1d,p456 p706
+408,incipient,1d,p872 p369
+409,incipient,1d,p72 p869
+410,incipient,1d,p33 p722
+411,incipient,1d,p691 p650
+412,incipient,1d,p200 p811
+413,incipient,1d,p129 p796
+414,incipient,1d,p709 p605
+415,incipient,1d,p828 p120
+416,incipient,1d,p389 p373
+417,incipient,1d,p331 p570
+418,incipient,1d,p672 p855
+419,incipient,1d,p598 p512
+420,incipient,1d,p689 p275
+421,incipient,1d,p436 p575
+422,incipient,1d,p854 p755
+423,incipient,1d,p168 p857
+424,incipient,1d,p865 p628
+425,incipient,1d,p86 p143
+426,incipient,1d,p664 p444
+427,incipient,1d,p744 p626
+428,incipient,1d,p491 p600
+429,incipient,1d,p344 p24
+430,incipient,1d,p190 p610
+431,incipient,1d,p394 p463
+432,incipient,1d,p873 p183
+433,incipient,1d,p26 p14
+434,incipient,1d,p361 p796
+435,incipient,1d,p788 p108
+436,incipient,1d,p83 p7
+437,incipient,1d,p481 p537
+438,incipient,1d,p460 p49
+439,incipient,1d,p362 p657
+440,incipient,1d,p507 p386
+441,incipient,1d,p471 p13
+442,incipient,1d,p448 p812
+443,incipient,1d,p107 p512
+444,incipient,1d,p444 p61
+445,incipient,1d,p281 p458
+446,incipient,1d,p666 p57
+447,incipient,1d,p723 p206
+448,incipient,1d,p708 p655
+449,incipient,1d,p273 p522
+450,incipient,1d,p232 p172
+451,incipient,1d,p899 p82
+452,incipient,1d,p594 p169
+453,incipient,1d,p45 p230
+454,incipient,1d,p528 p326
+455,incipient,1d,p466 p661
+456,incipient,1d,p19 p200
+457,incipient,1d,p860 p420
+458,incipient,1d,p879 p831
+459,incipient,1d,p18 p825
+460,incipient,1d,p88 p527
+461,incipient,1d,p574 p34
+462,incipient,1d,p808 p103
+463,incipient,1d,p61 p450
+464,incipient,1d,p434 p692
+465,incipient,1d,p166 p805
+466,incipient,1d,p609 p558
+467,incipient,1d,p739 p113
+468,incipient,1d,p620 p572
+469,incipient,1d,p9 p58
+470,incipient,1d,p793 p837
+471,incipient,1d,p887 p603
+472,incipient,1d,p153 p419
+473,incipient,1d,p180 p213
+474,incipient,1d,p41 p102
+475,incipient,1d,p457 p826
+476,incipient,1d,p198 p522
+477,incipient,1d,p244 p58
+478,incipient,1d,p460 p269
+479,incipient,1d,p653 p543
+480,incipient,1d,p140 p670
+481,incipient,1d,p284 p26
+482,incipient,1d,p121 p214
+483,incipient,1d,p659 p297
+484,incipient,1d,p429 p568
+485,incipient,1d,p424 p818
+486,incipient,1d,p230 p529
+487,incipient,1d,p561 p352
+488,incipient,1d,p883 p514
+489,incipient,1d,p176 p92
+490,incipient,1d,p859 p762
+491,incipient,1d,p891 p492
+492,incipient,1d,p609 p16
+493,incipient,1d,p864 p536
+494,incipient,1d,p69 p7
+495,incipient,1d,p860 p496
+496,incipient,1d,p396 p172
+497,incipient,1d,p490 p802
+498,incipient,1d,p324 p317
+499,incipient,1d,p156 p289
+500,incipient,1d,p147 p865
+501,incipient,1d,p351 p539
+502,incipient,1d,p739 p501
+503,incipient,1d,p269 p523
+504,incipient,1d,p822 p95
+505,incipient,1d,p7 p235
+506,incipient,1d,p148 p54
+507,incipient,1d,p272 p473
+508,incipient,1d,p167 p822
+509,incipient,1d,p368 p593
+510,incipient,1d,p581 p652
+511,incipient,1d,p343 p863
+512,incipient,1d,p702 p678
+513,incipient,1d,p403 p306
+514,incipient,1d,p269 p74
+515,incipient,1d,p453 p279
+516,incipient,1d,p632 p760
+517,incipient,1d,p801 p20
+518,incipient,1d,p228 p819
+519,incipient,1d,p345 p213
+520,incipient,1d,p88 p259
+521,incipient,1d,p593 p896
+522,incipient,1d,p562 p727
+523,incipient,1d,p537 p44
+524,incipient,1d,p851 p762
+525,incipient,1d,p16 p838
+526,incipient,1d,p163 p154
+527,incipient,1d,p471 p55
+528,incipient,1d,p273 p154
+529,incipient,1d,p633 p14
+530,incipient,1d,p586 p269
+531,incipient,1d,p262 p241
+532,incipient,1d,p338 p600
+533,incipient,1d,p463 p272
+534,incipient,1d,p581 p566
+535,incipient,1d,p711 p104
+536,incipient,1d,p369 p875
+537,incipient,1d,p782 p301
+538,incipient,1d,p168 p250
+539,incipient,1d,p438 p644
+540,incipient,1d,p431 p583
+541,incipient,1d,p239 p122
+542,incipient,1d,p321 p559
+543,incipient,1d,p589 p323
+544,incipient,1d,p512 p138
+545,incipient,1d,p346 p410
+546,incipient,1d,p889 p48
+547,incipient,1d,p261 p799
+548,incipient,1d,p781 p62
+549,incipient,1d,p461 p619
+550,incipient,1d,p515 p288
+551,incipient,1d,p383 p111
+552,incipient,1d,p10 p841
+553,incipient,1d,p61 p94
+554,incipient,1d,p160 p102
+555,incipient,1d,p647 p211
+556,incipient,1d,p715 p193
+557,incipient,1d,p791 p88
+0,abrupt,14d,p741 p410
+1,abrupt,14d,p443 p609
+2,abrupt,14d,p563 p746
+3,abrupt,14d,p538 p789
+4,abrupt,14d,p210 p189
+5,abrupt,14d,p119 p90
+6,abrupt,14d,p847 p107
+7,abrupt,14d,p834 p828
+8,abrupt,14d,p481 p812
+9,abrupt,14d,p382 p828
+10,abrupt,14d,p812 p863
+11,abrupt,14d,p898 p61
+12,abrupt,14d,p889 p175
+13,abrupt,14d,p127 p344
+14,abrupt,14d,p368 p479
+15,abrupt,14d,p82 p93
+16,abrupt,14d,p732 p827
+17,abrupt,14d,p473 p835
+18,abrupt,14d,p405 p879
+19,abrupt,14d,p480 p346
+20,abrupt,14d,p479 p573
+21,abrupt,14d,p804 p531
+22,abrupt,14d,p372 p846
+23,abrupt,14d,p740 p78
+24,abrupt,14d,p389 p51
+25,abrupt,14d,p369 p512
+26,abrupt,14d,p361 p411
+27,abrupt,14d,p392 p578
+28,abrupt,14d,p154 p358
+29,abrupt,14d,p839 p76
+30,abrupt,14d,p225 p755
+31,abrupt,14d,p119 p188
+32,abrupt,14d,p529 p897
+33,abrupt,14d,p853 p392
+34,abrupt,14d,p219 p473
+35,abrupt,14d,p226 p828
+36,abrupt,14d,p82 p858
+37,abrupt,14d,p62 p480
+38,abrupt,14d,p57 p693
+39,abrupt,14d,p348 p728
+40,abrupt,14d,p87 p65
+41,abrupt,14d,p66 p693
+42,abrupt,14d,p128 p455
+43,abrupt,14d,p795 p137
+44,abrupt,14d,p549 p763
+45,abrupt,14d,p90 p814
+46,abrupt,14d,p403 p10
+47,abrupt,14d,p115 p165
+48,abrupt,14d,p383 p413
+49,abrupt,14d,p767 p573
+50,abrupt,14d,p473 p349
+51,abrupt,14d,p474 p344
+52,abrupt,14d,p479 p622
+53,abrupt,14d,p110 p516
+54,abrupt,14d,p615 p801
+55,abrupt,14d,p116 p69
+56,abrupt,14d,p559 p342
+57,abrupt,14d,p463 p754
+58,abrupt,14d,p867 p625
+59,abrupt,14d,p689 p825
+60,abrupt,14d,p728 p101
+61,abrupt,14d,p854 p402
+62,abrupt,14d,p881 p822
+63,abrupt,14d,p42 p685
+64,abrupt,14d,p466 p609
+65,abrupt,14d,p851 p514
+66,abrupt,14d,p231 p386
+67,abrupt,14d,p730 p573
+68,abrupt,14d,p895 p675
+69,abrupt,14d,p110 p616
+70,abrupt,14d,p117 p338
+71,abrupt,14d,p480 p882
+72,abrupt,14d,p429 p532
+73,abrupt,14d,p822 p536
+74,abrupt,14d,p569 p600
+75,abrupt,14d,p122 p496
+76,abrupt,14d,p563 p420
+77,abrupt,14d,p342 p479
+78,abrupt,14d,p472 p482
+79,abrupt,14d,p114 p813
+80,abrupt,14d,p519 p110
+81,abrupt,14d,p881 p751
+82,abrupt,14d,p564 p801
+83,abrupt,14d,p386 p3
+84,abrupt,14d,p154 p727
+85,abrupt,14d,p110 p578
+86,abrupt,14d,p441 p116
+87,abrupt,14d,p583 p425
+88,abrupt,14d,p463 p390
+89,abrupt,14d,p63 p509
+90,abrupt,14d,p151 p769
+91,abrupt,14d,p364 p840
+92,abrupt,14d,p801 p536
+93,abrupt,14d,p622 p804
+94,abrupt,14d,p533 p381
+95,abrupt,14d,p815 p874
+96,abrupt,14d,p518 p498
+97,abrupt,14d,p69 p480
+98,abrupt,14d,p489 p229
+99,abrupt,14d,p452 p372
+100,abrupt,14d,p388 p512
+101,abrupt,14d,p773 p76
+102,abrupt,14d,p671 p343
+103,abrupt,14d,p457 p342
+104,abrupt,14d,p360 p710
+105,abrupt,14d,p63 p720
+106,abrupt,14d,p841 p479
+107,abrupt,14d,p223 p623
+108,abrupt,14d,p481 p104
+109,abrupt,14d,p813 p407
+110,abrupt,14d,p474 p534
+111,abrupt,14d,p206 p482
+112,abrupt,14d,p101 p612
+113,abrupt,14d,p161 p688
+114,abrupt,14d,p407 p894
+115,abrupt,14d,p442 p560
+116,abrupt,14d,p86 p884
+117,abrupt,14d,p225 p608
+118,abrupt,14d,p857 p226
+119,abrupt,14d,p680 p841
+120,abrupt,14d,p841 p766
+121,abrupt,14d,p495 p517
+122,abrupt,14d,p68 p200
+123,abrupt,14d,p233 p576
+124,abrupt,14d,p52 p541
+125,abrupt,14d,p370 p480
+126,abrupt,14d,p218 p479
+127,abrupt,14d,p727 p533
+128,abrupt,14d,p483 p521
+129,abrupt,14d,p518 p480
+130,abrupt,14d,p480 p366
+131,abrupt,14d,p465 p773
+132,abrupt,14d,p398 p805
+133,abrupt,14d,p778 p414
+134,abrupt,14d,p742 p779
+135,abrupt,14d,p853 p625
+136,abrupt,14d,p560 p110
+137,abrupt,14d,p407 p857
+138,abrupt,14d,p556 p874
+139,abrupt,14d,p760 p113
+140,abrupt,14d,p131 p813
+141,abrupt,14d,p842 p455
+142,abrupt,14d,p118 p627
+143,abrupt,14d,p377 p464
+144,abrupt,14d,p781 p743
+145,abrupt,14d,p51 p883
+146,abrupt,14d,p511 p417
+147,abrupt,14d,p78 p511
+148,abrupt,14d,p818 p847
+149,abrupt,14d,p745 p694
+150,abrupt,14d,p739 p830
+151,abrupt,14d,p113 p593
+152,abrupt,14d,p459 p677
+153,abrupt,14d,p509 p548
+154,abrupt,14d,p729 p480
+155,abrupt,14d,p546 p402
+156,abrupt,14d,p785 p656
+157,abrupt,14d,p107 p110
+158,abrupt,14d,p732 p479
+159,abrupt,14d,p515 p196
+160,abrupt,14d,p721 p342
+161,abrupt,14d,p342 p411
+162,abrupt,14d,p107 p352
+163,abrupt,14d,p357 p57
+164,abrupt,14d,p493 p445
+165,abrupt,14d,p837 p142
+166,abrupt,14d,p563 p447
+167,abrupt,14d,p66 p580
+168,abrupt,14d,p826 p484
+169,abrupt,14d,p809 p406
+170,abrupt,14d,p426 p35
+171,abrupt,14d,p361 p146
+172,abrupt,14d,p594 p119
+173,abrupt,14d,p498 p881
+174,abrupt,14d,p640 p758
+175,abrupt,14d,p185 p814
+176,abrupt,14d,p777 p121
+177,abrupt,14d,p813 p458
+178,abrupt,14d,p437 p381
+179,abrupt,14d,p485 p764
+180,abrupt,14d,p690 p342
+181,abrupt,14d,p36 p87
+182,abrupt,14d,p540 p768
+183,abrupt,14d,p823 p799
+184,abrupt,14d,p529 p406
+185,abrupt,14d,p95 p223
+186,abrupt,14d,p222 p901
+187,abrupt,14d,p113 p815
+188,abrupt,14d,p237 p740
+189,abrupt,14d,p534 p496
+190,abrupt,14d,p720 p845
+191,abrupt,14d,p530 p444
+192,abrupt,14d,p426 p225
+193,abrupt,14d,p903 p120
+194,abrupt,14d,p153 p209
+195,abrupt,14d,p177 p352
+196,abrupt,14d,p510 p883
+197,abrupt,14d,p131 p840
+198,abrupt,14d,p45 p540
+199,abrupt,14d,p540 p81
+0,incipient,14d,p839 p174 p850
+1,incipient,14d,p355 p728 p98
+2,incipient,14d,p189 p238 p694
+3,incipient,14d,p608 p123 p555
+4,incipient,14d,p754 p880 p358
+5,incipient,14d,p536 p174 p650
+6,incipient,14d,p504 p182 p454
+7,incipient,14d,p105 p92 p537
+8,incipient,14d,p62 p493 p210
+9,incipient,14d,p479 p695 p806
+10,incipient,14d,p38 p460 p510
+11,incipient,14d,p133 p850 p728
+12,incipient,14d,p785 p199 p813
+13,incipient,14d,p757 p650 p480
+14,incipient,14d,p885 p213 p529
+15,incipient,14d,p382 p133 p479
+16,incipient,14d,p558 p479 p164
+17,incipient,14d,p501 p878 p480
+18,incipient,14d,p342 p386 p480
+19,incipient,14d,p817 p538 p137
+20,incipient,14d,p532 p580 p601
+21,incipient,14d,p49 p767 p232
+22,incipient,14d,p346 p512 p857
+23,incipient,14d,p35 p227 p375
+24,incipient,14d,p547 p2 p348
+25,incipient,14d,p128 p747 p766
+26,incipient,14d,p882 p561 p460
+27,incipient,14d,p89 p423 p490
+28,incipient,14d,p743 p753 p802
+29,incipient,14d,p726 p472 p61
+30,incipient,14d,p882 p601 p164
+31,incipient,14d,p524 p730 p805
+32,incipient,14d,p520 p358 p571
+33,incipient,14d,p441 p837 p524
+34,incipient,14d,p879 p508 p838
+35,incipient,14d,p505 p870 p76
+36,incipient,14d,p840 p116 p834
+37,incipient,14d,p510 p199 p903
+38,incipient,14d,p535 p520 p479
+39,incipient,14d,p520 p473 p644
+40,incipient,14d,p544 p753 p902
+41,incipient,14d,p447 p826 p198
+42,incipient,14d,p813 p494 p517
+43,incipient,14d,p781 p426 p766
+44,incipient,14d,p805 p369 p178
+45,incipient,14d,p883 p816 p512
+46,incipient,14d,p328 p407 p528
+47,incipient,14d,p72 p477 p853
+48,incipient,14d,p233 p439 p199
+49,incipient,14d,p593 p324 p904
+50,incipient,14d,p693 p686 p80
+51,incipient,14d,p428 p544 p60
+52,incipient,14d,p540 p817 p345
+53,incipient,14d,p61 p428 p743
+54,incipient,14d,p342 p429 p835
+55,incipient,14d,p607 p845 p702
+56,incipient,14d,p191 p157 p532
+57,incipient,14d,p173 p184 p591
+58,incipient,14d,p480 p715 p591
+59,incipient,14d,p541 p853 p828
+60,incipient,14d,p561 p57 p414
+61,incipient,14d,p703 p132 p728
+62,incipient,14d,p342 p57 p511
+63,incipient,14d,p496 p478 p69
+64,incipient,14d,p899 p716 p889
+65,incipient,14d,p203 p212 p36
+66,incipient,14d,p188 p888 p799
+67,incipient,14d,p428 p207 p518
+68,incipient,14d,p529 p500 p754
+69,incipient,14d,p607 p480 p481
+70,incipient,14d,p213 p697 p879
+71,incipient,14d,p414 p382 p335
+72,incipient,14d,p549 p861 p83
+73,incipient,14d,p110 p518 p558
+74,incipient,14d,p227 p61 p750
+75,incipient,14d,p429 p110 p636
+76,incipient,14d,p112 p824 p529
+77,incipient,14d,p727 p437 p510
+78,incipient,14d,p852 p188 p451
+79,incipient,14d,p40 p110 p807
+80,incipient,14d,p528 p485 p106
+81,incipient,14d,p382 p458 p842
+82,incipient,14d,p736 p70 p382
+83,incipient,14d,p823 p904 p339
+84,incipient,14d,p120 p785 p97
+85,incipient,14d,p820 p560 p839
+86,incipient,14d,p182 p61 p89
+87,incipient,14d,p359 p392 p553
+88,incipient,14d,p683 p841 p690
+89,incipient,14d,p50 p133 p34
+90,incipient,14d,p419 p222 p58
+91,incipient,14d,p467 p34 p711
+92,incipient,14d,p109 p484 p703
+93,incipient,14d,p97 p899 p436
+94,incipient,14d,p603 p483 p90
+95,incipient,14d,p479 p755 p229
+96,incipient,14d,p841 p54 p765
+97,incipient,14d,p889 p817 p885
+98,incipient,14d,p478 p480 p494
+99,incipient,14d,p104 p786 p541
+100,incipient,14d,p358 p695 p77
+101,incipient,14d,p164 p130 p182
+102,incipient,14d,p321 p683 p344
+103,incipient,14d,p803 p757 p525
+104,incipient,14d,p213 p841 p725
+105,incipient,14d,p101 p839 p198
+106,incipient,14d,p438 p839 p709
+107,incipient,14d,p684 p545 p473
+108,incipient,14d,p510 p477 p682
+109,incipient,14d,p460 p637 p430
+110,incipient,14d,p487 p479 p577
+111,incipient,14d,p773 p689 p481
+112,incipient,14d,p841 p429 p516
+113,incipient,14d,p840 p641 p865
+114,incipient,14d,p852 p378 p38
+115,incipient,14d,p237 p403 p519
+116,incipient,14d,p881 p549 p479
+117,incipient,14d,p566 p548 p894
+118,incipient,14d,p727 p553 p427
+119,incipient,14d,p814 p819 p873
+120,incipient,14d,p454 p904 p229
+121,incipient,14d,p148 p576 p342
+122,incipient,14d,p898 p585 p884
+123,incipient,14d,p563 p801 p572
+124,incipient,14d,p196 p394 p531
+125,incipient,14d,p234 p715 p533
+126,incipient,14d,p107 p578 p482
+127,incipient,14d,p850 p485 p429
+128,incipient,14d,p793 p700 p644
+129,incipient,14d,p174 p550 p829
+130,incipient,14d,p405 p321 p588
+131,incipient,14d,p54 p372 p174
+132,incipient,14d,p154 p472 p525
+133,incipient,14d,p596 p519 p852
+134,incipient,14d,p757 p527 p598
+135,incipient,14d,p46 p640 p749
+136,incipient,14d,p692 p561 p345
+137,incipient,14d,p2 p552 p479
+138,incipient,14d,p841 p896 p91
+139,incipient,14d,p851 p753 p185
+140,incipient,14d,p436 p900 p880
+141,incipient,14d,p653 p358 p104
+142,incipient,14d,p529 p360 p182
+143,incipient,14d,p411 p326 p680
+144,incipient,14d,p428 p538 p133
+145,incipient,14d,p185 p580 p741
+146,incipient,14d,p815 p411 p879
+147,incipient,14d,p77 p480 p62
+148,incipient,14d,p183 p560 p205
+149,incipient,14d,p67 p518 p851
+150,incipient,14d,p679 p479 p89
+151,incipient,14d,p807 p694 p490
+152,incipient,14d,p516 p346 p843
+153,incipient,14d,p553 p860 p744
+154,incipient,14d,p614 p59 p500
+155,incipient,14d,p586 p104 p342
+156,incipient,14d,p440 p758 p104
+157,incipient,14d,p422 p848 p816
+158,incipient,14d,p69 p370 p441
+159,incipient,14d,p107 p113 p840
+160,incipient,14d,p459 p824 p741
+161,incipient,14d,p509 p362 p446
+162,incipient,14d,p66 p395 p480
+163,incipient,14d,p636 p67 p742
+164,incipient,14d,p441 p541 p765
+165,incipient,14d,p354 p775 p542
+166,incipient,14d,p321 p422 p410
+167,incipient,14d,p568 p508 p505
+168,incipient,14d,p377 p61 p820
+169,incipient,14d,p500 p564 p345
+170,incipient,14d,p751 p387 p72
+171,incipient,14d,p541 p593 p482
+172,incipient,14d,p873 p840 p687
+173,incipient,14d,p223 p126 p817
+174,incipient,14d,p62 p471 p476
+175,incipient,14d,p358 p567 p401
+176,incipient,14d,p512 p751 p573
+177,incipient,14d,p204 p182 p720
+178,incipient,14d,p567 p444 p480
+179,incipient,14d,p879 p729 p342
+180,incipient,14d,p480 p529 p813
+181,incipient,14d,p61 p528 p754
+182,incipient,14d,p727 p822 p174
+183,incipient,14d,p161 p215 p699
+184,incipient,14d,p530 p94 p518
+185,incipient,14d,p881 p857 p528
+186,incipient,14d,p553 p739 p111
+187,incipient,14d,p601 p693 p197
+188,incipient,14d,p81 p815 p343
+189,incipient,14d,p198 p101 p585
+190,incipient,14d,p107 p818 p643
+191,incipient,14d,p127 p69 p745
+192,incipient,14d,p822 p594 p711
+193,incipient,14d,p500 p9 p787
+194,incipient,14d,p788 p403 p182
+195,incipient,14d,p682 p129 p895
+196,incipient,14d,p898 p36 p626
+197,incipient,14d,p376 p593 p822
+198,incipient,14d,p562 p136 p902
+199,incipient,14d,p524 p818 p134
+200,incipient,1d,p240 p778 p220
+201,incipient,1d,p902 p16 p183
+202,incipient,1d,p655 p896 p813
+203,incipient,1d,p541 p864 p390
+204,incipient,1d,p411 p24 p671
+205,incipient,1d,p359 p341 p22
+206,incipient,1d,p457 p609 p229
+207,incipient,1d,p259 p201 p89
+208,incipient,1d,p505 p843 p673
+209,incipient,1d,p805 p754 p780
+210,incipient,1d,p647 p88 p773
+211,incipient,1d,p442 p189 p493
+212,incipient,1d,p568 p719 p325
+213,incipient,1d,p531 p752 p741
+214,incipient,1d,p371 p671 p181
+215,incipient,1d,p633 p675 p299
+216,incipient,1d,p113 p389 p701
+217,incipient,1d,p183 p432 p795
+218,incipient,1d,p186 p190 p713
+219,incipient,1d,p889 p602 p358
+220,incipient,1d,p1 p670 p801
+221,incipient,1d,p846 p886 p179
+222,incipient,1d,p161 p517 p451
+223,incipient,1d,p115 p343 p29
+224,incipient,1d,p596 p496 p860
+225,incipient,1d,p873 p100 p493
+226,incipient,1d,p459 p592 p168
+227,incipient,1d,p169 p110 p57
+228,incipient,1d,p88 p457 p703
+229,incipient,1d,p176 p566 p322
+230,incipient,1d,p621 p410 p818
+231,incipient,1d,p704 p226 p82
+232,incipient,1d,p817 p65 p435
+233,incipient,1d,p613 p559 p380
+234,incipient,1d,p608 p67 p147
+235,incipient,1d,p446 p10 p363
+236,incipient,1d,p543 p714 p261
+237,incipient,1d,p329 p658 p90
+238,incipient,1d,p507 p331 p145
+239,incipient,1d,p656 p565 p665
+240,incipient,1d,p303 p342 p333
+241,incipient,1d,p94 p462 p905
+242,incipient,1d,p540 p235 p59
+243,incipient,1d,p593 p111 p194
+244,incipient,1d,p113 p283 p896
+245,incipient,1d,p490 p161 p18
+246,incipient,1d,p678 p198 p316
+247,incipient,1d,p306 p157 p580
+248,incipient,1d,p592 p14 p346
+249,incipient,1d,p536 p575 p678
+250,incipient,1d,p38 p685 p457
+251,incipient,1d,p698 p565 p455
+252,incipient,1d,p264 p205 p308
+253,incipient,1d,p36 p782 p525
+254,incipient,1d,p439 p224 p659
+255,incipient,1d,p855 p489 p799
+256,incipient,1d,p855 p311 p135
+257,incipient,1d,p60 p514 p608
+258,incipient,1d,p774 p429 p204
+259,incipient,1d,p628 p560 p482
+260,incipient,1d,p453 p676 p267
+261,incipient,1d,p696 p876 p256
+262,incipient,1d,p787 p370 p158
+263,incipient,1d,p144 p197 p743
+264,incipient,1d,p168 p24 p462
+265,incipient,1d,p225 p403 p854
+266,incipient,1d,p858 p641 p739
+267,incipient,1d,p305 p259 p854
+268,incipient,1d,p311 p71 p751
+269,incipient,1d,p251 p693 p455
+270,incipient,1d,p507 p407 p389
+271,incipient,1d,p379 p352 p801
+272,incipient,1d,p897 p603 p532
+273,incipient,1d,p614 p807 p167
+274,incipient,1d,p438 p250 p790
+275,incipient,1d,p166 p250 p730
+276,incipient,1d,p6 p168 p882
+277,incipient,1d,p260 p428 p691
+278,incipient,1d,p109 p525 p819
+279,incipient,1d,p19 p7 p825
+280,incipient,1d,p68 p717 p853
+281,incipient,1d,p530 p351 p700
+282,incipient,1d,p72 p419 p346
+283,incipient,1d,p365 p464 p273
+284,incipient,1d,p324 p100 p806
+285,incipient,1d,p108 p521 p346
+286,incipient,1d,p856 p872 p499
+287,incipient,1d,p94 p75 p283
+288,incipient,1d,p725 p706 p178
+289,incipient,1d,p825 p562 p252
+290,incipient,1d,p829 p590 p581
+291,incipient,1d,p394 p764 p127
+292,incipient,1d,p102 p273 p310
+293,incipient,1d,p529 p612 p511
+294,incipient,1d,p256 p902 p692
+295,incipient,1d,p107 p7 p228
+296,incipient,1d,p538 p237 p836
+297,incipient,1d,p251 p681 p527
+298,incipient,1d,p364 p379 p397
+299,incipient,1d,p487 p382 p146
+300,incipient,1d,p867 p833 p415
+301,incipient,1d,p424 p645 p264
+302,incipient,1d,p607 p667 p647
+303,incipient,1d,p31 p6 p518
+304,incipient,1d,p198 p706 p810
+305,incipient,1d,p844 p726 p200
+306,incipient,1d,p314 p268 p381
+307,incipient,1d,p720 p112 p346
+308,incipient,1d,p847 p233 p854
+309,incipient,1d,p540 p343 p707
+310,incipient,1d,p81 p492 p789
+311,incipient,1d,p107 p858 p369
+312,incipient,1d,p202 p119 p266
+313,incipient,1d,p153 p618 p210
+314,incipient,1d,p100 p620 p497
+315,incipient,1d,p170 p207 p625
+316,incipient,1d,p811 p240 p98
+317,incipient,1d,p847 p509 p326
+318,incipient,1d,p790 p236 p213
+319,incipient,1d,p208 p22 p144
+320,incipient,1d,p553 p627 p793
+321,incipient,1d,p65 p875 p95
+322,incipient,1d,p82 p650 p686
+323,incipient,1d,p203 p143 p628
+324,incipient,1d,p662 p716 p46
+325,incipient,1d,p372 p439 p145
+326,incipient,1d,p159 p6 p820
+327,incipient,1d,p141 p786 p227
+328,incipient,1d,p459 p42 p880
+329,incipient,1d,p190 p171 p671
+330,incipient,1d,p42 p832 p123
+331,incipient,1d,p507 p541 p896
+332,incipient,1d,p712 p125 p296
+333,incipient,1d,p711 p391 p30
+334,incipient,1d,p642 p904 p839
+335,incipient,1d,p865 p575 p739
+336,incipient,1d,p745 p295 p144
+337,incipient,1d,p574 p714 p43
+338,incipient,1d,p214 p565 p681
+339,incipient,1d,p901 p497 p280
+340,incipient,1d,p154 p41 p685
+341,incipient,1d,p211 p209 p137
+342,incipient,1d,p632 p340 p377
+343,incipient,1d,p84 p904 p446
+344,incipient,1d,p264 p473 p904
+345,incipient,1d,p705 p719 p455
+346,incipient,1d,p262 p746 p671
+347,incipient,1d,p762 p51 p690
+348,incipient,1d,p168 p460 p304
+349,incipient,1d,p744 p284 p514
+350,incipient,1d,p268 p308 p389
+351,incipient,1d,p829 p554 p113
+352,incipient,1d,p240 p225 p542
+353,incipient,1d,p447 p373 p377
+354,incipient,1d,p666 p131 p70
+355,incipient,1d,p642 p727 p299
+356,incipient,1d,p258 p266 p457
+357,incipient,1d,p707 p74 p865
+358,incipient,1d,p610 p903 p22
+359,incipient,1d,p825 p503 p288
+360,incipient,1d,p436 p390 p79
+361,incipient,1d,p305 p526 p824
+362,incipient,1d,p571 p697 p336
+363,incipient,1d,p607 p862 p537
+364,incipient,1d,p804 p197 p296
+365,incipient,1d,p486 p794 p135
+366,incipient,1d,p594 p878 p897
+367,incipient,1d,p449 p612 p785
+368,incipient,1d,p250 p887 p618
+369,incipient,1d,p288 p767 p876
+370,incipient,1d,p556 p170 p527
+371,incipient,1d,p517 p361 p495
+372,incipient,1d,p104 p317 p508
+373,incipient,1d,p55 p180 p315
+374,incipient,1d,p834 p768 p535
+375,incipient,1d,p151 p376 p589
+376,incipient,1d,p527 p602 p801
+377,incipient,1d,p654 p431 p833
+378,incipient,1d,p594 p269 p748
+379,incipient,1d,p726 p170 p610
+380,incipient,1d,p160 p394 p789
+381,incipient,1d,p700 p799 p727
+382,incipient,1d,p323 p357 p562
+383,incipient,1d,p323 p336 p375
+384,incipient,1d,p128 p807 p681
+385,incipient,1d,p879 p342 p270
+386,incipient,1d,p459 p379 p145
+387,incipient,1d,p863 p213 p159
+388,incipient,1d,p630 p631 p238
+389,incipient,1d,p105 p170 p713
+390,incipient,1d,p609 p666 p192
+391,incipient,1d,p755 p382 p759
+392,incipient,1d,p157 p439 p684
+393,incipient,1d,p343 p678 p52
+394,incipient,1d,p336 p582 p109
+395,incipient,1d,p255 p402 p547
+396,incipient,1d,p711 p389 p748
+397,incipient,1d,p306 p672 p799
+398,incipient,1d,p472 p580 p14
+399,incipient,1d,p221 p809 p554
+400,incipient,1d,p527 p149 p459
+401,incipient,1d,p148 p332 p388
+402,incipient,1d,p864 p399 p697
+403,incipient,1d,p93 p424 p266
+404,incipient,1d,p390 p345 p796
+405,incipient,1d,p785 p900 p90
+406,incipient,1d,p671 p482 p419
+407,incipient,1d,p133 p718 p107
+408,incipient,1d,p374 p108 p382
+409,incipient,1d,p351 p352 p374
+410,incipient,1d,p863 p548 p446
+411,incipient,1d,p885 p357 p251
+412,incipient,1d,p611 p705 p704
+413,incipient,1d,p237 p834 p598
+414,incipient,1d,p731 p831 p290
+415,incipient,1d,p466 p37 p575
+416,incipient,1d,p213 p439 p399
+417,incipient,1d,p214 p562 p616
+418,incipient,1d,p693 p63 p824
+419,incipient,1d,p588 p351 p352
+420,incipient,1d,p794 p57 p324
+421,incipient,1d,p500 p722 p821
+422,incipient,1d,p543 p174 p744
+423,incipient,1d,p669 p629 p195
+424,incipient,1d,p697 p451 p312
+425,incipient,1d,p37 p886 p518
+426,incipient,1d,p346 p822 p590
+427,incipient,1d,p423 p411 p884
+428,incipient,1d,p167 p470 p736
+429,incipient,1d,p452 p418 p840
+430,incipient,1d,p250 p429 p91
+431,incipient,1d,p885 p649 p685
+432,incipient,1d,p268 p741 p680
+433,incipient,1d,p270 p488 p676
+434,incipient,1d,p458 p455 p884
+435,incipient,1d,p711 p40 p360
+436,incipient,1d,p652 p875 p787
+437,incipient,1d,p86 p273 p355
+438,incipient,1d,p384 p89 p284
+439,incipient,1d,p11 p614 p332
+440,incipient,1d,p514 p891 p324
+441,incipient,1d,p267 p498 p276
+442,incipient,1d,p609 p862 p905
+443,incipient,1d,p507 p723 p815
+444,incipient,1d,p487 p837 p491
+445,incipient,1d,p826 p854 p414
+446,incipient,1d,p809 p321 p590
+447,incipient,1d,p344 p745 p508
+448,incipient,1d,p793 p414 p553
+449,incipient,1d,p454 p431 p205
+450,incipient,1d,p569 p542 p48
+451,incipient,1d,p385 p46 p473
+452,incipient,1d,p12 p811 p596
+453,incipient,1d,p441 p72 p773
+454,incipient,1d,p194 p323 p385
+455,incipient,1d,p763 p328 p434
+456,incipient,1d,p858 p362 p418
+457,incipient,1d,p665 p493 p264
+458,incipient,1d,p217 p624 p780
+459,incipient,1d,p174 p831 p897
+460,incipient,1d,p158 p536 p791
+461,incipient,1d,p521 p574 p336
+462,incipient,1d,p338 p623 p613
+463,incipient,1d,p349 p450 p610
+464,incipient,1d,p128 p763 p788
+465,incipient,1d,p118 p256 p473
+466,incipient,1d,p333 p366 p534
+467,incipient,1d,p828 p344 p103
+468,incipient,1d,p496 p301 p300
+469,incipient,1d,p733 p409 p434
+470,incipient,1d,p751 p92 p58
+471,incipient,1d,p25 p850 p33
+472,incipient,1d,p657 p332 p576
+473,incipient,1d,p288 p770 p778
+474,incipient,1d,p148 p111 p348
+475,incipient,1d,p308 p546 p359
+476,incipient,1d,p456 p161 p671
+477,incipient,1d,p590 p762 p475
+478,incipient,1d,p805 p314 p717
+479,incipient,1d,p654 p105 p753
+480,incipient,1d,p55 p517 p824
+481,incipient,1d,p212 p246 p606
+482,incipient,1d,p739 p849 p797
+483,incipient,1d,p806 p85 p818
+484,incipient,1d,p379 p77 p228
+485,incipient,1d,p408 p431 p249
+486,incipient,1d,p307 p350 p429
+487,incipient,1d,p374 p28 p618
+488,incipient,1d,p605 p245 p471
+489,incipient,1d,p45 p72 p121
+490,incipient,1d,p380 p739 p262
+491,incipient,1d,p185 p726 p448
+492,incipient,1d,p104 p150 p835
+493,incipient,1d,p258 p46 p307
+494,incipient,1d,p201 p606 p6
+495,incipient,1d,p8 p333 p247
+496,incipient,1d,p61 p37 p392
+497,incipient,1d,p646 p180 p488
+498,incipient,1d,p103 p280 p636
+499,incipient,1d,p832 p151 p524
+500,incipient,1d,p820 p655 p780
+501,incipient,1d,p672 p23 p304
+502,incipient,1d,p179 p279 p525
+503,incipient,1d,p29 p461 p794
+504,incipient,1d,p92 p494 p45
+505,incipient,1d,p714 p360 p34
+506,incipient,1d,p10 p151 p345
+507,incipient,1d,p864 p172 p412
+508,incipient,1d,p867 p226 p571
+509,incipient,1d,p879 p144 p666
+510,incipient,1d,p461 p220 p825
+511,incipient,1d,p681 p403 p687
+512,incipient,1d,p126 p198 p826
+513,incipient,1d,p580 p253 p355
+514,incipient,1d,p376 p248 p575
+515,incipient,1d,p739 p192 p740
+516,incipient,1d,p17 p117 p250
+517,incipient,1d,p223 p743 p198
+518,incipient,1d,p280 p19 p278
+519,incipient,1d,p400 p480 p734
+520,incipient,1d,p603 p745 p721
+521,incipient,1d,p785 p594 p166
+522,incipient,1d,p312 p618 p790
+523,incipient,1d,p621 p557 p633
+524,incipient,1d,p515 p642 p872
+525,incipient,1d,p639 p773 p597
+526,incipient,1d,p876 p248 p832
+527,incipient,1d,p174 p745 p453
+528,incipient,1d,p894 p433 p23
+529,incipient,1d,p456 p378 p256
+530,incipient,1d,p479 p203 p104
+531,incipient,1d,p607 p601 p203
+532,incipient,1d,p526 p827 p815
+533,incipient,1d,p57 p654 p831
+534,incipient,1d,p699 p132 p715
+535,incipient,1d,p544 p845 p569
+536,incipient,1d,p368 p245 p59
+537,incipient,1d,p558 p346 p521
+538,incipient,1d,p563 p589 p387
+539,incipient,1d,p238 p882 p292
+540,incipient,1d,p733 p6 p424
+541,incipient,1d,p663 p542 p523
+542,incipient,1d,p707 p644 p483
+543,incipient,1d,p805 p335 p365
+544,incipient,1d,p11 p582 p210
+545,incipient,1d,p662 p60 p889
+546,incipient,1d,p836 p275 p261
+547,incipient,1d,p129 p189 p556
+548,incipient,1d,p250 p604 p246
+549,incipient,1d,p371 p692 p207
+550,incipient,1d,p452 p530 p779
+551,incipient,1d,p10 p287 p271
+552,incipient,1d,p431 p199 p71
+553,incipient,1d,p31 p364 p765
+554,incipient,1d,p695 p288 p629
+555,incipient,1d,p533 p86 p465
+556,incipient,1d,p121 p691 p457
+557,incipient,1d,p607 p717 p769
+558,incipient,1d,p457 p277 p506
+559,incipient,1d,p22 p354 p655
+560,incipient,1d,p560 p178 p851
+561,incipient,1d,p174 p680 p784
+562,incipient,1d,p298 p198 p676
+563,incipient,1d,p433 p670 p272
+564,incipient,1d,p453 p734 p831
+565,incipient,1d,p59 p791 p780
+566,incipient,1d,p80 p332 p640
+567,incipient,1d,p508 p456 p57
+568,incipient,1d,p586 p295 p740
+569,incipient,1d,p660 p710 p858
+570,incipient,1d,p66 p18 p875
+571,incipient,1d,p898 p762 p629
+572,incipient,1d,p502 p718 p127
+573,incipient,1d,p792 p904 p777
+574,incipient,1d,p437 p715 p213
+575,incipient,1d,p86 p316 p641
+576,incipient,1d,p779 p622 p772
+577,incipient,1d,p569 p487 p85
+578,incipient,1d,p634 p419 p292
+579,incipient,1d,p19 p468 p684
+580,incipient,1d,p303 p7 p740
+581,incipient,1d,p281 p720 p80
+582,incipient,1d,p539 p550 p714
+583,incipient,1d,p764 p215 p325
+584,incipient,1d,p849 p23 p313
+585,incipient,1d,p28 p779 p346
+586,incipient,1d,p574 p863 p251
+587,incipient,1d,p876 p277 p853
+588,incipient,1d,p776 p783 p73
+589,incipient,1d,p889 p786 p661
+590,incipient,1d,p275 p317 p384
+591,incipient,1d,p230 p722 p803
+592,incipient,1d,p621 p264 p253
+593,incipient,1d,p678 p445 p743
+594,incipient,1d,p363 p628 p661
+595,incipient,1d,p413 p839 p904
+596,incipient,1d,p739 p471 p122
+597,incipient,1d,p642 p805 p604
+598,incipient,1d,p32 p736 p690
+599,incipient,1d,p180 p529 p166
+600,incipient,1d,p25 p554 p337
+601,incipient,1d,p326 p309 p53
+602,incipient,1d,p738 p384 p464
+603,incipient,1d,p332 p15 p488
+604,incipient,1d,p344 p45 p477
+605,incipient,1d,p726 p658 p481
+606,incipient,1d,p356 p401 p606
+607,incipient,1d,p223 p835 p172
+608,incipient,1d,p566 p843 p619
+609,incipient,1d,p762 p448 p882
+610,incipient,1d,p396 p732 p13
+611,incipient,1d,p142 p380 p637
+612,incipient,1d,p10 p118 p389
+613,incipient,1d,p632 p41 p501
+614,incipient,1d,p322 p168 p49
+615,incipient,1d,p323 p256 p201
+616,incipient,1d,p717 p856 p424
+617,incipient,1d,p487 p45 p246
+618,incipient,1d,p563 p735 p278
+619,incipient,1d,p548 p762 p427
+620,incipient,1d,p872 p374 p232
+621,incipient,1d,p721 p724 p78
+0,abrupt,14d,p553 p127 p552
+1,abrupt,14d,p79 p739 p872
+2,abrupt,14d,p341 p66 p174
+3,abrupt,14d,p238 p62 p477
+4,abrupt,14d,p443 p598 p117
+5,abrupt,14d,p400 p217 p173
+6,abrupt,14d,p755 p828 p224
+7,abrupt,14d,p594 p110 p838
+8,abrupt,14d,p388 p67 p476
+9,abrupt,14d,p37 p841 p757
+10,abrupt,14d,p894 p811 p606
+11,abrupt,14d,p188 p777 p356
+12,abrupt,14d,p479 p380 p507
+13,abrupt,14d,p581 p63 p520
+14,abrupt,14d,p110 p50 p766
+15,abrupt,14d,p812 p152 p110
+16,abrupt,14d,p559 p532 p186
+17,abrupt,14d,p390 p857 p421
+18,abrupt,14d,p399 p756 p520
+19,abrupt,14d,p183 p237 p110
+20,abrupt,14d,p474 p97 p53
+21,abrupt,14d,p761 p175 p185
+22,abrupt,14d,p114 p865 p783
+23,abrupt,14d,p483 p398 p728
+24,abrupt,14d,p532 p745 p433
+25,abrupt,14d,p460 p902 p236
+26,abrupt,14d,p345 p229 p630
+27,abrupt,14d,p231 p597 p563
+28,abrupt,14d,p211 p736 p755
+29,abrupt,14d,p347 p526 p485
+30,abrupt,14d,p345 p884 p599
+31,abrupt,14d,p811 p151 p130
+32,abrupt,14d,p162 p473 p196
+33,abrupt,14d,p815 p228 p792
+34,abrupt,14d,p880 p644 p116
+35,abrupt,14d,p881 p215 p755
+36,abrupt,14d,p514 p196 p466
+37,abrupt,14d,p83 p61 p574
+38,abrupt,14d,p834 p342 p673
+39,abrupt,14d,p202 p235 p508
+40,abrupt,14d,p905 p543 p529
+41,abrupt,14d,p842 p161 p78
+42,abrupt,14d,p76 p840 p481
+43,abrupt,14d,p223 p451 p793
+44,abrupt,14d,p839 p520 p567
+45,abrupt,14d,p595 p878 p897
+46,abrupt,14d,p763 p479 p175
+47,abrupt,14d,p479 p116 p673
+48,abrupt,14d,p825 p617 p583
+49,abrupt,14d,p96 p491 p726
+50,abrupt,14d,p505 p900 p530
+51,abrupt,14d,p579 p864 p413
+52,abrupt,14d,p107 p580 p566
+53,abrupt,14d,p879 p740 p734
+54,abrupt,14d,p479 p900 p180
+55,abrupt,14d,p602 p479 p521
+56,abrupt,14d,p170 p116 p596
+57,abrupt,14d,p89 p539 p351
+58,abrupt,14d,p763 p482 p677
+59,abrupt,14d,p485 p665 p204
+60,abrupt,14d,p526 p79 p522
+61,abrupt,14d,p681 p473 p89
+62,abrupt,14d,p530 p698 p500
+63,abrupt,14d,p697 p790 p3
+64,abrupt,14d,p870 p517 p188
+65,abrupt,14d,p229 p124 p164
+66,abrupt,14d,p743 p446 p172
+67,abrupt,14d,p379 p329 p189
+68,abrupt,14d,p81 p684 p728
+69,abrupt,14d,p345 p556 p40
+70,abrupt,14d,p652 p182 p67
+71,abrupt,14d,p121 p78 p180
+72,abrupt,14d,p103 p184 p446
+73,abrupt,14d,p130 p348 p509
+74,abrupt,14d,p149 p329 p118
+75,abrupt,14d,p727 p36 p600
+76,abrupt,14d,p551 p849 p872
+77,abrupt,14d,p343 p323 p126
+78,abrupt,14d,p851 p74 p440
+79,abrupt,14d,p609 p50 p685
+80,abrupt,14d,p366 p711 p590
+81,abrupt,14d,p882 p721 p343
+82,abrupt,14d,p377 p823 p694
+83,abrupt,14d,p439 p674 p37
+84,abrupt,14d,p535 p734 p572
+85,abrupt,14d,p716 p501 p519
+86,abrupt,14d,p158 p763 p35
+87,abrupt,14d,p237 p784 p710
+88,abrupt,14d,p442 p563 p186
+89,abrupt,14d,p35 p82 p67
+90,abrupt,14d,p814 p449 p342
+91,abrupt,14d,p796 p480 p452
+92,abrupt,14d,p518 p617 p433
+93,abrupt,14d,p104 p210 p188
+94,abrupt,14d,p129 p110 p197
+95,abrupt,14d,p174 p415 p1
+96,abrupt,14d,p742 p159 p823
+97,abrupt,14d,p182 p123 p827
+98,abrupt,14d,p451 p605 p561
+99,abrupt,14d,p884 p420 p357
+100,abrupt,14d,p739 p593 p39
+101,abrupt,14d,p492 p128 p739
+102,abrupt,14d,p110 p153 p588
+103,abrupt,14d,p128 p519 p434
+104,abrupt,14d,p120 p181 p889
+105,abrupt,14d,p378 p479 p117
+106,abrupt,14d,p430 p839 p67
+107,abrupt,14d,p741 p518 p749
+108,abrupt,14d,p439 p849 p505
+109,abrupt,14d,p799 p867 p751
+110,abrupt,14d,p719 p390 p742
+111,abrupt,14d,p367 p547 p477
+112,abrupt,14d,p600 p343 p370
+113,abrupt,14d,p679 p725 p743
+114,abrupt,14d,p137 p884 p159
+115,abrupt,14d,p745 p62 p756
+116,abrupt,14d,p483 p779 p902
+117,abrupt,14d,p381 p904 p84
+118,abrupt,14d,p674 p81 p574
+119,abrupt,14d,p885 p378 p821
+120,abrupt,14d,p473 p536 p548
+121,abrupt,14d,p556 p757 p563
+122,abrupt,14d,p358 p228 p763
+123,abrupt,14d,p369 p57 p414
+124,abrupt,14d,p814 p562 p358
+125,abrupt,14d,p759 p468 p547
+126,abrupt,14d,p536 p425 p784
+127,abrupt,14d,p69 p478 p375
+128,abrupt,14d,p63 p473 p450
+129,abrupt,14d,p762 p101 p689
+130,abrupt,14d,p178 p746 p197
+131,abrupt,14d,p87 p889 p591
+132,abrupt,14d,p49 p765 p755
+133,abrupt,14d,p388 p122 p358
+134,abrupt,14d,p86 p356 p58
+135,abrupt,14d,p429 p359 p161
+136,abrupt,14d,p511 p390 p814
+137,abrupt,14d,p554 p477 p766
+138,abrupt,14d,p839 p129 p774
+139,abrupt,14d,p742 p86 p329
+140,abrupt,14d,p531 p741 p764
+141,abrupt,14d,p559 p473 p116
+142,abrupt,14d,p512 p387 p759
+143,abrupt,14d,p743 p110 p520
+144,abrupt,14d,p594 p739 p551
+145,abrupt,14d,p576 p577 p174
+146,abrupt,14d,p716 p757 p765
+147,abrupt,14d,p83 p828 p199
+148,abrupt,14d,p484 p696 p479
+149,abrupt,14d,p132 p553 p71
+150,abrupt,14d,p173 p684 p391
+151,abrupt,14d,p693 p536 p569
+152,abrupt,14d,p743 p419 p602
+153,abrupt,14d,p693 p775 p355
+154,abrupt,14d,p440 p147 p176
+155,abrupt,14d,p446 p203 p63
+156,abrupt,14d,p172 p584 p475
+157,abrupt,14d,p88 p803 p631
+158,abrupt,14d,p220 p579 p191
+159,abrupt,14d,p488 p528 p901
+160,abrupt,14d,p825 p710 p753
+161,abrupt,14d,p471 p395 p694
+162,abrupt,14d,p534 p395 p563
+163,abrupt,14d,p457 p118 p883
+164,abrupt,14d,p810 p899 p802
+165,abrupt,14d,p90 p109 p849
+166,abrupt,14d,p478 p816 p202
+167,abrupt,14d,p433 p233 p836
+168,abrupt,14d,p347 p794 p693
+169,abrupt,14d,p342 p652 p755
+170,abrupt,14d,p789 p328 p839
+171,abrupt,14d,p626 p694 p450
+172,abrupt,14d,p534 p462 p815
+173,abrupt,14d,p1 p882 p371
+174,abrupt,14d,p63 p497 p715
+175,abrupt,14d,p566 p500 p388
+176,abrupt,14d,p626 p513 p473
+177,abrupt,14d,p348 p479 p129
+178,abrupt,14d,p200 p822 p120
+179,abrupt,14d,p70 p837 p110
+180,abrupt,14d,p461 p703 p377
+181,abrupt,14d,p344 p685 p561
+182,abrupt,14d,p627 p229 p727
+183,abrupt,14d,p331 p127 p345
+184,abrupt,14d,p76 p813 p112
+185,abrupt,14d,p560 p402 p588
+186,abrupt,14d,p646 p422 p768
+187,abrupt,14d,p419 p378 p188
+188,abrupt,14d,p9 p198 p480
+189,abrupt,14d,p110 p106 p180
+190,abrupt,14d,p548 p572 p706
+191,abrupt,14d,p664 p188 p695
+192,abrupt,14d,p711 p223 p325
+193,abrupt,14d,p842 p684 p345
+194,abrupt,14d,p95 p635 p432
+195,abrupt,14d,p596 p533 p81
+196,abrupt,14d,p623 p203 p530
+197,abrupt,14d,p485 p839 p541
+198,abrupt,14d,p765 p526 p685
+199,abrupt,14d,p589 p234 p110
+0,incipient,14d,p592 p636 p62 p547
+1,incipient,14d,p902 p726 p229 p684
+2,incipient,14d,p234 p233 p427 p222
+3,incipient,14d,p454 p832 p43 p333
+4,incipient,14d,p358 p465 p809 p328
+5,incipient,14d,p160 p52 p765 p440
+6,incipient,14d,p104 p327 p840 p824
+7,incipient,14d,p117 p110 p883 p477
+8,incipient,14d,p485 p343 p98 p578
+9,incipient,14d,p898 p570 p884 p822
+10,incipient,14d,p497 p510 p619 p781
+11,incipient,14d,p345 p472 p116 p60
+12,incipient,14d,p71 p839 p838 p480
+13,incipient,14d,p344 p132 p152 p411
+14,incipient,14d,p473 p66 p516 p589
+15,incipient,14d,p902 p466 p522 p148
+16,incipient,14d,p884 p748 p337 p481
+17,incipient,14d,p779 p774 p36 p619
+18,incipient,14d,p778 p453 p566 p152
+19,incipient,14d,p735 p557 p52 p9
+20,incipient,14d,p175 p167 p67 p789
+21,incipient,14d,p579 p678 p841 p187
+22,incipient,14d,p557 p712 p227 p178
+23,incipient,14d,p493 p757 p611 p134
+24,incipient,14d,p336 p736 p482 p842
+25,incipient,14d,p889 p765 p110 p122
+26,incipient,14d,p460 p830 p382 p175
+27,incipient,14d,p473 p398 p492 p582
+28,incipient,14d,p51 p448 p485 p769
+29,incipient,14d,p632 p839 p694 p110
+30,incipient,14d,p475 p217 p173 p166
+31,incipient,14d,p220 p756 p401 p802
+32,incipient,14d,p481 p881 p534 p69
+33,incipient,14d,p825 p785 p592 p482
+34,incipient,14d,p718 p47 p155 p378
+35,incipient,14d,p226 p742 p493 p331
+36,incipient,14d,p112 p829 p698 p378
+37,incipient,14d,p850 p402 p164 p480
+38,incipient,14d,p839 p731 p595 p623
+39,incipient,14d,p826 p818 p2 p901
+40,incipient,14d,p479 p757 p359 p125
+41,incipient,14d,p546 p110 p521 p537
+42,incipient,14d,p460 p706 p230 p739
+43,incipient,14d,p481 p511 p499 p455
+44,incipient,14d,p504 p208 p754 p816
+45,incipient,14d,p579 p568 p451 p414
+46,incipient,14d,p784 p336 p821 p565
+47,incipient,14d,p575 p514 p851 p133
+48,incipient,14d,p895 p520 p118 p582
+49,incipient,14d,p379 p321 p815 p764
+50,incipient,14d,p87 p554 p825 p649
+51,incipient,14d,p519 p36 p728 p677
+52,incipient,14d,p535 p228 p333 p345
+53,incipient,14d,p337 p161 p479 p468
+54,incipient,14d,p804 p110 p90 p62
+55,incipient,14d,p188 p604 p465 p163
+56,incipient,14d,p886 p898 p488 p159
+57,incipient,14d,p91 p809 p385 p95
+58,incipient,14d,p479 p346 p861 p118
+59,incipient,14d,p331 p522 p167 p451
+60,incipient,14d,p229 p74 p646 p751
+61,incipient,14d,p135 p182 p223 p674
+62,incipient,14d,p829 p376 p482 p237
+63,incipient,14d,p482 p515 p175 p435
+64,incipient,14d,p534 p416 p812 p645
+65,incipient,14d,p839 p685 p69 p233
+66,incipient,14d,p482 p588 p569 p889
+67,incipient,14d,p582 p189 p518 p175
+68,incipient,14d,p480 p86 p63 p433
+69,incipient,14d,p477 p182 p328 p229
+70,incipient,14d,p478 p448 p765 p379
+71,incipient,14d,p532 p505 p817 p471
+72,incipient,14d,p107 p220 p567 p682
+73,incipient,14d,p100 p854 p445 p560
+74,incipient,14d,p137 p113 p101 p484
+75,incipient,14d,p746 p671 p82 p709
+76,incipient,14d,p467 p723 p842 p742
+77,incipient,14d,p35 p781 p479 p581
+78,incipient,14d,p67 p895 p323 p884
+79,incipient,14d,p489 p466 p182 p481
+80,incipient,14d,p228 p563 p410 p219
+81,incipient,14d,p198 p822 p477 p341
+82,incipient,14d,p75 p883 p67 p714
+83,incipient,14d,p48 p471 p101 p819
+84,incipient,14d,p551 p828 p693 p188
+85,incipient,14d,p837 p548 p112 p353
+86,incipient,14d,p884 p753 p481 p553
+87,incipient,14d,p587 p325 p82 p517
+88,incipient,14d,p512 p125 p880 p764
+89,incipient,14d,p355 p870 p382 p141
+90,incipient,14d,p757 p233 p786 p426
+91,incipient,14d,p189 p544 p62 p99
+92,incipient,14d,p717 p59 p533 p578
+93,incipient,14d,p546 p757 p420 p541
+94,incipient,14d,p173 p841 p506 p481
+95,incipient,14d,p697 p63 p110 p495
+96,incipient,14d,p157 p179 p473 p164
+97,incipient,14d,p221 p236 p902 p134
+98,incipient,14d,p225 p553 p839 p189
+99,incipient,14d,p763 p876 p158 p607
+100,incipient,14d,p350 p198 p440 p61
+101,incipient,14d,p781 p478 p842 p587
+102,incipient,14d,p496 p823 p506 p110
+103,incipient,14d,p450 p567 p104 p858
+104,incipient,14d,p116 p740 p822 p551
+105,incipient,14d,p766 p553 p382 p727
+106,incipient,14d,p50 p549 p824 p706
+107,incipient,14d,p745 p377 p756 p667
+108,incipient,14d,p411 p408 p228 p889
+109,incipient,14d,p443 p131 p813 p632
+110,incipient,14d,p480 p739 p473 p684
+111,incipient,14d,p87 p182 p324 p343
+112,incipient,14d,p520 p379 p53 p447
+113,incipient,14d,p110 p536 p477 p481
+114,incipient,14d,p220 p443 p345 p844
+115,incipient,14d,p656 p882 p88 p842
+116,incipient,14d,p769 p411 p743 p756
+117,incipient,14d,p509 p67 p228 p804
+118,incipient,14d,p547 p342 p801 p397
+119,incipient,14d,p230 p807 p91 p227
+120,incipient,14d,p559 p636 p383 p438
+121,incipient,14d,p536 p362 p525 p389
+122,incipient,14d,p482 p565 p869 p695
+123,incipient,14d,p636 p426 p817 p97
+124,incipient,14d,p511 p440 p386 p49
+125,incipient,14d,p34 p825 p98 p850
+126,incipient,14d,p868 p743 p709 p592
+127,incipient,14d,p823 p131 p520 p508
+128,incipient,14d,p835 p531 p110 p229
+129,incipient,14d,p193 p82 p524 p210
+130,incipient,14d,p418 p208 p903 p726
+131,incipient,14d,p563 p558 p839 p41
+132,incipient,14d,p495 p506 p163 p757
+133,incipient,14d,p110 p776 p345 p101
+134,incipient,14d,p757 p184 p201 p501
+135,incipient,14d,p216 p480 p766 p182
+136,incipient,14d,p480 p188 p899 p558
+137,incipient,14d,p695 p212 p229 p540
+138,incipient,14d,p559 p346 p550 p68
+139,incipient,14d,p191 p408 p189 p819
+140,incipient,14d,p814 p536 p546 p689
+141,incipient,14d,p586 p174 p527 p373
+142,incipient,14d,p568 p523 p230 p601
+143,incipient,14d,p500 p346 p336 p485
+144,incipient,14d,p816 p622 p822 p429
+145,incipient,14d,p490 p839 p685 p9
+146,incipient,14d,p519 p350 p882 p67
+147,incipient,14d,p841 p575 p54 p695
+148,incipient,14d,p893 p116 p428 p481
+149,incipient,14d,p375 p188 p57 p89
+150,incipient,14d,p369 p453 p535 p735
+151,incipient,14d,p548 p701 p107 p739
+152,incipient,14d,p329 p879 p716 p509
+153,incipient,14d,p743 p202 p48 p479
+154,incipient,14d,p495 p170 p596 p862
+155,incipient,14d,p499 p393 p862 p836
+156,incipient,14d,p781 p352 p828 p478
+157,incipient,14d,p415 p426 p233 p116
+158,incipient,14d,p839 p133 p780 p852
+159,incipient,14d,p641 p889 p601 p110
+160,incipient,14d,p582 p626 p484 p888
+161,incipient,14d,p885 p515 p188 p879
+162,incipient,14d,p398 p233 p402 p136
+163,incipient,14d,p568 p360 p442 p218
+164,incipient,14d,p766 p131 p160 p530
+165,incipient,14d,p446 p393 p35 p57
+166,incipient,14d,p465 p122 p516 p798
+167,incipient,14d,p112 p189 p141 p481
+168,incipient,14d,p107 p220 p479 p124
+169,incipient,14d,p756 p684 p522 p739
+170,incipient,14d,p814 p640 p461 p757
+171,incipient,14d,p655 p416 p763 p468
+172,incipient,14d,p800 p89 p212 p144
+173,incipient,14d,p480 p850 p719 p675
+174,incipient,14d,p164 p460 p568 p470
+175,incipient,14d,p861 p735 p409 p522
+176,incipient,14d,p719 p817 p829 p897
+177,incipient,14d,p165 p347 p366 p745
+178,incipient,14d,p497 p106 p742 p357
+179,incipient,14d,p164 p81 p652 p904
+180,incipient,14d,p681 p729 p893 p757
+181,incipient,14d,p895 p822 p77 p481
+182,incipient,14d,p629 p89 p904 p824
+183,incipient,14d,p376 p165 p130 p544
+184,incipient,14d,p690 p216 p345 p428
+185,incipient,14d,p67 p161 p761 p107
+186,incipient,14d,p495 p801 p366 p163
+187,incipient,14d,p586 p816 p99 p755
+188,incipient,14d,p839 p824 p109 p783
+189,incipient,14d,p416 p439 p81 p358
+190,incipient,14d,p165 p414 p904 p189
+191,incipient,14d,p65 p82 p201 p654
+192,incipient,14d,p189 p411 p141 p514
+193,incipient,14d,p654 p694 p369 p82
+194,incipient,14d,p728 p701 p340 p815
+195,incipient,14d,p547 p901 p850 p694
+196,incipient,14d,p799 p182 p220 p57
+197,incipient,14d,p689 p727 p110 p591
+198,incipient,14d,p49 p698 p822 p183
+199,incipient,14d,p518 p500 p583 p827
+200,incipient,1d,p457 p72 p503 p904
+201,incipient,1d,p96 p131 p829 p147
+202,incipient,1d,p474 p885 p21 p402
+203,incipient,1d,p770 p56 p900 p83
+204,incipient,1d,p584 p871 p70 p813
+205,incipient,1d,p818 p281 p117 p539
+206,incipient,1d,p223 p286 p815 p622
+207,incipient,1d,p244 p347 p349 p359
+208,incipient,1d,p644 p632 p135 p557
+209,incipient,1d,p425 p656 p287 p853
+210,incipient,1d,p77 p88 p294 p440
+211,incipient,1d,p161 p215 p615 p352
+212,incipient,1d,p135 p426 p212 p440
+213,incipient,1d,p569 p635 p289 p361
+214,incipient,1d,p735 p257 p191 p545
+215,incipient,1d,p119 p539 p139 p63
+216,incipient,1d,p216 p882 p458 p434
+217,incipient,1d,p141 p643 p682 p618
+218,incipient,1d,p826 p408 p644 p767
+219,incipient,1d,p195 p135 p319 p306
+220,incipient,1d,p26 p434 p136 p679
+221,incipient,1d,p816 p301 p316 p243
+222,incipient,1d,p42 p256 p242 p746
+223,incipient,1d,p532 p392 p70 p131
+224,incipient,1d,p433 p420 p234 p658
+225,incipient,1d,p472 p577 p498 p294
+226,incipient,1d,p210 p393 p727 p125
+227,incipient,1d,p238 p636 p864 p144
+228,incipient,1d,p810 p788 p728 p87
+229,incipient,1d,p235 p260 p584 p827
+230,incipient,1d,p639 p148 p785 p12
+231,incipient,1d,p26 p889 p287 p275
+232,incipient,1d,p814 p603 p757 p756
+233,incipient,1d,p832 p806 p119 p835
+234,incipient,1d,p463 p426 p34 p25
+235,incipient,1d,p101 p854 p153 p263
+236,incipient,1d,p396 p38 p404 p208
+237,incipient,1d,p423 p471 p870 p254
+238,incipient,1d,p728 p213 p825 p854
+239,incipient,1d,p454 p463 p735 p746
+240,incipient,1d,p262 p856 p283 p577
+241,incipient,1d,p653 p291 p393 p314
+242,incipient,1d,p359 p65 p227 p684
+243,incipient,1d,p546 p605 p6 p375
+244,incipient,1d,p465 p612 p482 p8
+245,incipient,1d,p30 p50 p845 p123
+246,incipient,1d,p849 p701 p646 p240
+247,incipient,1d,p210 p903 p444 p108
+248,incipient,1d,p195 p708 p580 p521
+249,incipient,1d,p727 p175 p534 p802
+250,incipient,1d,p885 p153 p837 p381
+251,incipient,1d,p467 p364 p493 p426
+252,incipient,1d,p650 p710 p48 p756
+253,incipient,1d,p768 p121 p200 p870
+254,incipient,1d,p420 p539 p345 p413
+255,incipient,1d,p799 p824 p121 p392
+256,incipient,1d,p264 p691 p767 p592
+257,incipient,1d,p317 p886 p633 p348
+258,incipient,1d,p219 p144 p824 p118
+259,incipient,1d,p648 p840 p93 p141
+260,incipient,1d,p520 p213 p864 p203
+261,incipient,1d,p791 p403 p848 p639
+262,incipient,1d,p645 p375 p367 p111
+263,incipient,1d,p322 p597 p525 p469
+264,incipient,1d,p654 p308 p1 p300
+265,incipient,1d,p621 p369 p77 p112
+266,incipient,1d,p156 p844 p49 p75
+267,incipient,1d,p495 p30 p603 p158
+268,incipient,1d,p198 p750 p894 p729
+269,incipient,1d,p569 p169 p507 p245
+270,incipient,1d,p689 p544 p497 p563
+271,incipient,1d,p537 p513 p711 p536
+272,incipient,1d,p35 p713 p504 p388
+273,incipient,1d,p278 p511 p318 p842
+274,incipient,1d,p390 p1 p317 p848
+275,incipient,1d,p50 p492 p614 p324
+276,incipient,1d,p839 p714 p365 p403
+277,incipient,1d,p247 p76 p821 p663
+278,incipient,1d,p520 p679 p821 p581
+279,incipient,1d,p313 p439 p797 p162
+280,incipient,1d,p94 p466 p286 p508
+281,incipient,1d,p872 p624 p668 p170
+282,incipient,1d,p675 p472 p660 p6
+283,incipient,1d,p633 p636 p558 p260
+284,incipient,1d,p678 p792 p20 p414
+285,incipient,1d,p405 p784 p269 p533
+286,incipient,1d,p802 p196 p761 p724
+287,incipient,1d,p191 p140 p11 p424
+288,incipient,1d,p429 p5 p638 p87
+289,incipient,1d,p453 p581 p215 p121
+290,incipient,1d,p709 p349 p175 p19
+291,incipient,1d,p828 p1 p616 p238
+292,incipient,1d,p693 p59 p665 p205
+293,incipient,1d,p478 p85 p790 p418
+294,incipient,1d,p733 p204 p479 p646
+295,incipient,1d,p312 p553 p227 p737
+296,incipient,1d,p490 p463 p168 p60
+297,incipient,1d,p673 p745 p342 p366
+298,incipient,1d,p844 p482 p257 p125
+299,incipient,1d,p891 p446 p544 p636
+300,incipient,1d,p369 p455 p83 p694
+301,incipient,1d,p454 p603 p671 p273
+302,incipient,1d,p660 p767 p472 p215
+303,incipient,1d,p148 p551 p881 p654
+304,incipient,1d,p293 p251 p793 p298
+305,incipient,1d,p197 p640 p618 p55
+306,incipient,1d,p728 p35 p42 p66
+307,incipient,1d,p165 p703 p580 p100
+308,incipient,1d,p157 p586 p222 p455
+309,incipient,1d,p109 p30 p116 p171
+310,incipient,1d,p524 p38 p58 p491
+311,incipient,1d,p885 p728 p171 p719
+312,incipient,1d,p276 p294 p36 p29
+313,incipient,1d,p201 p137 p340 p440
+314,incipient,1d,p512 p468 p311 p248
+315,incipient,1d,p465 p125 p749 p297
+316,incipient,1d,p208 p527 p704 p187
+317,incipient,1d,p903 p691 p4 p223
+318,incipient,1d,p635 p366 p247 p474
+319,incipient,1d,p667 p582 p545 p429
+320,incipient,1d,p16 p184 p284 p878
+321,incipient,1d,p391 p697 p821 p781
+322,incipient,1d,p629 p393 p769 p385
+323,incipient,1d,p315 p846 p778 p164
+324,incipient,1d,p626 p875 p9 p537
+325,incipient,1d,p459 p29 p118 p461
+326,incipient,1d,p285 p142 p816 p616
+327,incipient,1d,p405 p540 p368 p175
+328,incipient,1d,p577 p144 p159 p101
+329,incipient,1d,p161 p24 p85 p415
+330,incipient,1d,p415 p438 p832 p251
+331,incipient,1d,p25 p153 p248 p610
+332,incipient,1d,p321 p549 p15 p107
+333,incipient,1d,p568 p555 p340 p462
+334,incipient,1d,p374 p248 p590 p162
+335,incipient,1d,p267 p92 p140 p95
+336,incipient,1d,p150 p768 p495 p655
+337,incipient,1d,p437 p531 p468 p685
+338,incipient,1d,p88 p212 p659 p618
+339,incipient,1d,p120 p354 p279 p540
+340,incipient,1d,p882 p193 p626 p585
+341,incipient,1d,p33 p188 p574 p846
+342,incipient,1d,p53 p849 p167 p219
+343,incipient,1d,p21 p486 p219 p184
+344,incipient,1d,p422 p268 p256 p763
+345,incipient,1d,p359 p339 p555 p456
+346,incipient,1d,p262 p428 p596 p381
+347,incipient,1d,p774 p359 p694 p92
+348,incipient,1d,p838 p399 p68 p490
+349,incipient,1d,p835 p698 p627 p724
+350,incipient,1d,p771 p715 p580 p170
+351,incipient,1d,p249 p55 p682 p34
+352,incipient,1d,p123 p25 p637 p767
+353,incipient,1d,p848 p405 p244 p322
+354,incipient,1d,p102 p745 p46 p748
+355,incipient,1d,p404 p179 p216 p548
+356,incipient,1d,p559 p170 p840 p716
+357,incipient,1d,p250 p578 p829 p221
+358,incipient,1d,p339 p887 p517 p467
+359,incipient,1d,p659 p575 p365 p777
+360,incipient,1d,p500 p631 p787 p558
+361,incipient,1d,p783 p336 p767 p288
+362,incipient,1d,p361 p307 p515 p860
+363,incipient,1d,p372 p64 p319 p770
+364,incipient,1d,p637 p496 p316 p321
+365,incipient,1d,p597 p733 p691 p822
+366,incipient,1d,p521 p34 p893 p122
+367,incipient,1d,p370 p455 p371 p775
+368,incipient,1d,p777 p755 p339 p809
+369,incipient,1d,p813 p805 p698 p604
+370,incipient,1d,p766 p547 p847 p83
+371,incipient,1d,p626 p604 p438 p327
+372,incipient,1d,p255 p546 p367 p383
+373,incipient,1d,p433 p523 p782 p894
+374,incipient,1d,p481 p541 p346 p512
+375,incipient,1d,p701 p371 p197 p302
+376,incipient,1d,p311 p121 p292 p797
+377,incipient,1d,p356 p360 p588 p509
+378,incipient,1d,p238 p850 p140 p418
+379,incipient,1d,p185 p49 p108 p595
+380,incipient,1d,p46 p11 p684 p36
+381,incipient,1d,p896 p739 p614 p460
+382,incipient,1d,p75 p834 p535 p705
+383,incipient,1d,p340 p511 p812 p126
+384,incipient,1d,p458 p593 p73 p739
+385,incipient,1d,p21 p48 p774 p753
+386,incipient,1d,p435 p880 p200 p474
+387,incipient,1d,p770 p163 p345 p739
+388,incipient,1d,p307 p73 p576 p286
+389,incipient,1d,p157 p691 p17 p341
+390,incipient,1d,p550 p522 p148 p664
+391,incipient,1d,p368 p276 p771 p381
+392,incipient,1d,p490 p729 p683 p804
+393,incipient,1d,p210 p421 p10 p274
+394,incipient,1d,p766 p859 p92 p31
+395,incipient,1d,p776 p843 p897 p895
+396,incipient,1d,p860 p660 p327 p494
+397,incipient,1d,p534 p754 p471 p421
+398,incipient,1d,p687 p521 p313 p364
+399,incipient,1d,p333 p743 p43 p523
+400,incipient,1d,p512 p569 p817 p235
+401,incipient,1d,p407 p658 p507 p310
+402,incipient,1d,p354 p787 p801 p520
+403,incipient,1d,p30 p397 p95 p724
+404,incipient,1d,p337 p552 p651 p757
+405,incipient,1d,p227 p513 p669 p347
+406,incipient,1d,p106 p329 p219 p276
+407,incipient,1d,p823 p115 p148 p223
+408,incipient,1d,p128 p824 p172 p652
+409,incipient,1d,p416 p143 p649 p227
+410,incipient,1d,p403 p518 p337 p369
+411,incipient,1d,p293 p266 p866 p326
+412,incipient,1d,p217 p648 p405 p461
+413,incipient,1d,p137 p511 p868 p767
+414,incipient,1d,p316 p754 p416 p220
+415,incipient,1d,p213 p106 p753 p363
+416,incipient,1d,p32 p41 p477 p166
+417,incipient,1d,p62 p80 p761 p861
+418,incipient,1d,p221 p169 p170 p531
+419,incipient,1d,p420 p540 p822 p550
+420,incipient,1d,p880 p610 p173 p759
+421,incipient,1d,p561 p120 p835 p262
+422,incipient,1d,p192 p682 p681 p466
+423,incipient,1d,p437 p222 p260 p55
+424,incipient,1d,p476 p825 p615 p334
+425,incipient,1d,p584 p760 p195 p57
+426,incipient,1d,p187 p496 p255 p157
+427,incipient,1d,p24 p110 p336 p576
+428,incipient,1d,p131 p215 p238 p446
+429,incipient,1d,p779 p460 p331 p641
+430,incipient,1d,p423 p869 p852 p836
+431,incipient,1d,p331 p615 p118 p260
+432,incipient,1d,p507 p459 p701 p33
+433,incipient,1d,p125 p583 p694 p458
+434,incipient,1d,p219 p526 p53 p731
+435,incipient,1d,p544 p485 p350 p714
+436,incipient,1d,p725 p661 p619 p243
+437,incipient,1d,p179 p256 p301 p580
+438,incipient,1d,p601 p779 p546 p24
+439,incipient,1d,p591 p262 p265 p584
+440,incipient,1d,p869 p355 p843 p307
+441,incipient,1d,p774 p717 p706 p725
+442,incipient,1d,p746 p404 p610 p23
+443,incipient,1d,p70 p816 p745 p189
+444,incipient,1d,p733 p462 p377 p612
+445,incipient,1d,p62 p1 p247 p370
+446,incipient,1d,p746 p659 p648 p538
+447,incipient,1d,p717 p11 p93 p882
+448,incipient,1d,p557 p377 p566 p297
+449,incipient,1d,p375 p331 p869 p248
+450,incipient,1d,p311 p100 p385 p395
+451,incipient,1d,p384 p549 p655 p204
+452,incipient,1d,p475 p635 p744 p719
+453,incipient,1d,p818 p309 p242 p106
+454,incipient,1d,p423 p201 p20 p719
+455,incipient,1d,p700 p279 p546 p821
+456,incipient,1d,p857 p259 p585 p311
+457,incipient,1d,p346 p69 p209 p746
+458,incipient,1d,p443 p40 p562 p466
+459,incipient,1d,p472 p468 p884 p834
+460,incipient,1d,p210 p777 p512 p410
+461,incipient,1d,p326 p344 p79 p15
+462,incipient,1d,p622 p28 p539 p570
+463,incipient,1d,p28 p336 p182 p319
+464,incipient,1d,p597 p282 p865 p804
+465,incipient,1d,p327 p821 p126 p607
+466,incipient,1d,p832 p880 p487 p377
+467,incipient,1d,p674 p853 p237 p7
+468,incipient,1d,p855 p751 p585 p543
+469,incipient,1d,p899 p442 p33 p538
+470,incipient,1d,p63 p710 p32 p341
+471,incipient,1d,p770 p700 p100 p859
+472,incipient,1d,p792 p670 p571 p249
+473,incipient,1d,p812 p206 p735 p163
+474,incipient,1d,p611 p728 p55 p787
+475,incipient,1d,p510 p666 p285 p597
+476,incipient,1d,p437 p896 p665 p620
+477,incipient,1d,p757 p690 p727 p170
+478,incipient,1d,p610 p687 p356 p514
+479,incipient,1d,p869 p77 p626 p570
+480,incipient,1d,p67 p588 p478 p431
+481,incipient,1d,p345 p679 p763 p864
+482,incipient,1d,p109 p277 p374 p732
+483,incipient,1d,p714 p857 p275 p596
+484,incipient,1d,p37 p695 p119 p828
+485,incipient,1d,p113 p499 p532 p410
+486,incipient,1d,p107 p159 p424 p331
+487,incipient,1d,p539 p187 p119 p731
+488,incipient,1d,p51 p733 p379 p463
+489,incipient,1d,p49 p865 p750 p77
+490,incipient,1d,p607 p618 p279 p519
+491,incipient,1d,p163 p61 p780 p787
+492,incipient,1d,p503 p750 p848 p466
+493,incipient,1d,p787 p337 p15 p63
+494,incipient,1d,p242 p415 p144 p90
+495,incipient,1d,p700 p191 p717 p133
+496,incipient,1d,p620 p767 p816 p362
+497,incipient,1d,p285 p18 p765 p583
+498,incipient,1d,p661 p90 p217 p440
+499,incipient,1d,p276 p399 p142 p78
+500,incipient,1d,p336 p536 p475 p381
+501,incipient,1d,p476 p299 p320 p562
+502,incipient,1d,p107 p898 p31 p13
+503,incipient,1d,p766 p863 p81 p281
+504,incipient,1d,p304 p642 p285 p649
+505,incipient,1d,p405 p237 p869 p42
+506,incipient,1d,p236 p194 p397 p95
+507,incipient,1d,p775 p48 p551 p800
+508,incipient,1d,p656 p13 p23 p793
+509,incipient,1d,p744 p179 p739 p434
+510,incipient,1d,p816 p187 p598 p124
+511,incipient,1d,p636 p432 p184 p746
+512,incipient,1d,p344 p42 p194 p41
+513,incipient,1d,p444 p748 p808 p442
+514,incipient,1d,p133 p76 p282 p237
+515,incipient,1d,p416 p308 p830 p807
+516,incipient,1d,p135 p786 p711 p99
+517,incipient,1d,p892 p530 p758 p894
+518,incipient,1d,p112 p747 p272 p639
+519,incipient,1d,p352 p217 p187 p835
+520,incipient,1d,p800 p539 p57 p606
+521,incipient,1d,p550 p298 p771 p170
+522,incipient,1d,p654 p551 p174 p183
+523,incipient,1d,p570 p375 p277 p123
+524,incipient,1d,p362 p623 p384 p549
+525,incipient,1d,p557 p545 p889 p136
+526,incipient,1d,p46 p566 p125 p782
+527,incipient,1d,p788 p644 p146 p881
+528,incipient,1d,p714 p49 p91 p108
+529,incipient,1d,p768 p628 p804 p686
+530,incipient,1d,p450 p813 p803 p381
+531,incipient,1d,p350 p159 p664 p95
+532,incipient,1d,p887 p86 p15 p444
+533,incipient,1d,p314 p233 p696 p121
+534,incipient,1d,p754 p168 p541 p146
+535,incipient,1d,p214 p744 p865 p702
+536,incipient,1d,p74 p160 p589 p665
+537,incipient,1d,p387 p571 p312 p413
+538,incipient,1d,p794 p809 p584 p42
+539,incipient,1d,p818 p673 p321 p445
+540,incipient,1d,p198 p686 p481 p848
+541,incipient,1d,p147 p594 p590 p612
+542,incipient,1d,p463 p18 p521 p158
+543,incipient,1d,p83 p125 p687 p170
+544,incipient,1d,p881 p734 p102 p904
+545,incipient,1d,p134 p623 p54 p676
+546,incipient,1d,p557 p249 p90 p346
+547,incipient,1d,p547 p4 p617 p344
+548,incipient,1d,p724 p501 p75 p736
+549,incipient,1d,p384 p306 p537 p717
+550,incipient,1d,p466 p604 p95 p373
+551,incipient,1d,p533 p430 p839 p340
+552,incipient,1d,p880 p403 p446 p347
+553,incipient,1d,p815 p783 p408 p90
+554,incipient,1d,p858 p334 p616 p857
+555,incipient,1d,p549 p787 p686 p338
+556,incipient,1d,p135 p657 p339 p392
+557,incipient,1d,p121 p466 p221 p689
+558,incipient,1d,p788 p505 p462 p128
+559,incipient,1d,p234 p769 p897 p349
+560,incipient,1d,p610 p519 p736 p790
+561,incipient,1d,p286 p419 p177 p310
+562,incipient,1d,p258 p557 p438 p86
+563,incipient,1d,p550 p25 p523 p505
+564,incipient,1d,p451 p28 p523 p134
+565,incipient,1d,p26 p201 p460 p685
+566,incipient,1d,p509 p22 p138 p554
+567,incipient,1d,p660 p27 p172 p319
+568,incipient,1d,p560 p79 p212 p857
+569,incipient,1d,p752 p470 p440 p887
+570,incipient,1d,p59 p881 p673 p656
+571,incipient,1d,p100 p555 p382 p812
+572,incipient,1d,p660 p779 p395 p401
+573,incipient,1d,p855 p772 p703 p882
+574,incipient,1d,p224 p451 p259 p892
+575,incipient,1d,p543 p147 p713 p524
+576,incipient,1d,p235 p87 p482 p871
+577,incipient,1d,p115 p546 p817 p885
+578,incipient,1d,p640 p667 p343 p748
+579,incipient,1d,p430 p263 p715 p486
+580,incipient,1d,p456 p186 p321 p724
+581,incipient,1d,p802 p388 p321 p305
+582,incipient,1d,p528 p58 p198 p712
+583,incipient,1d,p806 p484 p696 p891
+584,incipient,1d,p144 p536 p111 p613
+585,incipient,1d,p896 p3 p855 p832
+586,incipient,1d,p124 p199 p91 p337
+587,incipient,1d,p421 p732 p608 p270
+588,incipient,1d,p292 p902 p899 p51
+589,incipient,1d,p512 p353 p233 p69
+590,incipient,1d,p280 p864 p178 p871
+0,abrupt,14d,p423 p695 p534 p367
+1,abrupt,14d,p188 p534 p742 p455
+2,abrupt,14d,p548 p738 p211 p61
+3,abrupt,14d,p820 p903 p479 p572
+4,abrupt,14d,p119 p428 p451 p594
+5,abrupt,14d,p492 p753 p34 p562
+6,abrupt,14d,p345 p331 p703 p150
+7,abrupt,14d,p741 p110 p529 p766
+8,abrupt,14d,p148 p583 p556 p124
+9,abrupt,14d,p414 p850 p707 p858
+10,abrupt,14d,p394 p842 p517 p492
+11,abrupt,14d,p430 p573 p471 p839
+12,abrupt,14d,p480 p63 p424 p373
+13,abrupt,14d,p110 p510 p594 p62
+14,abrupt,14d,p47 p331 p228 p472
+15,abrupt,14d,p336 p750 p480 p851
+16,abrupt,14d,p839 p35 p815 p742
+17,abrupt,14d,p879 p63 p68 p814
+18,abrupt,14d,p166 p600 p344 p89
+19,abrupt,14d,p171 p670 p503 p890
+20,abrupt,14d,p816 p193 p1 p709
+21,abrupt,14d,p166 p78 p589 p706
+22,abrupt,14d,p218 p841 p542 p428
+23,abrupt,14d,p445 p623 p480 p427
+24,abrupt,14d,p545 p837 p904 p677
+25,abrupt,14d,p736 p429 p727 p579
+26,abrupt,14d,p574 p536 p816 p188
+27,abrupt,14d,p840 p535 p344 p63
+28,abrupt,14d,p165 p870 p469 p850
+29,abrupt,14d,p523 p689 p548 p39
+30,abrupt,14d,p495 p624 p594 p817
+31,abrupt,14d,p77 p481 p532 p542
+32,abrupt,14d,p536 p889 p877 p325
+33,abrupt,14d,p153 p471 p473 p578
+34,abrupt,14d,p732 p583 p433 p438
+35,abrupt,14d,p524 p722 p376 p234
+36,abrupt,14d,p204 p878 p513 p566
+37,abrupt,14d,p110 p178 p216 p685
+38,abrupt,14d,p68 p110 p213 p189
+39,abrupt,14d,p496 p742 p441 p193
+40,abrupt,14d,p1 p732 p743 p678
+41,abrupt,14d,p819 p477 p498 p756
+42,abrupt,14d,p704 p526 p477 p88
+43,abrupt,14d,p521 p224 p440 p904
+44,abrupt,14d,p376 p533 p134 p446
+45,abrupt,14d,p480 p348 p547 p818
+46,abrupt,14d,p473 p357 p93 p69
+47,abrupt,14d,p126 p159 p604 p502
+48,abrupt,14d,p480 p446 p361 p35
+49,abrupt,14d,p164 p391 p105 p599
+50,abrupt,14d,p525 p47 p678 p214
+51,abrupt,14d,p359 p439 p110 p387
+52,abrupt,14d,p879 p328 p531 p567
+53,abrupt,14d,p110 p842 p834 p344
+54,abrupt,14d,p226 p705 p133 p352
+55,abrupt,14d,p839 p518 p827 p473
+56,abrupt,14d,p353 p437 p851 p110
+57,abrupt,14d,p403 p35 p548 p93
+58,abrupt,14d,p685 p784 p895 p41
+59,abrupt,14d,p92 p587 p110 p492
+60,abrupt,14d,p457 p840 p223 p412
+61,abrupt,14d,p480 p837 p714 p351
+62,abrupt,14d,p194 p827 p201 p838
+63,abrupt,14d,p565 p170 p546 p210
+64,abrupt,14d,p237 p197 p480 p509
+65,abrupt,14d,p754 p751 p107 p71
+66,abrupt,14d,p229 p436 p529 p902
+67,abrupt,14d,p836 p379 p485 p589
+68,abrupt,14d,p840 p471 p801 p883
+69,abrupt,14d,p382 p549 p480 p235
+70,abrupt,14d,p49 p90 p523 p45
+71,abrupt,14d,p107 p343 p408 p500
+72,abrupt,14d,p213 p595 p805 p507
+73,abrupt,14d,p691 p579 p736 p402
+74,abrupt,14d,p65 p817 p754 p110
+75,abrupt,14d,p889 p766 p635 p153
+76,abrupt,14d,p235 p3 p534 p401
+77,abrupt,14d,p825 p479 p533 p726
+78,abrupt,14d,p741 p849 p746 p200
+79,abrupt,14d,p527 p597 p482 p719
+80,abrupt,14d,p186 p882 p844 p742
+81,abrupt,14d,p182 p174 p765 p345
+82,abrupt,14d,p369 p40 p693 p518
+83,abrupt,14d,p201 p167 p361 p479
+84,abrupt,14d,p739 p486 p84 p75
+85,abrupt,14d,p445 p234 p580 p520
+86,abrupt,14d,p612 p836 p126 p742
+87,abrupt,14d,p479 p90 p470 p449
+88,abrupt,14d,p137 p726 p343 p520
+89,abrupt,14d,p726 p174 p440 p173
+90,abrupt,14d,p197 p901 p535 p359
+91,abrupt,14d,p816 p675 p392 p64
+92,abrupt,14d,p724 p466 p197 p553
+93,abrupt,14d,p812 p126 p481 p110
+94,abrupt,14d,p422 p743 p129 p887
+95,abrupt,14d,p108 p10 p692 p833
+96,abrupt,14d,p76 p550 p576 p741
+97,abrupt,14d,p227 p691 p684 p752
+98,abrupt,14d,p477 p450 p141 p452
+99,abrupt,14d,p488 p174 p830 p754
+100,abrupt,14d,p321 p230 p816 p711
+101,abrupt,14d,p140 p343 p106 p511
+102,abrupt,14d,p574 p127 p9 p841
+103,abrupt,14d,p536 p703 p888 p201
+104,abrupt,14d,p409 p110 p343 p630
+105,abrupt,14d,p824 p754 p480 p873
+106,abrupt,14d,p199 p434 p117 p350
+107,abrupt,14d,p822 p3 p43 p156
+108,abrupt,14d,p234 p103 p473 p441
+109,abrupt,14d,p548 p535 p540 p594
+110,abrupt,14d,p46 p895 p93 p447
+111,abrupt,14d,p896 p849 p538 p699
+112,abrupt,14d,p782 p903 p438 p574
+113,abrupt,14d,p480 p49 p456 p212
+114,abrupt,14d,p813 p187 p889 p479
+115,abrupt,14d,p622 p110 p425 p879
+116,abrupt,14d,p841 p635 p546 p896
+117,abrupt,14d,p110 p382 p62 p225
+118,abrupt,14d,p433 p326 p124 p682
+119,abrupt,14d,p730 p578 p743 p233
+120,abrupt,14d,p407 p839 p541 p428
+121,abrupt,14d,p418 p63 p901 p577
+122,abrupt,14d,p813 p536 p343 p182
+123,abrupt,14d,p225 p840 p98 p124
+124,abrupt,14d,p678 p764 p879 p111
+125,abrupt,14d,p879 p397 p825 p617
+126,abrupt,14d,p379 p603 p712 p821
+127,abrupt,14d,p349 p415 p377 p688
+128,abrupt,14d,p488 p530 p853 p757
+129,abrupt,14d,p443 p126 p824 p89
+130,abrupt,14d,p841 p854 p531 p517
+131,abrupt,14d,p871 p663 p95 p401
+132,abrupt,14d,p802 p529 p733 p739
+133,abrupt,14d,p107 p176 p114 p842
+134,abrupt,14d,p710 p440 p104 p91
+135,abrupt,14d,p430 p110 p571 p509
+136,abrupt,14d,p517 p499 p689 p487
+137,abrupt,14d,p185 p9 p220 p454
+138,abrupt,14d,p853 p67 p382 p566
+139,abrupt,14d,p118 p373 p174 p188
+140,abrupt,14d,p694 p172 p577 p110
+141,abrupt,14d,p3 p116 p104 p812
+142,abrupt,14d,p165 p567 p728 p359
+143,abrupt,14d,p110 p747 p117 p779
+144,abrupt,14d,p504 p92 p544 p358
+145,abrupt,14d,p812 p107 p468 p612
+146,abrupt,14d,p346 p474 p86 p104
+147,abrupt,14d,p501 p822 p710 p110
+148,abrupt,14d,p429 p865 p784 p69
+149,abrupt,14d,p4 p812 p544 p752
+150,abrupt,14d,p236 p88 p894 p726
+151,abrupt,14d,p769 p174 p718 p726
+152,abrupt,14d,p82 p716 p425 p389
+153,abrupt,14d,p403 p147 p114 p852
+154,abrupt,14d,p507 p854 p435 p356
+155,abrupt,14d,p478 p841 p480 p806
+156,abrupt,14d,p173 p519 p631 p891
+157,abrupt,14d,p718 p112 p392 p62
+158,abrupt,14d,p695 p110 p467 p856
+159,abrupt,14d,p420 p479 p207 p790
+160,abrupt,14d,p424 p547 p463 p528
+161,abrupt,14d,p110 p825 p885 p559
+162,abrupt,14d,p698 p851 p600 p844
+163,abrupt,14d,p725 p434 p596 p91
+164,abrupt,14d,p801 p839 p871 p237
+165,abrupt,14d,p500 p683 p659 p590
+166,abrupt,14d,p861 p483 p4 p839
+167,abrupt,14d,p432 p753 p713 p96
+168,abrupt,14d,p655 p801 p755 p71
+169,abrupt,14d,p393 p125 p894 p38
+170,abrupt,14d,p112 p89 p728 p227
+171,abrupt,14d,p480 p343 p433 p381
+172,abrupt,14d,p35 p416 p379 p759
+173,abrupt,14d,p531 p815 p179 p755
+174,abrupt,14d,p182 p753 p86 p571
+175,abrupt,14d,p658 p229 p483 p898
+176,abrupt,14d,p598 p199 p160 p422
+177,abrupt,14d,p230 p519 p358 p529
+178,abrupt,14d,p740 p379 p657 p702
+179,abrupt,14d,p485 p406 p374 p161
+180,abrupt,14d,p508 p739 p735 p842
+181,abrupt,14d,p233 p880 p740 p614
+182,abrupt,14d,p559 p553 p850 p704
+183,abrupt,14d,p491 p840 p558 p198
+184,abrupt,14d,p858 p390 p685 p513
+185,abrupt,14d,p340 p856 p545 p136
+186,abrupt,14d,p122 p754 p483 p174
+187,abrupt,14d,p799 p536 p589 p794
+188,abrupt,14d,p419 p1 p733 p321
+189,abrupt,14d,p536 p380 p103 p374
+190,abrupt,14d,p559 p585 p728 p213
+191,abrupt,14d,p188 p110 p173 p9
+192,abrupt,14d,p343 p107 p143 p220
+193,abrupt,14d,p693 p765 p772 p482
+194,abrupt,14d,p131 p549 p480 p69
+195,abrupt,14d,p104 p118 p466 p426
+196,abrupt,14d,p698 p824 p55 p743
+197,abrupt,14d,p210 p400 p632 p705
+198,abrupt,14d,p131 p499 p801 p101
+199,abrupt,14d,p189 p79 p131 p751
+0,incipient,14d,p67 p743 p134 p568 p449
+1,incipient,14d,p353 p229 p733 p423 p495
+2,incipient,14d,p728 p168 p454 p110 p197
+3,incipient,14d,p785 p837 p703 p516 p478
+4,incipient,14d,p118 p488 p541 p731 p439
+5,incipient,14d,p507 p851 p643 p842 p569
+6,incipient,14d,p839 p801 p887 p827 p400
+7,incipient,14d,p491 p900 p571 p512 p480
+8,incipient,14d,p472 p485 p838 p197 p694
+9,incipient,14d,p599 p175 p803 p354 p223
+10,incipient,14d,p501 p376 p128 p80 p768
+11,incipient,14d,p753 p421 p119 p63 p654
+12,incipient,14d,p369 p460 p166 p532 p346
+13,incipient,14d,p812 p210 p564 p840 p773
+14,incipient,14d,p507 p412 p837 p899 p723
+15,incipient,14d,p587 p467 p706 p512 p164
+16,incipient,14d,p797 p604 p544 p735 p178
+17,incipient,14d,p346 p432 p881 p63 p473
+18,incipient,14d,p860 p728 p491 p827 p865
+19,incipient,14d,p875 p719 p452 p762 p600
+20,incipient,14d,p411 p435 p528 p430 p841
+21,incipient,14d,p119 p105 p101 p110 p781
+22,incipient,14d,p511 p412 p741 p343 p844
+23,incipient,14d,p765 p167 p332 p87 p432
+24,incipient,14d,p838 p738 p426 p897 p540
+25,incipient,14d,p719 p498 p613 p726 p899
+26,incipient,14d,p533 p66 p448 p531 p125
+27,incipient,14d,p543 p816 p144 p388 p529
+28,incipient,14d,p233 p817 p107 p35 p468
+29,incipient,14d,p687 p479 p393 p220 p825
+30,incipient,14d,p867 p417 p582 p65 p753
+31,incipient,14d,p680 p513 p359 p535 p778
+32,incipient,14d,p695 p67 p148 p744 p684
+33,incipient,14d,p383 p853 p185 p175 p900
+34,incipient,14d,p37 p852 p545 p457 p111
+35,incipient,14d,p689 p150 p663 p405 p110
+36,incipient,14d,p379 p840 p401 p691 p201
+37,incipient,14d,p496 p900 p694 p520 p479
+38,incipient,14d,p483 p529 p546 p467 p478
+39,incipient,14d,p733 p219 p49 p223 p879
+40,incipient,14d,p178 p815 p467 p839 p421
+41,incipient,14d,p514 p416 p547 p472 p717
+42,incipient,14d,p373 p826 p511 p655 p768
+43,incipient,14d,p452 p84 p524 p47 p42
+44,incipient,14d,p838 p856 p57 p358 p445
+45,incipient,14d,p582 p70 p534 p359 p51
+46,incipient,14d,p210 p110 p726 p681 p597
+47,incipient,14d,p110 p899 p816 p485 p139
+48,incipient,14d,p835 p446 p724 p480 p594
+49,incipient,14d,p359 p429 p132 p517 p226
+50,incipient,14d,p130 p216 p579 p829 p351
+51,incipient,14d,p68 p342 p773 p113 p527
+52,incipient,14d,p549 p455 p460 p631 p905
+53,incipient,14d,p852 p169 p498 p725 p94
+54,incipient,14d,p896 p851 p189 p707 p500
+55,incipient,14d,p878 p479 p477 p661 p514
+56,incipient,14d,p601 p186 p58 p126 p411
+57,incipient,14d,p479 p548 p605 p863 p213
+58,incipient,14d,p124 p492 p685 p596 p225
+59,incipient,14d,p834 p733 p507 p879 p559
+60,incipient,14d,p358 p330 p555 p883 p667
+61,incipient,14d,p67 p776 p63 p152 p564
+62,incipient,14d,p882 p814 p67 p537 p342
+63,incipient,14d,p603 p334 p374 p530 p807
+64,incipient,14d,p143 p501 p356 p774 p878
+65,incipient,14d,p825 p61 p345 p47 p675
+66,incipient,14d,p382 p220 p761 p840 p479
+67,incipient,14d,p228 p104 p480 p504 p824
+68,incipient,14d,p560 p764 p188 p889 p94
+69,incipient,14d,p870 p460 p839 p503 p689
+70,incipient,14d,p904 p805 p452 p218 p481
+71,incipient,14d,p881 p839 p387 p483 p689
+72,incipient,14d,p637 p749 p172 p590 p321
+73,incipient,14d,p509 p165 p107 p727 p80
+74,incipient,14d,p112 p482 p392 p509 p130
+75,incipient,14d,p110 p511 p565 p503 p90
+76,incipient,14d,p435 p143 p348 p213 p543
+77,incipient,14d,p517 p90 p556 p412 p771
+78,incipient,14d,p765 p688 p816 p624 p437
+79,incipient,14d,p189 p533 p540 p57 p705
+80,incipient,14d,p367 p894 p851 p224 p434
+81,incipient,14d,p205 p895 p726 p394 p90
+82,incipient,14d,p443 p764 p479 p359 p881
+83,incipient,14d,p815 p479 p115 p344 p509
+84,incipient,14d,p826 p131 p377 p480 p338
+85,incipient,14d,p220 p402 p897 p566 p477
+86,incipient,14d,p714 p131 p378 p833 p841
+87,incipient,14d,p188 p794 p359 p202 p513
+88,incipient,14d,p72 p757 p582 p446 p484
+89,incipient,14d,p529 p745 p369 p719 p430
+90,incipient,14d,p40 p532 p581 p825 p457
+91,incipient,14d,p841 p545 p566 p52 p505
+92,incipient,14d,p452 p543 p3 p547 p361
+93,incipient,14d,p692 p345 p229 p853 p173
+94,incipient,14d,p90 p521 p714 p425 p566
+95,incipient,14d,p110 p75 p757 p546 p180
+96,incipient,14d,p503 p723 p387 p530 p382
+97,incipient,14d,p516 p139 p108 p817 p479
+98,incipient,14d,p43 p879 p439 p200 p432
+99,incipient,14d,p123 p853 p63 p110 p742
+100,incipient,14d,p106 p693 p559 p110 p473
+101,incipient,14d,p482 p756 p108 p222 p1
+102,incipient,14d,p837 p492 p110 p757 p882
+103,incipient,14d,p216 p430 p643 p223 p396
+104,incipient,14d,p124 p182 p98 p602 p760
+105,incipient,14d,p336 p345 p163 p838 p713
+106,incipient,14d,p552 p157 p371 p90 p722
+107,incipient,14d,p401 p102 p738 p553 p116
+108,incipient,14d,p788 p604 p895 p784 p487
+109,incipient,14d,p544 p776 p883 p396 p410
+110,incipient,14d,p149 p388 p816 p771 p460
+111,incipient,14d,p547 p521 p622 p755 p512
+112,incipient,14d,p588 p884 p626 p3 p194
+113,incipient,14d,p78 p478 p663 p224 p388
+114,incipient,14d,p182 p479 p695 p572 p590
+115,incipient,14d,p575 p755 p60 p502 p797
+116,incipient,14d,p479 p597 p69 p587 p518
+117,incipient,14d,p688 p387 p479 p851 p328
+118,incipient,14d,p65 p227 p586 p412 p160
+119,incipient,14d,p756 p901 p538 p94 p350
+120,incipient,14d,p453 p393 p814 p842 p484
+121,incipient,14d,p120 p825 p128 p536 p700
+122,incipient,14d,p321 p619 p479 p765 p492
+123,incipient,14d,p784 p425 p788 p665 p567
+124,incipient,14d,p658 p427 p190 p776 p434
+125,incipient,14d,p403 p171 p520 p801 p479
+126,incipient,14d,p599 p147 p171 p612 p484
+127,incipient,14d,p377 p350 p479 p589 p746
+128,incipient,14d,p546 p231 p472 p533 p742
+129,incipient,14d,p531 p215 p117 p449 p563
+130,incipient,14d,p492 p176 p584 p528 p123
+131,incipient,14d,p189 p762 p373 p882 p740
+132,incipient,14d,p133 p540 p202 p879 p650
+133,incipient,14d,p896 p877 p820 p139 p175
+134,incipient,14d,p166 p480 p713 p52 p67
+135,incipient,14d,p452 p853 p773 p234 p130
+136,incipient,14d,p125 p468 p190 p459 p825
+137,incipient,14d,p480 p321 p535 p543 p822
+138,incipient,14d,p685 p480 p406 p546 p444
+139,incipient,14d,p452 p412 p510 p165 p552
+140,incipient,14d,p480 p536 p568 p468 p90
+141,incipient,14d,p669 p347 p557 p110 p465
+142,incipient,14d,p511 p571 p73 p801 p365
+143,incipient,14d,p479 p883 p814 p91 p819
+144,incipient,14d,p480 p879 p580 p789 p465
+145,incipient,14d,p544 p450 p81 p52 p188
+146,incipient,14d,p545 p764 p851 p523 p901
+147,incipient,14d,p123 p65 p763 p614 p470
+148,incipient,14d,p841 p569 p496 p140 p38
+149,incipient,14d,p426 p420 p766 p673 p92
+150,incipient,14d,p334 p358 p726 p848 p839
+151,incipient,14d,p225 p519 p592 p453 p828
+152,incipient,14d,p767 p473 p702 p893 p824
+153,incipient,14d,p135 p224 p420 p110 p484
+154,incipient,14d,p529 p104 p562 p130 p517
+155,incipient,14d,p853 p487 p801 p898 p106
+156,incipient,14d,p425 p809 p342 p816 p673
+157,incipient,14d,p736 p766 p841 p81 p417
+158,incipient,14d,p484 p616 p381 p721 p486
+159,incipient,14d,p132 p577 p213 p826 p905
+160,incipient,14d,p351 p882 p497 p798 p364
+161,incipient,14d,p838 p840 p144 p122 p480
+162,incipient,14d,p46 p479 p618 p842 p399
+163,incipient,14d,p173 p555 p83 p52 p80
+164,incipient,14d,p153 p899 p728 p123 p767
+165,incipient,14d,p366 p407 p117 p480 p358
+166,incipient,14d,p110 p569 p105 p506 p328
+167,incipient,14d,p201 p507 p777 p531 p421
+168,incipient,14d,p125 p332 p420 p693 p692
+169,incipient,14d,p756 p104 p178 p895 p812
+170,incipient,14d,p353 p95 p180 p840 p430
+171,incipient,14d,p708 p809 p535 p673 p407
+172,incipient,14d,p545 p115 p684 p635 p413
+173,incipient,14d,p447 p883 p90 p417 p824
+174,incipient,14d,p235 p773 p340 p828 p116
+175,incipient,14d,p555 p760 p831 p483 p578
+176,incipient,14d,p688 p516 p83 p585 p84
+177,incipient,14d,p840 p713 p127 p63 p146
+178,incipient,14d,p394 p382 p441 p499 p345
+179,incipient,14d,p693 p565 p484 p765 p543
+180,incipient,14d,p735 p807 p582 p78 p727
+181,incipient,14d,p134 p540 p50 p479 p427
+182,incipient,14d,p165 p844 p516 p484 p678
+183,incipient,14d,p104 p165 p133 p618 p766
+184,incipient,14d,p83 p719 p67 p818 p117
+185,incipient,14d,p534 p565 p213 p590 p786
+186,incipient,14d,p895 p378 p176 p67 p83
+187,incipient,14d,p62 p484 p705 p530 p788
+188,incipient,14d,p107 p178 p543 p434 p841
+189,incipient,14d,p654 p567 p347 p116 p58
+190,incipient,14d,p481 p156 p563 p605 p883
+191,incipient,14d,p108 p826 p209 p510 p234
+192,incipient,14d,p756 p840 p216 p435 p592
+193,incipient,14d,p884 p755 p511 p727 p782
+194,incipient,14d,p819 p826 p123 p684 p43
+195,incipient,14d,p736 p594 p359 p163 p411
+196,incipient,14d,p379 p348 p199 p816 p765
+197,incipient,14d,p210 p604 p181 p444 p74
+198,incipient,14d,p344 p842 p496 p858 p564
+199,incipient,14d,p110 p714 p510 p543 p179
+200,incipient,1d,p52 p544 p403 p720 p713
+201,incipient,1d,p842 p394 p312 p904 p295
+202,incipient,1d,p567 p473 p706 p455 p84
+203,incipient,1d,p708 p289 p38 p595 p286
+204,incipient,1d,p722 p596 p799 p78 p706
+205,incipient,1d,p392 p114 p357 p41 p407
+206,incipient,1d,p499 p187 p500 p308 p212
+207,incipient,1d,p57 p666 p889 p685 p539
+208,incipient,1d,p401 p819 p733 p36 p696
+209,incipient,1d,p564 p807 p816 p306 p554
+210,incipient,1d,p716 p656 p318 p643 p797
+211,incipient,1d,p685 p836 p588 p810 p109
+212,incipient,1d,p754 p862 p702 p476 p791
+213,incipient,1d,p885 p476 p244 p532 p85
+214,incipient,1d,p115 p236 p620 p455 p36
+215,incipient,1d,p434 p762 p195 p377 p807
+216,incipient,1d,p165 p394 p212 p245 p747
+217,incipient,1d,p4 p471 p420 p353 p735
+218,incipient,1d,p880 p673 p146 p394 p526
+219,incipient,1d,p86 p543 p747 p160 p41
+220,incipient,1d,p641 p525 p544 p259 p275
+221,incipient,1d,p89 p593 p899 p533 p131
+222,incipient,1d,p763 p477 p868 p822 p494
+223,incipient,1d,p688 p64 p853 p50 p5
+224,incipient,1d,p36 p882 p151 p28 p843
+225,incipient,1d,p39 p530 p167 p861 p333
+226,incipient,1d,p163 p369 p836 p132 p226
+227,incipient,1d,p630 p335 p198 p844 p165
+228,incipient,1d,p200 p356 p427 p293 p54
+229,incipient,1d,p641 p105 p321 p592 p443
+230,incipient,1d,p586 p631 p527 p22 p71
+231,incipient,1d,p685 p720 p553 p506 p203
+232,incipient,1d,p429 p850 p496 p312 p552
+233,incipient,1d,p886 p123 p326 p69 p388
+234,incipient,1d,p92 p561 p590 p342 p802
+235,incipient,1d,p766 p230 p759 p888 p300
+236,incipient,1d,p516 p902 p28 p163 p137
+237,incipient,1d,p575 p879 p62 p844 p779
+238,incipient,1d,p362 p674 p803 p575 p893
+239,incipient,1d,p23 p76 p395 p295 p153
+240,incipient,1d,p528 p387 p342 p650 p314
+241,incipient,1d,p271 p106 p672 p824 p632
+242,incipient,1d,p367 p161 p408 p633 p275
+243,incipient,1d,p207 p350 p625 p586 p24
+244,incipient,1d,p679 p235 p607 p544 p371
+245,incipient,1d,p194 p202 p609 p461 p7
+246,incipient,1d,p66 p20 p306 p271 p723
+247,incipient,1d,p507 p617 p732 p630 p107
+248,incipient,1d,p232 p638 p617 p750 p825
+249,incipient,1d,p247 p380 p782 p824 p341
+250,incipient,1d,p330 p629 p437 p648 p766
+251,incipient,1d,p674 p489 p35 p7 p284
+252,incipient,1d,p307 p729 p106 p527 p845
+253,incipient,1d,p324 p520 p373 p29 p165
+254,incipient,1d,p64 p436 p364 p294 p749
+255,incipient,1d,p77 p242 p509 p617 p607
+256,incipient,1d,p645 p512 p500 p586 p627
+257,incipient,1d,p164 p401 p115 p778 p803
+258,incipient,1d,p110 p801 p91 p183 p500
+259,incipient,1d,p761 p462 p374 p672 p585
+260,incipient,1d,p696 p308 p384 p607 p902
+261,incipient,1d,p493 p463 p405 p263 p19
+262,incipient,1d,p650 p353 p731 p890 p626
+263,incipient,1d,p110 p638 p802 p721 p739
+264,incipient,1d,p812 p373 p98 p29 p678
+265,incipient,1d,p254 p716 p819 p522 p782
+266,incipient,1d,p569 p401 p745 p896 p70
+267,incipient,1d,p244 p32 p626 p272 p503
+268,incipient,1d,p299 p856 p95 p184 p502
+269,incipient,1d,p243 p893 p497 p832 p693
+270,incipient,1d,p610 p249 p492 p479 p739
+271,incipient,1d,p513 p250 p695 p584 p91
+272,incipient,1d,p531 p575 p63 p64 p214
+273,incipient,1d,p439 p789 p681 p210 p380
+274,incipient,1d,p228 p413 p49 p108 p620
+275,incipient,1d,p206 p679 p620 p830 p544
+276,incipient,1d,p575 p392 p323 p836 p813
+277,incipient,1d,p465 p133 p603 p467 p591
+278,incipient,1d,p766 p613 p215 p55 p227
+279,incipient,1d,p513 p307 p172 p25 p228
+280,incipient,1d,p323 p485 p799 p261 p10
+281,incipient,1d,p28 p198 p544 p894 p378
+282,incipient,1d,p857 p169 p329 p367 p783
+283,incipient,1d,p196 p686 p151 p740 p565
+284,incipient,1d,p220 p514 p102 p292 p601
+285,incipient,1d,p308 p220 p781 p38 p633
+286,incipient,1d,p515 p165 p681 p321 p727
+287,incipient,1d,p120 p152 p313 p115 p15
+288,incipient,1d,p468 p688 p446 p356 p374
+289,incipient,1d,p894 p695 p21 p313 p505
+290,incipient,1d,p308 p353 p725 p749 p602
+291,incipient,1d,p318 p356 p46 p45 p871
+292,incipient,1d,p231 p739 p775 p746 p867
+293,incipient,1d,p83 p837 p706 p677 p575
+294,incipient,1d,p410 p196 p764 p92 p680
+295,incipient,1d,p752 p292 p9 p30 p476
+296,incipient,1d,p760 p319 p180 p322 p897
+297,incipient,1d,p770 p612 p580 p398 p863
+298,incipient,1d,p599 p768 p551 p357 p736
+299,incipient,1d,p650 p869 p305 p450 p151
+300,incipient,1d,p773 p561 p162 p786 p777
+301,incipient,1d,p107 p580 p665 p681 p849
+302,incipient,1d,p342 p800 p890 p736 p572
+303,incipient,1d,p480 p302 p604 p204 p172
+304,incipient,1d,p584 p225 p64 p99 p52
+305,incipient,1d,p181 p509 p284 p773 p585
+306,incipient,1d,p590 p846 p525 p154 p515
+307,incipient,1d,p327 p556 p249 p348 p301
+308,incipient,1d,p100 p14 p670 p405 p392
+309,incipient,1d,p392 p8 p9 p427 p224
+310,incipient,1d,p90 p855 p659 p477 p693
+311,incipient,1d,p253 p113 p700 p241 p91
+312,incipient,1d,p623 p25 p48 p543 p444
+313,incipient,1d,p782 p751 p603 p750 p783
+314,incipient,1d,p603 p237 p620 p96 p689
+315,incipient,1d,p508 p722 p27 p472 p782
+316,incipient,1d,p672 p811 p341 p477 p655
+317,incipient,1d,p382 p228 p613 p242 p896
+318,incipient,1d,p559 p444 p494 p576 p314
+319,incipient,1d,p279 p748 p904 p733 p170
+320,incipient,1d,p502 p574 p866 p213 p10
+321,incipient,1d,p282 p58 p100 p403 p584
+322,incipient,1d,p567 p198 p230 p168 p775
+323,incipient,1d,p24 p132 p216 p810 p512
+324,incipient,1d,p559 p278 p620 p505 p846
+325,incipient,1d,p137 p893 p404 p634 p229
+326,incipient,1d,p817 p702 p839 p510 p282
+327,incipient,1d,p549 p266 p831 p142 p189
+328,incipient,1d,p258 p439 p865 p880 p298
+329,incipient,1d,p350 p567 p646 p101 p414
+330,incipient,1d,p602 p835 p603 p110 p25
+331,incipient,1d,p901 p758 p784 p229 p523
+332,incipient,1d,p567 p105 p517 p895 p717
+333,incipient,1d,p329 p560 p255 p834 p888
+334,incipient,1d,p455 p609 p16 p314 p9
+335,incipient,1d,p748 p50 p81 p29 p235
+336,incipient,1d,p567 p834 p109 p163 p235
+337,incipient,1d,p170 p701 p302 p585 p779
+338,incipient,1d,p641 p872 p450 p502 p835
+339,incipient,1d,p593 p466 p392 p471 p76
+340,incipient,1d,p655 p143 p483 p645 p80
+341,incipient,1d,p160 p272 p230 p105 p828
+342,incipient,1d,p848 p820 p266 p443 p257
+343,incipient,1d,p163 p814 p569 p618 p583
+344,incipient,1d,p631 p524 p238 p179 p296
+345,incipient,1d,p756 p189 p149 p356 p54
+346,incipient,1d,p573 p350 p807 p588 p161
+347,incipient,1d,p791 p198 p476 p787 p709
+348,incipient,1d,p582 p662 p650 p449 p437
+349,incipient,1d,p884 p645 p39 p519 p272
+350,incipient,1d,p571 p440 p844 p273 p111
+351,incipient,1d,p450 p699 p856 p658 p299
+352,incipient,1d,p329 p110 p105 p346 p650
+353,incipient,1d,p806 p899 p176 p781 p883
+354,incipient,1d,p622 p679 p750 p206 p683
+355,incipient,1d,p48 p493 p383 p903 p649
+356,incipient,1d,p567 p718 p387 p345 p646
+357,incipient,1d,p27 p893 p409 p879 p394
+358,incipient,1d,p535 p71 p375 p204 p286
+359,incipient,1d,p401 p393 p316 p672 p90
+360,incipient,1d,p476 p834 p232 p359 p704
+361,incipient,1d,p450 p51 p599 p826 p169
+362,incipient,1d,p318 p324 p677 p374 p129
+363,incipient,1d,p763 p362 p147 p770 p798
+364,incipient,1d,p505 p651 p622 p742 p762
+365,incipient,1d,p675 p22 p7 p314 p712
+366,incipient,1d,p5 p496 p102 p39 p800
+367,incipient,1d,p123 p165 p259 p812 p60
+368,incipient,1d,p808 p355 p864 p265 p38
+369,incipient,1d,p879 p597 p666 p776 p62
+370,incipient,1d,p163 p7 p353 p13 p415
+371,incipient,1d,p100 p227 p811 p556 p76
+372,incipient,1d,p372 p194 p20 p424 p18
+373,incipient,1d,p382 p840 p573 p801 p135
+374,incipient,1d,p676 p198 p420 p661 p879
+375,incipient,1d,p266 p269 p727 p499 p258
+376,incipient,1d,p132 p549 p290 p796 p225
+377,incipient,1d,p410 p379 p249 p474 p685
+378,incipient,1d,p226 p230 p242 p425 p491
+379,incipient,1d,p390 p816 p833 p287 p272
+380,incipient,1d,p690 p87 p857 p50 p406
+381,incipient,1d,p596 p731 p358 p167 p723
+382,incipient,1d,p818 p898 p870 p296 p368
+383,incipient,1d,p295 p9 p348 p885 p515
+384,incipient,1d,p769 p374 p713 p661 p300
+385,incipient,1d,p762 p393 p651 p808 p40
+386,incipient,1d,p241 p111 p304 p645 p503
+387,incipient,1d,p501 p891 p97 p607 p323
+388,incipient,1d,p849 p718 p195 p460 p216
+389,incipient,1d,p849 p150 p221 p15 p650
+390,incipient,1d,p766 p354 p556 p436 p278
+391,incipient,1d,p588 p695 p478 p40 p59
+392,incipient,1d,p426 p190 p517 p582 p204
+393,incipient,1d,p258 p782 p387 p558 p431
+394,incipient,1d,p796 p587 p759 p8 p3
+395,incipient,1d,p651 p459 p611 p355 p873
+396,incipient,1d,p407 p38 p556 p842 p713
+397,incipient,1d,p617 p589 p680 p742 p138
+398,incipient,1d,p121 p163 p681 p788 p371
+399,incipient,1d,p822 p315 p80 p242 p788
+400,incipient,1d,p566 p680 p851 p15 p745
+401,incipient,1d,p779 p194 p300 p240 p709
+402,incipient,1d,p825 p377 p480 p865 p495
+403,incipient,1d,p464 p641 p500 p206 p458
+404,incipient,1d,p559 p885 p547 p408 p347
+405,incipient,1d,p488 p218 p789 p829 p385
+406,incipient,1d,p651 p441 p705 p184 p186
+407,incipient,1d,p246 p606 p586 p293 p700
+408,incipient,1d,p868 p291 p345 p139 p561
+409,incipient,1d,p649 p128 p374 p330 p640
+410,incipient,1d,p756 p71 p8 p833 p302
+411,incipient,1d,p632 p561 p708 p612 p113
+412,incipient,1d,p87 p603 p691 p340 p164
+413,incipient,1d,p398 p138 p496 p214 p243
+414,incipient,1d,p592 p216 p159 p333 p667
+415,incipient,1d,p587 p180 p563 p848 p676
+416,incipient,1d,p444 p272 p36 p334 p754
+417,incipient,1d,p41 p433 p768 p239 p240
+418,incipient,1d,p823 p613 p317 p565 p559
+419,incipient,1d,p54 p203 p841 p363 p503
+420,incipient,1d,p153 p438 p425 p806 p415
+421,incipient,1d,p715 p661 p560 p248 p309
+422,incipient,1d,p722 p695 p381 p852 p389
+423,incipient,1d,p524 p660 p733 p363 p843
+424,incipient,1d,p231 p229 p608 p217 p369
+425,incipient,1d,p312 p79 p748 p255 p538
+426,incipient,1d,p603 p428 p423 p17 p720
+427,incipient,1d,p317 p749 p457 p122 p741
+428,incipient,1d,p719 p93 p229 p520 p284
+429,incipient,1d,p583 p359 p382 p256 p700
+430,incipient,1d,p78 p124 p576 p309 p31
+431,incipient,1d,p222 p232 p897 p86 p218
+432,incipient,1d,p235 p628 p360 p482 p73
+433,incipient,1d,p56 p580 p606 p129 p497
+434,incipient,1d,p835 p893 p754 p102 p204
+435,incipient,1d,p500 p731 p644 p341 p196
+436,incipient,1d,p10 p589 p841 p790 p610
+437,incipient,1d,p304 p199 p658 p749 p255
+438,incipient,1d,p416 p469 p677 p136 p396
+439,incipient,1d,p675 p570 p54 p249 p854
+440,incipient,1d,p857 p82 p802 p672 p698
+441,incipient,1d,p341 p870 p321 p265 p617
+442,incipient,1d,p220 p393 p368 p689 p93
+443,incipient,1d,p560 p21 p732 p584 p194
+444,incipient,1d,p687 p65 p419 p311 p328
+445,incipient,1d,p775 p127 p521 p85 p666
+446,incipient,1d,p252 p848 p549 p533 p302
+447,incipient,1d,p674 p703 p126 p778 p690
+448,incipient,1d,p375 p485 p109 p297 p690
+449,incipient,1d,p529 p719 p714 p327 p584
+450,incipient,1d,p691 p361 p846 p179 p246
+451,incipient,1d,p477 p566 p887 p695 p302
+452,incipient,1d,p864 p229 p358 p165 p302
+453,incipient,1d,p131 p501 p491 p558 p207
+454,incipient,1d,p796 p359 p374 p168 p900
+455,incipient,1d,p21 p850 p672 p522 p790
+456,incipient,1d,p364 p342 p498 p201 p377
+457,incipient,1d,p270 p900 p827 p795 p595
+458,incipient,1d,p614 p822 p470 p129 p362
+459,incipient,1d,p19 p305 p830 p459 p450
+460,incipient,1d,p719 p841 p599 p570 p265
+461,incipient,1d,p2 p588 p304 p625 p337
+462,incipient,1d,p813 p285 p289 p206 p164
+463,incipient,1d,p760 p219 p804 p769 p243
+464,incipient,1d,p141 p648 p94 p520 p789
+465,incipient,1d,p59 p438 p197 p481 p488
+466,incipient,1d,p170 p364 p799 p852 p304
+467,incipient,1d,p563 p250 p609 p81 p38
+468,incipient,1d,p47 p70 p416 p464 p95
+469,incipient,1d,p724 p526 p360 p857 p512
+470,incipient,1d,p580 p135 p49 p555 p484
+471,incipient,1d,p491 p303 p589 p83 p312
+472,incipient,1d,p360 p162 p59 p668 p306
+473,incipient,1d,p28 p136 p332 p862 p685
+474,incipient,1d,p193 p289 p392 p679 p744
+475,incipient,1d,p72 p672 p460 p506 p278
+476,incipient,1d,p573 p214 p246 p600 p757
+477,incipient,1d,p85 p742 p804 p73 p89
+478,incipient,1d,p673 p410 p621 p632 p183
+479,incipient,1d,p673 p347 p574 p108 p160
+480,incipient,1d,p468 p706 p433 p60 p182
+481,incipient,1d,p716 p327 p558 p305 p770
+482,incipient,1d,p626 p300 p658 p367 p408
+483,incipient,1d,p754 p524 p78 p359 p526
+484,incipient,1d,p134 p46 p641 p63 p441
+485,incipient,1d,p280 p417 p294 p306 p78
+486,incipient,1d,p876 p679 p666 p676 p822
+487,incipient,1d,p846 p884 p815 p453 p189
+488,incipient,1d,p193 p154 p504 p370 p371
+489,incipient,1d,p126 p242 p83 p621 p516
+490,incipient,1d,p631 p354 p222 p499 p145
+491,incipient,1d,p549 p239 p106 p26 p491
+492,incipient,1d,p464 p382 p780 p211 p681
+493,incipient,1d,p904 p490 p487 p616 p198
+494,incipient,1d,p284 p680 p812 p673 p222
+495,incipient,1d,p266 p317 p419 p238 p360
+496,incipient,1d,p871 p245 p26 p772 p376
+497,incipient,1d,p520 p156 p598 p616 p165
+498,incipient,1d,p775 p53 p357 p614 p424
+499,incipient,1d,p143 p359 p21 p557 p384
+500,incipient,1d,p535 p435 p462 p282 p65
+501,incipient,1d,p230 p664 p309 p412 p891
+502,incipient,1d,p775 p899 p223 p849 p321
+503,incipient,1d,p630 p3 p576 p193 p516
+504,incipient,1d,p155 p59 p602 p553 p198
+505,incipient,1d,p734 p806 p175 p43 p356
+506,incipient,1d,p519 p544 p158 p384 p656
+507,incipient,1d,p624 p45 p630 p114 p190
+508,incipient,1d,p459 p243 p36 p642 p18
+509,incipient,1d,p556 p874 p745 p712 p31
+510,incipient,1d,p369 p396 p61 p709 p741
+511,incipient,1d,p185 p830 p563 p829 p267
+512,incipient,1d,p783 p275 p64 p442 p341
+513,incipient,1d,p222 p449 p73 p710 p899
+514,incipient,1d,p201 p183 p62 p735 p609
+515,incipient,1d,p407 p760 p18 p304 p368
+516,incipient,1d,p755 p304 p593 p68 p209
+517,incipient,1d,p447 p218 p45 p821 p384
+518,incipient,1d,p623 p610 p655 p273 p62
+519,incipient,1d,p820 p586 p791 p485 p857
+520,incipient,1d,p43 p150 p497 p511 p821
+521,incipient,1d,p740 p703 p101 p403 p297
+522,incipient,1d,p416 p526 p634 p865 p889
+523,incipient,1d,p786 p401 p262 p194 p888
+524,incipient,1d,p629 p800 p385 p161 p213
+525,incipient,1d,p116 p726 p446 p248 p310
+526,incipient,1d,p492 p895 p776 p131 p219
+527,incipient,1d,p779 p550 p21 p350 p428
+528,incipient,1d,p362 p462 p664 p515 p464
+529,incipient,1d,p67 p476 p380 p219 p387
+530,incipient,1d,p897 p653 p792 p343 p813
+531,incipient,1d,p725 p408 p215 p732 p876
+532,incipient,1d,p781 p55 p800 p512 p107
+533,incipient,1d,p365 p179 p163 p104 p495
+534,incipient,1d,p131 p99 p598 p379 p690
+535,incipient,1d,p319 p880 p460 p399 p547
+536,incipient,1d,p201 p143 p251 p264 p286
+537,incipient,1d,p475 p443 p95 p802 p807
+538,incipient,1d,p705 p334 p46 p802 p299
+539,incipient,1d,p199 p6 p749 p133 p882
+540,incipient,1d,p887 p333 p690 p530 p293
+541,incipient,1d,p611 p95 p200 p314 p374
+542,incipient,1d,p651 p303 p210 p100 p58
+543,incipient,1d,p827 p536 p813 p251 p447
+544,incipient,1d,p117 p450 p157 p142 p453
+545,incipient,1d,p434 p207 p23 p243 p573
+546,incipient,1d,p486 p849 p304 p630 p726
+547,incipient,1d,p52 p54 p678 p239 p3
+548,incipient,1d,p639 p862 p154 p228 p90
+549,incipient,1d,p394 p658 p842 p259 p650
+550,incipient,1d,p224 p44 p767 p612 p584
+551,incipient,1d,p3 p299 p557 p547 p361
+552,incipient,1d,p623 p607 p668 p183 p323
+553,incipient,1d,p430 p769 p74 p305 p261
+554,incipient,1d,p533 p675 p641 p559 p162
+555,incipient,1d,p672 p38 p877 p66 p554
+556,incipient,1d,p612 p320 p472 p427 p492
+557,incipient,1d,p393 p885 p466 p587 p444
+558,incipient,1d,p673 p531 p674 p458 p71
+559,incipient,1d,p651 p113 p282 p12 p22
+560,incipient,1d,p873 p507 p806 p495 p902
+561,incipient,1d,p873 p23 p216 p524 p834
+562,incipient,1d,p549 p65 p54 p342 p611
+563,incipient,1d,p113 p282 p760 p756 p401
+564,incipient,1d,p565 p279 p4 p18 p767
+565,incipient,1d,p840 p749 p714 p896 p831
+566,incipient,1d,p80 p902 p857 p404 p841
+567,incipient,1d,p666 p168 p79 p387 p511
+568,incipient,1d,p322 p47 p173 p224 p354
+569,incipient,1d,p249 p549 p258 p625 p624
+570,incipient,1d,p738 p52 p820 p156 p665
+571,incipient,1d,p892 p801 p198 p595 p684
+572,incipient,1d,p45 p18 p722 p553 p171
+573,incipient,1d,p811 p534 p792 p706 p333
+574,incipient,1d,p808 p751 p199 p503 p812
+575,incipient,1d,p234 p261 p410 p835 p565
+576,incipient,1d,p32 p22 p769 p711 p476
+577,incipient,1d,p416 p237 p290 p701 p13
+578,incipient,1d,p894 p266 p436 p438 p214
+579,incipient,1d,p632 p195 p23 p502 p573
+580,incipient,1d,p452 p826 p148 p367 p657
+581,incipient,1d,p760 p459 p581 p517 p37
+582,incipient,1d,p49 p268 p637 p63 p359
+583,incipient,1d,p55 p854 p724 p691 p526
+584,incipient,1d,p499 p795 p271 p769 p789
+585,incipient,1d,p50 p186 p33 p328 p763
+586,incipient,1d,p16 p99 p124 p554 p512
+587,incipient,1d,p77 p896 p140 p658 p810
+588,incipient,1d,p55 p422 p378 p500 p769
+589,incipient,1d,p733 p545 p129 p456 p418
+590,incipient,1d,p826 p3 p717 p234 p537
+591,incipient,1d,p36 p401 p747 p9 p190
+592,incipient,1d,p360 p579 p263 p665 p771
+593,incipient,1d,p798 p139 p758 p376 p182
+594,incipient,1d,p81 p138 p175 p648 p501
+595,incipient,1d,p742 p570 p745 p510 p717
+596,incipient,1d,p642 p432 p818 p736 p15
+597,incipient,1d,p845 p501 p85 p247 p408
+598,incipient,1d,p835 p252 p88 p635 p139
+599,incipient,1d,p518 p64 p787 p69 p277
+600,incipient,1d,p19 p572 p855 p301 p152
+601,incipient,1d,p237 p310 p509 p289 p131
+602,incipient,1d,p94 p136 p298 p124 p810
+603,incipient,1d,p231 p295 p619 p822 p752
+604,incipient,1d,p21 p724 p281 p309 p389
+0,abrupt,14d,p322 p223 p357 p867 p61
+1,abrupt,14d,p686 p65 p558 p757 p36
+2,abrupt,14d,p815 p231 p343 p134 p193
+3,abrupt,14d,p53 p479 p674 p779 p535
+4,abrupt,14d,p449 p894 p479 p736 p813
+5,abrupt,14d,p561 p841 p441 p235 p166
+6,abrupt,14d,p479 p193 p151 p742 p504
+7,abrupt,14d,p174 p79 p369 p516 p91
+8,abrupt,14d,p228 p481 p44 p882 p116
+9,abrupt,14d,p840 p756 p822 p742 p480
+10,abrupt,14d,p878 p786 p706 p344 p518
+11,abrupt,14d,p559 p818 p472 p538 p853
+12,abrupt,14d,p592 p413 p663 p429 p474
+13,abrupt,14d,p851 p740 p228 p476 p190
+14,abrupt,14d,p599 p764 p899 p510 p817
+15,abrupt,14d,p425 p559 p175 p795 p904
+16,abrupt,14d,p378 p63 p68 p840 p562
+17,abrupt,14d,p532 p148 p362 p109 p851
+18,abrupt,14d,p781 p120 p478 p75 p383
+19,abrupt,14d,p818 p446 p593 p339 p780
+20,abrupt,14d,p579 p507 p763 p689 p388
+21,abrupt,14d,p614 p842 p446 p151 p35
+22,abrupt,14d,p69 p504 p509 p223 p636
+23,abrupt,14d,p539 p497 p213 p485 p727
+24,abrupt,14d,p849 p580 p541 p356 p164
+25,abrupt,14d,p517 p174 p356 p413 p881
+26,abrupt,14d,p534 p845 p559 p358 p828
+27,abrupt,14d,p764 p802 p412 p884 p524
+28,abrupt,14d,p392 p434 p540 p727 p635
+29,abrupt,14d,p35 p890 p407 p883 p120
+30,abrupt,14d,p581 p379 p666 p523 p878
+31,abrupt,14d,p220 p169 p423 p478 p110
+32,abrupt,14d,p45 p165 p796 p62 p514
+33,abrupt,14d,p547 p882 p329 p110 p842
+34,abrupt,14d,p158 p840 p763 p90 p813
+35,abrupt,14d,p842 p411 p631 p238 p706
+36,abrupt,14d,p871 p841 p81 p333 p389
+37,abrupt,14d,p45 p533 p531 p348 p358
+38,abrupt,14d,p755 p510 p629 p871 p441
+39,abrupt,14d,p764 p492 p611 p410 p323
+40,abrupt,14d,p137 p731 p377 p424 p628
+41,abrupt,14d,p62 p97 p401 p387 p94
+42,abrupt,14d,p371 p153 p403 p648 p487
+43,abrupt,14d,p388 p175 p352 p110 p47
+44,abrupt,14d,p453 p739 p547 p764 p411
+45,abrupt,14d,p382 p881 p845 p780 p106
+46,abrupt,14d,p529 p690 p118 p740 p841
+47,abrupt,14d,p526 p360 p835 p895 p62
+48,abrupt,14d,p758 p713 p205 p881 p451
+49,abrupt,14d,p178 p427 p902 p181 p742
+50,abrupt,14d,p480 p743 p67 p10 p45
+51,abrupt,14d,p842 p742 p120 p529 p480
+52,abrupt,14d,p705 p101 p150 p110 p433
+53,abrupt,14d,p62 p551 p492 p728 p840
+54,abrupt,14d,p124 p839 p35 p69 p439
+55,abrupt,14d,p483 p877 p154 p564 p89
+56,abrupt,14d,p901 p885 p456 p424 p107
+57,abrupt,14d,p821 p482 p756 p648 p474
+58,abrupt,14d,p421 p782 p669 p727 p201
+59,abrupt,14d,p840 p225 p175 p395 p564
+60,abrupt,14d,p358 p424 p851 p105 p764
+61,abrupt,14d,p882 p455 p153 p130 p800
+62,abrupt,14d,p842 p603 p10 p451 p214
+63,abrupt,14d,p586 p60 p326 p889 p381
+64,abrupt,14d,p861 p110 p100 p188 p54
+65,abrupt,14d,p602 p418 p490 p483 p813
+66,abrupt,14d,p164 p849 p687 p534 p817
+67,abrupt,14d,p109 p387 p460 p840 p559
+68,abrupt,14d,p841 p694 p172 p110 p117
+69,abrupt,14d,p114 p728 p561 p101 p69
+70,abrupt,14d,p9 p437 p838 p686 p92
+71,abrupt,14d,p749 p903 p884 p74 p781
+72,abrupt,14d,p160 p817 p335 p102 p341
+73,abrupt,14d,p673 p386 p411 p192 p840
+74,abrupt,14d,p824 p410 p234 p430 p839
+75,abrupt,14d,p476 p684 p93 p544 p881
+76,abrupt,14d,p510 p664 p740 p745 p579
+77,abrupt,14d,p760 p473 p440 p123 p86
+78,abrupt,14d,p820 p672 p793 p765 p565
+79,abrupt,14d,p506 p401 p889 p496 p800
+80,abrupt,14d,p387 p90 p440 p812 p710
+81,abrupt,14d,p514 p474 p386 p69 p119
+82,abrupt,14d,p343 p519 p850 p893 p535
+83,abrupt,14d,p321 p110 p475 p220 p603
+84,abrupt,14d,p842 p338 p531 p176 p77
+85,abrupt,14d,p412 p579 p223 p110 p539
+86,abrupt,14d,p847 p480 p586 p112 p694
+87,abrupt,14d,p426 p69 p479 p490 p182
+88,abrupt,14d,p345 p865 p129 p827 p470
+89,abrupt,14d,p842 p897 p489 p577 p410
+90,abrupt,14d,p510 p480 p552 p368 p813
+91,abrupt,14d,p182 p683 p850 p386 p52
+92,abrupt,14d,p828 p764 p530 p384 p480
+93,abrupt,14d,p763 p568 p412 p727 p823
+94,abrupt,14d,p816 p755 p124 p440 p670
+95,abrupt,14d,p855 p116 p812 p839 p401
+96,abrupt,14d,p643 p175 p90 p110 p574
+97,abrupt,14d,p358 p77 p87 p372 p480
+98,abrupt,14d,p749 p110 p511 p571 p842
+99,abrupt,14d,p535 p801 p898 p421 p155
+100,abrupt,14d,p176 p480 p826 p739 p604
+101,abrupt,14d,p154 p898 p123 p851 p598
+102,abrupt,14d,p527 p188 p538 p465 p107
+103,abrupt,14d,p492 p528 p840 p45 p478
+104,abrupt,14d,p754 p728 p825 p148 p382
+105,abrupt,14d,p160 p345 p875 p852 p411
+106,abrupt,14d,p211 p372 p739 p366 p125
+107,abrupt,14d,p507 p896 p740 p664 p47
+108,abrupt,14d,p178 p605 p46 p47 p876
+109,abrupt,14d,p154 p165 p461 p580 p531
+110,abrupt,14d,p207 p513 p358 p188 p619
+111,abrupt,14d,p728 p654 p197 p822 p510
+112,abrupt,14d,p534 p323 p636 p428 p702
+113,abrupt,14d,p756 p509 p58 p73 p381
+114,abrupt,14d,p509 p788 p572 p884 p903
+115,abrupt,14d,p511 p600 p550 p841 p379
+116,abrupt,14d,p465 p382 p409 p73 p343
+117,abrupt,14d,p354 p544 p592 p695 p170
+118,abrupt,14d,p65 p881 p806 p85 p757
+119,abrupt,14d,p838 p636 p556 p695 p182
+120,abrupt,14d,p480 p82 p828 p216 p233
+121,abrupt,14d,p110 p805 p695 p466 p829
+122,abrupt,14d,p237 p718 p442 p543 p397
+123,abrupt,14d,p897 p453 p188 p412 p739
+124,abrupt,14d,p794 p753 p494 p98 p849
+125,abrupt,14d,p491 p464 p61 p438 p477
+126,abrupt,14d,p492 p87 p742 p729 p345
+127,abrupt,14d,p69 p527 p737 p437 p107
+128,abrupt,14d,p766 p441 p757 p147 p557
+129,abrupt,14d,p190 p713 p865 p41 p413
+130,abrupt,14d,p476 p693 p477 p343 p880
+131,abrupt,14d,p813 p721 p881 p457 p177
+132,abrupt,14d,p749 p610 p426 p186 p842
+133,abrupt,14d,p113 p841 p441 p835 p801
+134,abrupt,14d,p892 p377 p430 p203 p542
+135,abrupt,14d,p147 p517 p63 p3 p429
+136,abrupt,14d,p517 p640 p380 p419 p562
+137,abrupt,14d,p335 p75 p644 p173 p486
+138,abrupt,14d,p50 p772 p826 p172 p468
+139,abrupt,14d,p350 p818 p892 p840 p482
+140,abrupt,14d,p801 p902 p485 p126 p469
+141,abrupt,14d,p156 p838 p473 p753 p564
+142,abrupt,14d,p626 p172 p495 p477 p828
+143,abrupt,14d,p756 p465 p460 p693 p808
+144,abrupt,14d,p69 p479 p406 p706 p597
+145,abrupt,14d,p424 p473 p481 p721 p10
+146,abrupt,14d,p479 p200 p202 p757 p402
+147,abrupt,14d,p223 p582 p485 p706 p201
+148,abrupt,14d,p518 p331 p46 p452 p152
+149,abrupt,14d,p865 p533 p879 p448 p698
+150,abrupt,14d,p571 p527 p120 p731 p173
+151,abrupt,14d,p889 p456 p236 p536 p564
+152,abrupt,14d,p480 p184 p852 p496 p578
+153,abrupt,14d,p162 p820 p684 p134 p87
+154,abrupt,14d,p507 p189 p434 p566 p699
+155,abrupt,14d,p704 p107 p57 p111 p762
+156,abrupt,14d,p651 p850 p864 p814 p201
+157,abrupt,14d,p69 p112 p853 p822 p473
+158,abrupt,14d,p132 p813 p756 p538 p570
+159,abrupt,14d,p640 p798 p680 p343 p556
+160,abrupt,14d,p525 p851 p527 p517 p609
+161,abrupt,14d,p119 p538 p583 p430 p506
+162,abrupt,14d,p524 p130 p75 p559 p140
+163,abrupt,14d,p552 p465 p480 p791 p867
+164,abrupt,14d,p520 p206 p178 p488 p110
+165,abrupt,14d,p174 p514 p227 p576 p492
+166,abrupt,14d,p458 p739 p864 p492 p84
+167,abrupt,14d,p83 p39 p740 p664 p201
+168,abrupt,14d,p818 p184 p484 p531 p894
+169,abrupt,14d,p90 p484 p62 p577 p839
+170,abrupt,14d,p404 p376 p839 p106 p571
+171,abrupt,14d,p345 p814 p858 p840 p118
+172,abrupt,14d,p827 p489 p805 p103 p107
+173,abrupt,14d,p822 p375 p879 p326 p764
+174,abrupt,14d,p726 p367 p480 p803 p228
+175,abrupt,14d,p412 p563 p117 p788 p742
+176,abrupt,14d,p822 p802 p363 p469 p764
+177,abrupt,14d,p118 p869 p482 p476 p730
+178,abrupt,14d,p669 p325 p174 p149 p450
+179,abrupt,14d,p511 p508 p564 p411 p234
+180,abrupt,14d,p901 p819 p400 p124 p840
+181,abrupt,14d,p96 p426 p842 p568 p550
+182,abrupt,14d,p188 p814 p115 p525 p437
+183,abrupt,14d,p684 p882 p816 p519 p662
+184,abrupt,14d,p538 p691 p518 p597 p840
+185,abrupt,14d,p739 p344 p595 p82 p337
+186,abrupt,14d,p898 p753 p766 p471 p136
+187,abrupt,14d,p755 p439 p136 p344 p695
+188,abrupt,14d,p815 p199 p560 p879 p559
+189,abrupt,14d,p98 p344 p840 p728 p779
+190,abrupt,14d,p569 p413 p662 p106 p388
+191,abrupt,14d,p196 p785 p104 p740 p43
+192,abrupt,14d,p800 p722 p325 p420 p479
+193,abrupt,14d,p480 p698 p645 p394 p516
+194,abrupt,14d,p693 p853 p669 p480 p71
+195,abrupt,14d,p742 p811 p61 p83 p364
+196,abrupt,14d,p481 p709 p538 p791 p799
+197,abrupt,14d,p528 p538 p126 p520 p216
+198,abrupt,14d,p795 p842 p826 p693 p480
+199,abrupt,14d,p110 p79 p889 p511 p364

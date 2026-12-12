@@ -1,0 +1,7 @@
+datasets/l_town/network_models/L-TOWN_v2_Real.inp filter=lfs diff=lfs merge=lfs -text
+datasets/l_town/network_models/upstream_snapshot/L-TOWN_v2_Real.inp -text
+datasets/**/*.xlsx -text
+datasets/**/*.zip -text
+datasets/l_town/simulated_scenarios/**/Leakages/*.xlsx filter=lfs diff=lfs merge=lfs -text
+datasets/**/*.mat -text
+datasets/**/*.pickle -text

@@ -2142,3 +2142,18 @@ times:
   LeakPeakTime: 2018-01-12 23:45
   LeakStartTime: 2018-01-01 00:00
   StartTime: 2018-01-01 00:00
+
+# Historical sample profiles. Pipe order comes from multiple_leak_cases.csv.
+profiles:
+  14d:
+    EndTime: 2018-01-14 23:45
+    LeakEndTime: 2018-01-13 23:45
+    LeakPeakTime: 2018-01-12 23:45
+    Diameter: 0.02
+    IncipientOffsetMinutes: 5
+  1d:
+    EndTime: 2018-01-01 23:55
+    LeakEndTime: 2018-01-01 23:50
+    LeakPeakTime: 2018-01-01 23:50
+    Diameter: 0.01
+    IncipientOffsetMinutes: 0
