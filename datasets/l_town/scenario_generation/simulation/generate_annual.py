@@ -3,7 +3,7 @@ import argparse
 import os
 from pathlib import Path
 
-from wdn_ld.leak_detection.methods.benchmark import ANNUAL_CONFIGS
+from wdn_ld.datasets.l_town.metadata import ANNUAL_CONFIGS
 from wdn_ld.leak_detection.methods.paths import network_path, simulation_run_path
 from wdn_ld.datasets.l_town.scenario_generation.simulation.annual import configured_events, load_config, run
 

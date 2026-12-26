@@ -1,19 +1,24 @@
-"""Shared L-Town benchmark metadata and continuous leakage event periods.
+"""L-Town dataset metadata: sensor zones and annual leakage events.
 
-The annual scenario configurations are the source of event dates. Preserve
-historical sensor order because downstream matrices and estimators use it.
+The annual scenario configurations are the source of event dates. Sensor
+definitions are available without reading any YAML file; leakage events are
+loaded lazily on first access. Preserve historical sensor order because
+downstream matrices and estimators use it.
 """
 from datetime import datetime, timedelta
+from functools import lru_cache
+from pathlib import Path
 
 import yaml
-
-from wdn_ld.leak_detection.methods.paths import CONFIG_ROOT
 
 # 年份到年度场景配置文件的映射，仿真入口与实验模块读取同一份 YAML。
 ANNUAL_CONFIGS = {
     2018: "dataset_configuration_historical.yalm",
     2019: "dataset_configuration_evaluation.yalm",
 }
+
+# L-Town 配置目录固定在数据集目录内，不反向依赖泄漏检测模块的路径工具。
+CONFIG_ROOT = Path(__file__).resolve().parent / "scenario_generation" / "configuration"
 
 # DMA AB（低区合区）的 30 个压力测压点。顺序是下游约定：
 # 灵敏度矩阵、聚类和压力均值都按此顺序索引，不要随意重排。
@@ -78,13 +83,31 @@ def _validate_sensors(config):
         raise ValueError("Annual configuration and benchmark sensor definitions disagree.")
 
 
-# 导入时即加载并校验两份年度配置，配置与基准测点不一致时直接报错。
-_historical = load_annual_config(2018)
-_evaluation = load_annual_config(2019)
-_validate_sensors(_historical)
-_validate_sensors(_evaluation)
+@lru_cache(maxsize=None)
+def _year_events(year):
+    config = load_annual_config(year)
+    _validate_sensors(config)
+    return annual_events(config)
 
-# 2018 年 14 起、2019 年 23 起年度事件，以及跨年合并后的两年事件集合。
-leak_2018_data = annual_events(_historical)
-leak_2019_data = annual_events(_evaluation)
-leak_data = merge_events(leak_2018_data, leak_2019_data)
+
+@lru_cache(maxsize=None)
+def _merged_events():
+    return merge_events(_year_events(2018), _year_events(2019))
+
+
+_LAZY_EVENTS = {
+    "leak_2018_data": lambda: list(_year_events(2018)),
+    "leak_2019_data": lambda: list(_year_events(2019)),
+    "leak_data": lambda: list(_merged_events()),
+}
+
+
+def __getattr__(name):
+    # 仅在访问泄漏事件属性时才读取并校验年度配置，单独使用传感器清单不触碰 YAML。
+    if name in _LAZY_EVENTS:
+        return _LAZY_EVENTS[name]()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__():
+    return sorted(list(globals()) + list(_LAZY_EVENTS))

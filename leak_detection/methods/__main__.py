@@ -18,16 +18,21 @@ DELEGATED_STAGES = {
 
 
 def _assemble(args):
-    from wdn_ld.leak_detection.methods.assemble import assemble_benchmark_inputs
+    from wdn_ld.datasets.data_preprocessing.leakage_truth import merge_leakage_demands
+    from wdn_ld.leak_detection.methods.dynamic_hydraulic_feature_correction.pressure_correction_workflow import (
+        combine_pressure_features,
+    )
 
-    assemble_benchmark_inputs(export_pressure_csv=args.export_pressure_csv)
+    combine_pressure_features(export_pressure_csv=args.export_pressure_csv)
+    merge_leakage_demands()
 
 
 def _correct_pressure(args):
-    from wdn_ld.leak_detection.methods.dynamic_hydraulic_feature_correction.workflow import rebuild_annual_pressure
+    from wdn_ld.datasets.data_preprocessing.leakage_truth import merge_leakage_demands
+    from wdn_ld.leak_detection.methods.dynamic_hydraulic_feature_correction.pressure_correction_workflow import run
 
-    rebuild_annual_pressure()
-    _assemble(args)
+    run(export_pressure_csv=args.export_pressure_csv)
+    merge_leakage_demands()
 
 
 def _identify(args):

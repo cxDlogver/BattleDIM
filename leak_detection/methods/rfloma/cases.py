@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from wdn_ld.leak_detection.methods.benchmark import leak_2019_data, leak_data
+from wdn_ld.datasets.l_town.metadata import leak_2019_data, leak_data
 from wdn_ld.leak_detection.methods.paths import network_path, pressure_filename
 
 
@@ -39,14 +39,14 @@ class ExperimentCase:
 
 
 CASES = {
-    "baseline": ExperimentCase(pressure_filename("fix_pressure")),
-    "no-correction": ExperimentCase(pressure_filename("pressure"), "no_cor_"),
-    "no-removal": ExperimentCase(pressure_filename("fix_pressure"), "no_re_", variant="no-removal"),
-    "no-fis": ExperimentCase(pressure_filename("fix_pressure"), "no_fis_", variant="no-fis"),
-    "no-state": ExperimentCase(pressure_filename("fix_pressure"), "no_state_", variant="no-state"),
-    "transfer": ExperimentCase(pressure_filename("real_fix_pressure"), "real_", real_network=True),
+    "baseline": ExperimentCase(pressure_filename("ideal", None, "corrected")),
+    "no-correction": ExperimentCase(pressure_filename("ideal", None, "raw"), "no_cor_"),
+    "no-removal": ExperimentCase(pressure_filename("ideal", None, "corrected"), "no_re_", variant="no-removal"),
+    "no-fis": ExperimentCase(pressure_filename("ideal", None, "corrected"), "no_fis_", variant="no-fis"),
+    "no-state": ExperimentCase(pressure_filename("ideal", None, "corrected"), "no_state_", variant="no-state"),
+    "transfer": ExperimentCase(pressure_filename("real", None, "corrected"), "real_", real_network=True),
     "2019": ExperimentCase(
-        pressure_filename("fix_pressure", 2019), "2019_", real_network=True, single_year=True
+        pressure_filename("ideal", 2019, "corrected"), "2019_", real_network=True, single_year=True
     ),
 }
 ZONES = ("AB", "C")

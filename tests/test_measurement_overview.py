@@ -7,7 +7,7 @@ from unittest.mock import patch
 import pandas as pd
 
 from wdn_ld.leak_detection.methods import paths
-from wdn_ld.leak_detection.methods.dynamic_hydraulic_feature_correction.pump_response import get_dataset
+from wdn_ld.leak_detection.methods.dynamic_hydraulic_feature_correction.pump_response_model import _difference_inputs
 from wdn_ld.leak_detection.methods.rfloma import measurement_overview as overview
 from wdn_ld.datasets.l_town.scenario_generation.simulation import annual
 
@@ -32,7 +32,7 @@ class MeasurementOverviewTests(unittest.TestCase):
     def test_plan_and_recovery_from_scenarios_and_workbooks(self):
         self.assertEqual(len(self.plan), 11)
         self.assertEqual(self.plan["real_no_dataset_2019"][1:], ("L-TOWN_v2_Real.inp", False))
-        self.assertEqual(self.plan["PUMP_DMA_AB"], ("PUMP_DMA_AB.yalm", None, None))
+        self.assertEqual(self.plan["pump_calibration_C"], ("pump_calibration_C.yalm", None, None))
         self.assertFalse(overview.inventory(self.plan)[["工作簿", "Pickle"]].to_numpy().any())
         name = paths.MASKING_SCENARIO
         plan = {name: self.plan[name]}
@@ -60,10 +60,10 @@ class MeasurementOverviewTests(unittest.TestCase):
         self.assertEqual(tables["LeakDemands (L_h)"].shape, (4, 0))
         other = self.root / "indexed.pickle"
         pd.to_pickle(tables, other)
-        _, _, flow, pressure = get_dataset(cache, other)
-        self.assertEqual(pressure.shape, (2, 33))
-        self.assertTrue(flow.eq(0).all())
-        self.assertTrue(pressure.eq(0).all().all())
+        inputs = _difference_inputs(pd.read_pickle(cache), pd.read_pickle(other))
+        self.assertEqual(inputs["pressure_diff"].shape, (2, 33))
+        self.assertTrue(inputs["pump_flow_diff"].eq(0).all())
+        self.assertTrue(inputs["pressure_diff"].eq(0).all().all())
 
     def test_legacy_workbook_uses_canonical_cache_name(self):
         name = paths.MASKING_SCENARIO
@@ -78,7 +78,7 @@ class MeasurementOverviewTests(unittest.TestCase):
         self.assertFalse(cache.with_name("pressure_reset.pickle").exists())
 
     def test_bad_workbook_does_not_replace_cache(self):
-        name = "PUMP_DMA_C"
+        name = "pump_calibration_AB"
         folder = self.scenes / name
         folder.mkdir(parents=True)
         pd.DataFrame({"x": [1]}).to_excel(folder / "Measurements.xlsx")

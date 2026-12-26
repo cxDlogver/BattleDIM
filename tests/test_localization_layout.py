@@ -55,8 +55,6 @@ class LocalizationLayoutTests(unittest.TestCase):
 
     def test_fixed_tables_and_archives_are_read_only(self):
         for name, folder in (
-            ("pumps_diff_Q.csv", "hydraulic_validation"),
-            ("sensors_diff_P.csv", "hydraulic_validation"),
             ("pump_response_trials/data/res.pickle", "history/leak_detection"),
             ("pipe_values_fix", "history/leak_localization/historical_estimates"),
             ("cluster_sensitivity_vectors_raw.csv", "history/leak_localization/pipe_clustering"),

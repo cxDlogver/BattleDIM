@@ -2,8 +2,8 @@
 import itertools
 import multiprocessing as mp
 from copy import deepcopy
-from wdn_ld.leak_detection.methods.benchmark import DMA_AB_sensors
-from wdn_ld.leak_detection.methods.dynamic_hydraulic_feature_correction.pump_response import evaluate_pump_model
+from wdn_ld.datasets.l_town.metadata import DMA_AB_sensors
+from wdn_ld.leak_detection.methods.dynamic_hydraulic_feature_correction.pressure_correction_workflow import predict_pressure_measurements
 from wdn_ld.leak_detection.methods.paths import (
     LOCALIZATION,
     historical_outputs,
@@ -53,12 +53,6 @@ def multiple_leak_result(params, each_num=200, RESULT_DIR=None):
     leak_start_time = "2018-01-01 00:00"
     leak_end_time = "2018-01-13 23:45"
 
-    with open(prepared_input("PUMP_AB_model.pickle"), "rb") as f:
-        models_DMA_AB = pickle.load(f)
-    with open(prepared_input("PUMP_C_model.pickle"), "rb") as f:
-        models_DMA_C = pickle.load(f)
-    models = {**models_DMA_AB, **models_DMA_C}
-
     # =============== 构建任务列表 ===============
     tasks = []
     for leak_num in leak_datasets.keys():
@@ -95,8 +89,8 @@ def multiple_leak_result(params, each_num=200, RESULT_DIR=None):
                 ]
 
                 # 执行模型评估
-                fix_pressure, pre_error, leak_pressure, pump_flow = evaluate_pump_model(
-                    models, leak_dataset=dataset, year=2018
+                fix_pressure, pre_error, leak_pressure, pump_flow = predict_pressure_measurements(
+                    dataset
                 )
 
                 detection = Main(

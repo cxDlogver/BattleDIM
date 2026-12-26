@@ -15,7 +15,6 @@
 - [运行与复现](#运行与复现)
 - [输出与读取](#输出与读取)
 - [data_preprocessing 源数据转换](#源数据转换)
-- [泵响应验证](#泵响应验证)
 - [外部基准](#外部基准)
 
 ## 目录与输入
@@ -27,7 +26,6 @@ datasets/
 │   ├── __init__.py
 │   ├── measurements.py
 │   └── *.pickle                 # 11 份与源场景同名的测量缓存
-├── hydraulic_validation/       # AB 区泵响应验证表
 ├── history/                    # 本地归档
 ├── l_town/
 │   ├── network_models/
@@ -51,8 +49,8 @@ datasets/
 │       ├── real_no_dataset_2018/
 │       ├── real_dataset_2019/
 │       ├── real_no_dataset_2019/
-│       ├── PUMP_DMA_AB/
-│       ├── PUMP_DMA_C/
+│       ├── pump_calibration_C/
+│       ├── pump_calibration_AB/
 │       ├── strong_weak_leak_masking/
 │       ├── single_leak/
 │       └── multiple_leak/
@@ -64,7 +62,6 @@ datasets/
 | 目录 | 资产性质 | 说明 |
 | --- | --- | --- |
 | [data_preprocessing/](data_preprocessing/) | 源数据转换 | 将场景的 `Measurements.xlsx` 转换为同名缓存。详见[文件用途、读取和更新方法](#源数据转换)。 |
-| `hydraulic_validation/` | 独立验证输入 | 泵流量差和传感器压力差，用于[验证已训练的 AB 区模型](#泵响应验证)。 |
 | [network_models/](l_town/network_models/) | 模型输入 | EPANET INP 文件，描述管道、节点、水箱、水泵、用水模式和控制规则。 |
 | [benchmark_observations/](l_town/benchmark_observations/) | 固定数据 | 2018、2019 年基准观测工作簿，以及按管道和时间记录的泄漏流量真值。 |
 | [configuration/](l_town/scenario_generation/configuration/) | 生成依据 | YAML 场景参数和 CSV 样本清单，决定使用什么管网、何时泄漏、泄漏多大以及生成哪些样本。 |
@@ -206,7 +203,7 @@ Model 和 Real 分别独立配对，不能跨模型直接计算上述工况差�
 
 ### 水泵响应校准场景
 
-[PUMP_DMA_AB/](l_town/simulated_scenarios/PUMP_DMA_AB/) 与 [PUMP_DMA_C/](l_town/simulated_scenarios/PUMP_DMA_C/) 是用于**训练水泵流量—传感器压力随机森林回归模型的专用校准数据集**，目的是为动态水力特征修正（DHFC）提供训练依据，削弱泄漏检测中的非泄漏因素干扰，尤其是水泵启停和流量变化引起的压力波动。
+[pump_calibration_C/](l_town/simulated_scenarios/pump_calibration_C/) 与 [pump_calibration_AB/](l_town/simulated_scenarios/pump_calibration_AB/) 是用于**训练水泵流量—传感器压力随机森林回归模型的专用校准数据集**，目的是为动态水力特征修正（DHFC）提供训练依据，削弱泄漏检测中的非泄漏因素干扰，尤其是水泵启停和流量变化引起的压力波动。
 
 发生泄漏后，压力变化不仅包含漏点直接造成的水力响应，还可能包含水箱水位变化、水泵启停及流量改变产生的间接影响。普通年度有漏数据同时包含这些成分，不能直接将全部压力差视为水泵影响。因此专门在一个 DMA 区域注入泄漏，使水泵运行工况发生变化，同时观测另一区域的压力响应，尽量降低目标区域自身泄漏的直接干扰。
 
@@ -214,8 +211,8 @@ Model 和 Real 分别独立配对，不能跨模型直接计算上述工况差�
 
 | 校准数据集 | 泄漏发生区域 | 训练目标 | 训练模型的作用 |
 | --- | --- | --- | --- |
-| PUMP_DMA_AB | AB | C 区 3 个压力传感器的随机森林（PUMP_C_model） | 估计 C 区传感器中由水泵运行变化引起的压力分量。 |
-| PUMP_DMA_C | C | AB 区 30 个压力传感器的随机森林（PUMP_AB_model） | 估计 AB 区传感器中由水泵运行变化引起的压力分量。 |
+| pump_calibration_C | AB | C 区 3 个压力传感器的随机森林（pump_response_model_C） | 估计 C 区传感器中由水泵运行变化引起的压力分量。 |
+| pump_calibration_AB | C | AB 区 30 个压力传感器的随机森林（pump_response_model_AB） | 估计 AB 区传感器中由水泵运行变化引起的压力分量。 |
 
 **跨区域校准的设计示意**
 
@@ -223,11 +220,11 @@ Model 和 Real 分别独立配对，不能跨模型直接计算上述工况差�
 
 ```mermaid
 flowchart TB
-    subgraph ABtrial["PUMP_DMA_AB：AB 区注入泄漏"]
+    subgraph ABtrial["pump_calibration_C：AB 区注入泄漏"]
         A["AB 区<br/>p232、p461 泄漏"] --> B["PUMP_1 工况变化"]
         B --> C["C 区 3 个压力传感器<br/>观察跨区响应"]
     end
-    subgraph Ctrial["PUMP_DMA_C：C 区注入泄漏"]
+    subgraph Ctrial["pump_calibration_AB：C 区注入泄漏"]
         D["C 区<br/>p257 泄漏"] --> E["PUMP_1 工况变化"]
         E --> F["AB 区 30 个压力传感器<br/>观察跨区响应"]
     end
@@ -235,8 +232,8 @@ flowchart TB
     G --> I["AB 区校准差分<br/>流量差 + 压力差"]
     C --> H
     F --> I
-    H --> J["PUMP_C_model<br/>3 个随机森林"]
-    I --> K["PUMP_AB_model<br/>30 个随机森林"]
+    H --> J["pump_response_model_C<br/>3 个随机森林"]
+    I --> K["pump_response_model_AB<br/>30 个随机森林"]
     J --> L["估计水泵相关压力分量<br/>降低非泄漏因素干扰"]
     K --> L
     classDef leak fill:#FBE7E3,stroke:#BF6252,color:#682C25
@@ -255,8 +252,8 @@ flowchart TB
 
 | 场景 | 泄漏管道 | 最大漏口直径 | 事件数 | 生成配置 |
 | --- | --- | ---: | ---: | --- |
-| PUMP_DMA_AB | p232、p461 | 每处 0.50 m | 2 | [PUMP_DMA_AB.yalm](l_town/scenario_generation/configuration/PUMP_DMA_AB.yalm) |
-| PUMP_DMA_C | p257 | 0.02 m | 1 | [PUMP_DMA_C.yalm](l_town/scenario_generation/configuration/PUMP_DMA_C.yalm) |
+| pump_calibration_C | p232、p461 | 每处 0.50 m | 2 | [pump_calibration_C.yalm](l_town/scenario_generation/configuration/pump_calibration_C.yalm) |
+| pump_calibration_AB | p257 | 0.02 m | 1 | [pump_calibration_AB.yalm](l_town/scenario_generation/configuration/pump_calibration_AB.yalm) |
 
 **PUMP 校准场景的时间安排（两区使用相同事件时间）**
 
@@ -435,11 +432,11 @@ flowchart LR
 | --- | --- |
 | [dataset_configuration_historical.yalm](l_town/scenario_generation/configuration/dataset_configuration_historical.yalm) | 2018 年全年、14 条年度泄漏事件、标准测点。 |
 | [dataset_configuration_evaluation.yalm](l_town/scenario_generation/configuration/dataset_configuration_evaluation.yalm) | 2019 年全年、23 条年度泄漏事件、标准测点。 |
-| [PUMP_DMA_AB.yalm](l_town/scenario_generation/configuration/PUMP_DMA_AB.yalm) | AB 区 p232、p461 两处专项渐进泄漏。 |
-| [PUMP_DMA_C.yalm](l_town/scenario_generation/configuration/PUMP_DMA_C.yalm) | C 区 p257 专项渐进泄漏。 |
+| [pump_calibration_C.yalm](l_town/scenario_generation/configuration/pump_calibration_C.yalm) | AB 区 p232、p461 两处专项渐进泄漏。 |
+| [pump_calibration_AB.yalm](l_town/scenario_generation/configuration/pump_calibration_AB.yalm) | C 区 p257 专项渐进泄漏。 |
 | [strong_weak_leak_masking.yalm](l_town/scenario_generation/configuration/strong_weak_leak_masking.yalm) | p461 强漏、p427 弱漏的重叠场景。 |
 | [dataset_configuration.yalm](l_town/scenario_generation/configuration/dataset_configuration.yalm) | Model 管网 2018 年前 13 天无漏基线（3,744 个理论时点）。 |
-| [dataset_configuration2.yalm](l_town/scenario_generation/configuration/dataset_configuration2.yalm) | p232、p461 专项渐进泄漏配置；与 PUMP_DMA_AB 的生效事件相同，正式 PUMP 生成使用专用配置。 |
+| [dataset_configuration2.yalm](l_town/scenario_generation/configuration/dataset_configuration2.yalm) | p232、p461 专项渐进泄漏配置；与 pump_calibration_C 的生效事件相同，正式 PUMP 生成使用专用配置。 |
 | [dataset_configuration_upstream.yalm](l_town/scenario_generation/configuration/dataset_configuration_upstream.yalm) | p613、p461 双漏对照，模拟至 2018-02-28 23:55。 |
 | [single_leak_configuration.yalm](l_town/scenario_generation/configuration/single_leak_configuration.yalm) | 单漏样本的共同管网、时间范围和测点。 |
 | [single_leak_cases.csv](l_town/scenario_generation/configuration/single_leak_cases.csv) | 单漏清单，字段为 `pipe,type`。 |
@@ -450,7 +447,7 @@ flowchart LR
 
 ### YAML 的字段与泄漏记录
 
-下面是 PUMP_DMA_C 配置中的主要字段（仅摘录，完整的测点列表见源文件）：
+下面是 pump_calibration_AB 配置中的主要字段（仅摘录，完整的测点列表见源文件）：
 
 ```yaml
 Network:
@@ -611,12 +608,12 @@ python -m wdn_ld.leak_detection.methods generate-annual --network Model --condit
 使用统一核心的自定义配置模式，可直接运行有明确泄漏记录的专项 YAML 文件。默认输出场景名与配置文件的主文件名相同，也可使用 `--scenario` 指定新名称。
 
 ```powershell
-python -m wdn_ld.datasets.l_town.scenario_generation.simulation.annual --config PUMP_DMA_AB.yalm
-python -m wdn_ld.datasets.l_town.scenario_generation.simulation.annual --config PUMP_DMA_C.yalm
+python -m wdn_ld.datasets.l_town.scenario_generation.simulation.annual --config pump_calibration_C.yalm
+python -m wdn_ld.datasets.l_town.scenario_generation.simulation.annual --config pump_calibration_AB.yalm
 python -m wdn_ld.datasets.l_town.scenario_generation.simulation.annual --config strong_weak_leak_masking.yalm
 ```
 
-上述命令分别生成 `PUMP_DMA_AB/`、`PUMP_DMA_C/`、`strong_weak_leak_masking/`。生成前可分别添加 `--dry-run` 检查配置、管网及输出位置。
+上述命令分别生成 `pump_calibration_C/`、`pump_calibration_AB/`、`strong_weak_leak_masking/`。生成前可分别添加 `--dry-run` 检查配置、管网及输出位置。
 
 其他自定义场景示例：
 
@@ -694,7 +691,7 @@ python -m wdn_ld.datasets.l_town.scenario_generation.simulation.multiple_leak --
 年度和专项场景的生成结构：
 
 ```text
-runs/<run_id>/PUMP_DMA_C/
+runs/<run_id>/pump_calibration_AB/
 ├── Measurements.xlsx
 ├── configuration.yalm
 ├── manifest.json
@@ -760,7 +757,7 @@ runs/<run_id>/
 from pathlib import Path
 import pandas as pd
 
-scene = Path("datasets/l_town/simulated_scenarios/PUMP_DMA_C")
+scene = Path("datasets/l_town/simulated_scenarios/pump_calibration_AB")
 tables = pd.read_excel(scene / "Measurements.xlsx", sheet_name=None)
 pressure = tables["Pressures (m)"].set_index("Timestamp")
 flow = tables["Flows (m3_h)"].set_index("Timestamp")
@@ -788,12 +785,12 @@ python -m unittest discover -s tests -v
 以 C 区水泵响应校准场景为例，输入与缓存的对应关系如下。
 
 ```text
-datasets/l_town/simulated_scenarios/PUMP_DMA_C/Measurements.xlsx
+datasets/l_town/simulated_scenarios/pump_calibration_AB/Measurements.xlsx
     ↓ read_dataset()
-datasets/data_preprocessing/PUMP_DMA_C.pickle
+datasets/data_preprocessing/pump_calibration_AB.pickle
 ```
 
-[`__init__.py`](data_preprocessing/__init__.py) 声明 Python 包 `wdn_ld.datasets.data_preprocessing`。[measurements.py](data_preprocessing/measurements.py) 中的 `read_dataset(dir, filename)` 负责读取和转换。`dir` 是场景的父目录，`filename` 是场景目录名，例如 `PUMP_DMA_C`，无需添加扩展名。
+[`__init__.py`](data_preprocessing/__init__.py) 声明 Python 包 `wdn_ld.datasets.data_preprocessing`。[measurements.py](data_preprocessing/measurements.py) 中的 `read_dataset(dir, filename)` 负责读取和转换。`dir` 是场景的父目录，`filename` 是场景目录名，例如 `pump_calibration_AB`，无需添加扩展名。
 
 ### 11 份缓存及其用途
 
@@ -803,7 +800,7 @@ datasets/data_preprocessing/PUMP_DMA_C.pickle
 | --- | --- | ---: | --- |
 | Model 年度场景 | `leak_dataset_<年>.pickle`、`no_leak_dataset_<年>.pickle` | 4 | 同年有漏与无漏工况配对计算压力差。2018 年无漏缓存还用作泵响应校准和定位的基线。 |
 | Real 年度场景 | `real_dataset_<年>.pickle`、`real_no_dataset_<年>.pickle` | 4 | 在 Real 管网下计算同年工况差异，供模型迁移实验使用。 |
-| 水泵响应校准 | `PUMP_DMA_AB.pickle`、`PUMP_DMA_C.pickle` | 2 | 分别与 2018 年无漏基线配对，提供 AB、C 两区泵流量和压力的测量数据。 |
+| 水泵响应校准 | `pump_calibration_C.pickle`、`pump_calibration_AB.pickle` | 2 | `pump_calibration_C` 为 AB 区泄漏、用于训练 C 区模型；`pump_calibration_AB` 为 C 区泄漏、用于训练 AB 区模型；两者均与 2018 年无漏基线配对。 |
 | 强漏遮蔽弱漏 | `strong_weak_leak_masking.pickle` | 1 | 验证强漏 `p461` 对弱漏 `p427` 识别的影响。 |
 
 单漏和多漏的 `Measurements.pickle` 由仿真器直接写入各样本目录。`benchmark_observations/` 下的观测工作簿和真值 CSV 也不在这 11 份缓存中。压力差、修正压力差和训练好的泵模型由[泄漏检测流程](../leak_detection/methods/目录结构与复现说明.md)生成，默认保存在 `experimental_results/leak_detection/`。
@@ -817,7 +814,7 @@ import pandas as pd
 from wdn_ld.datasets.data_preprocessing.measurements import read_dataset
 from wdn_ld.leak_detection.methods.paths import prepared_input, simulation_input
 
-name = "PUMP_DMA_C"
+name = "pump_calibration_AB"
 scene = simulation_input(name)
 tables = read_dataset(scene.parent, name)
 print(prepared_input(f"{name}.pickle"))
@@ -861,23 +858,6 @@ for filename in sorted(PREPROCESSING_INPUTS):
 ```
 
 单漏和多漏批量仿真的压力差与漏量由定位代码汇总到 `leak_localization/cache/`。管段响应模板、灵敏度矩阵和聚类表位于 `experimental_results/leak_localization/`，详见[定位实验数据](../experimental_results/leak_localization/README.md)。
-
-## 泵响应验证
-
-`datasets/hydraulic_validation/` 保存两份配套的本地 CSV。两表首列都是时间，覆盖 2018 年 1 月 1 日至 1 月 18 日零时，每 5 分钟一个采样点，共 4,903 行。
-
-| 文件 | 数据列 | 作用 |
-| --- | --- | --- |
-| `pumps_diff_Q.csv` | `PUMP_1` | 提供泵流量差，供模型预测泵引起的压力变化。 |
-| `sensors_diff_P.csv` | AB 区 30 个压力传感器 | 提供待修正的压力差，与模型预测值按时间和测点对应。 |
-
-[验证脚本](../leak_detection/methods/dynamic_hydraulic_feature_correction/validation.py)读取已训练的 [`PUMP_AB_model.pickle`](../experimental_results/leak_detection/README.md#泵响应模型)，逐测点扣除预测的泵响应。在仓库根目录运行下面的命令即可检查修正结果的形状。
-
-```powershell
-python -c "from wdn_ld.leak_detection.methods.dynamic_hydraulic_feature_correction.validation import validate_ab_pump_response; print(validate_ab_pump_response().shape)"
-```
-
-两份表只用于这项验证。训练模型使用 `PUMP_DMA_AB`、`PUMP_DMA_C` 及 2018 无漏基线的测量缓存。验证表不随 Git 分发，使用外部数据根时放在 `<WDN_DATA_ROOT>/hydraulic_validation/`。历史试验保存在本地 `datasets/history/`。
 
 ## 外部基准
 

@@ -1,4 +1,4 @@
-"""Exercise preprocessing in an isolated repository without historical data."""
+"""Exercise preprocessing, pressure features and leakage truth without historical data."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -6,9 +6,11 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from wdn_ld.leak_detection.methods import paths
-from wdn_ld.leak_detection.methods.assemble import PRESSURE_STEMS, assemble_benchmark_inputs, write_pressure
+from wdn_ld.datasets.data_preprocessing.leakage_truth import merge_leakage_demands
 from wdn_ld.datasets.data_preprocessing.measurements import read_dataset
+from wdn_ld.datasets.l_town.metadata import DMA_AB_sensors, DMA_C_sensors
+from wdn_ld.leak_detection.methods import paths
+from wdn_ld.leak_detection.methods.dynamic_hydraulic_feature_correction import pressure_correction_workflow as workflow
 
 
 class PreprocessingTests(unittest.TestCase):
@@ -27,11 +29,9 @@ class PreprocessingTests(unittest.TestCase):
         for filename, group in (
             ("leak_dataset_2019.pickle", "annual_simulation_cache"),
             ("no_leak_dataset_2018.pickle", "hydraulic_baselines"),
-            ("PUMP_DMA_AB.pickle", "pump_response_calibration"),
-            ("PUMP_DMA_C.pickle", "pump_response_calibration"),
+            ("pump_calibration_AB.pickle", "pump_response_calibration"),
+            ("pump_calibration_C.pickle", "pump_response_calibration"),
             ("strong_weak_leak_masking.pickle", "hydraulic_validation"),
-            ("real_pressure_2018.pickle", "pressure_features"),
-            ("fix_pressure.pickle", "pressure_features"),
         ):
             with self.subTest(filename=filename):
                 history = self.root / "datasets/data_preprocessing/historical" / group / filename
@@ -45,43 +45,12 @@ class PreprocessingTests(unittest.TestCase):
                 old.touch()
                 self.assertEqual(paths.prepared_input(filename), old)
                 output = paths.prepared_output(filename)
-                renamed = {
-                    "real_pressure_2018.pickle": "real_dataset_2018_pressure_diff.pickle",
-                    "fix_pressure.pickle": "leak_dataset_2018_2019_corrected_pressure_diff.pickle",
-                }.get(filename, filename)
-                folder = self.results if group == "pressure_features" else self.output
-                self.assertEqual(output, folder / renamed)
+                self.assertEqual(output, self.output / filename)
                 output.touch()
                 self.assertEqual(paths.prepared_input(filename), output)
-                self.assertEqual(paths.prepared_input(renamed), output)
-                with patch.object(paths, "RUN_ID", "other"):
-                    self.assertEqual(paths.prepared_output(renamed), output)
-                    self.assertEqual(paths.prepared_input(filename), output)
-        self.assertEqual(paths.prepared_output("PUMP_C_model.pickle"),
-                         self.results / "PUMP_C_model.pickle")
 
-    def test_flat_project_source_and_external_override(self):
-        source = self.root / "datasets/data_preprocessing/real_dataset_2019_pressure_diff.pickle"
-        source.parent.mkdir(parents=True)
-        source.write_bytes(b"original")
-        self.assertEqual(paths.prepared_input("real_pressure_2019.pickle"), source)
-        write_pressure("real_pressure", pd.DataFrame({"n1": [1]}), year=2019)
-        self.assertEqual(paths.prepared_input(source.name), self.results / source.name)
-        self.assertEqual(source.read_bytes(), b"original")
-        self.assertFalse(self.output.exists())
-        self.assertFalse((self.results / "runs").exists())
-        self.assertFalse((self.results / "historical").exists())
-
-    def test_failed_refresh_does_not_damage_previous_pickle(self):
-        name = "fix_pressure"
-        write_pressure(name, [1, 2], year=2019)
-        with patch("pickle.dump", side_effect=OSError("interrupted")):
-            with self.assertRaises(OSError):
-                write_pressure(name, [3], year=2019)
-        self.assertEqual(pd.read_pickle(paths.prepared_input("fix_pressure_2019.pickle")), [1, 2])
-
-    def test_workbook_and_pressure_round_trip(self):
-        for scenario in ("PUMP_DMA_C", "custom"):
+    def test_workbook_round_trip_and_cache(self):
+        for scenario in ("pump_calibration_AB", "custom"):
             with self.subTest(scenario=scenario):
                 src = self.root / "workbooks" / scenario
                 src.mkdir(parents=True)
@@ -90,50 +59,91 @@ class PreprocessingTests(unittest.TestCase):
                 read_dataset(src.parent, scenario)
                 cache = self.output / f"{scenario}.pickle"
                 pd.testing.assert_frame_equal(pd.read_pickle(cache)["Flows (m3_h)"], table)
-                # The cache remains usable without the source workbook.
                 loaded = read_dataset(self.root / "absent", scenario)
                 pd.testing.assert_frame_equal(loaded["Flows (m3_h)"], table)
 
-        pressure = pd.DataFrame({"n1": [5, 6]})
-        write_pressure("fix_pressure", pressure, year=2019)
-        path = self.results / "leak_dataset_2019_corrected_pressure_diff.pickle"
-        pd.testing.assert_frame_equal(pd.read_pickle(path), pressure)
-        self.assertEqual({f.name for f in self.output.iterdir()}, {"PUMP_DMA_C.pickle", "custom.pickle"})
+    def test_pressure_artifact_names_and_no_legacy_aliases(self):
+        for network in ("ideal", "real"):
+            for year in (2018, 2019, None):
+                for status in ("raw", "corrected"):
+                    name = paths.pressure_filename(network, year, status)
+                    self.assertTrue(name.startswith(f"pressure_diff_{network}_"))
+                    self.assertEqual(paths.prepared_output(name), self.results / name)
+        with self.assertRaises(ValueError):
+            paths.pressure_filename("model", 2018, "raw")
+        with self.assertRaises(ValueError):
+            paths.pressure_filename("ideal", 2018, "smoothed")
+        with self.assertRaises(ValueError):
+            paths.prepared_input("leak_dataset_2018_pressure_diff.pickle")
 
-    def test_existing_pump_models_and_training_destination(self):
-        from wdn_ld.leak_detection.methods.dynamic_hydraulic_feature_correction import workflow
+    def test_combine_pressure_features_and_truth_merge(self):
+        for network in ("ideal", "real"):
+            for year in (2018, 2019):
+                for status in ("raw", "corrected"):
+                    pd.to_pickle(
+                        pd.DataFrame({"n1": [year]}),
+                        paths.prepared_output(paths.pressure_filename(network, year, status)),
+                    )
+        outputs = workflow.combine_pressure_features(export_pressure_csv=True)
+        self.assertEqual(len(outputs), 4)
+        self.assertEqual(len(list(self.results.glob("*.pickle"))), 12)
+        self.assertEqual(len(list(self.results.glob("*.csv"))), 4)
+        for network in ("ideal", "real"):
+            for status in ("raw", "corrected"):
+                combined = paths.prepared_input(paths.pressure_filename(network, None, status))
+                self.assertEqual(pd.read_pickle(combined)["n1"].tolist(), [2018, 2019])
+                self.assertTrue(combined.with_suffix(".csv").is_file())
 
-        filename = "PUMP_AB_model.pickle"
-        previous = self.root / "experimental_results/historical/pump_response_models" / filename
-        previous.parent.mkdir(parents=True)
-        pd.to_pickle({"n1": "saved"}, previous)
-        self.assertEqual(paths.prepared_input(filename), previous)
-        with patch.object(workflow, "DMA_C_sensors", ["n2"]), \
-                patch.object(workflow, "get_dataset", return_value=(None, None, [1], {"n2": [2]})), \
-                patch.object(workflow, "train_pump_model", return_value="fitted") as train:
-            expected = {"n1": "saved", "n2": "fitted"}
-            self.assertEqual(workflow.load_pump_models(), expected)
-            self.assertEqual(workflow.load_pump_models(), expected)
-            train.assert_called_once_with([2], [1])
-        self.assertEqual(pd.read_pickle(self.results / "PUMP_C_model.pickle"), {"n2": "fitted"})
-        self.assertFalse(self.output.exists())
-
-    def test_prepare_keeps_measurements_separate(self):
         observations = self.root / "observations"
         truth = observations / "leakage_ground_truth"
         truth.mkdir(parents=True)
         for year in (2018, 2019):
-            table = pd.DataFrame({"n1": [year]})
-            table.to_csv(truth / f"{year}_leak_demand.csv", index=False)
-            for stem in PRESSURE_STEMS:
-                write_pressure(stem, table, year=year)
+            pd.DataFrame({"n1": [year]}).to_csv(truth / f"{year}_leak_demand.csv", index=False)
         with patch.object(paths, "OBSERVATIONS", observations):
-            assemble_benchmark_inputs(export_pressure_csv=True)
-        self.assertFalse(self.output.exists())
-        self.assertEqual(len(list(self.results.glob("*.pickle"))), 12)
-        self.assertEqual(len(list(self.results.glob("*.csv"))), 4)
-        for stem in PRESSURE_STEMS:
-            combined = self.results / paths.pressure_filename(stem)
-            self.assertEqual(pd.read_pickle(combined)["n1"].tolist(), [2018, 2019])
-            self.assertTrue(combined.with_suffix(".csv").is_file())
-        self.assertTrue(paths.prepared_input("leak_demands.csv").is_file())
+            merge_leakage_demands()
+        demands = pd.read_csv(paths.prepared_input("leak_demands.csv"))
+        self.assertEqual(demands["n1"].tolist(), [2018, 2019])
+        self.assertFalse((self.output / "leak_demands.csv").exists())
+
+    def test_existing_pump_model_is_reused(self):
+        filename = "pump_response_model_AB.pickle"
+        previous = self.root / "experimental_results/historical/pump_response_models" / filename
+        previous.parent.mkdir(parents=True)
+        pd.to_pickle({"n1": "saved"}, previous)
+        self.assertEqual(paths.prepared_input(filename), previous)
+        with patch.object(workflow, "_read_measurements",
+                          side_effect=AssertionError("reused model should not read data")):
+            self.assertEqual(workflow.prepare_pump_models("AB"), {"n1": "saved"})
+
+    def test_pump_model_training_uses_cross_zone_cache(self):
+        for zone, sensors, calibration in (
+            ("AB", DMA_AB_sensors, "pump_calibration_AB"),
+            ("C", DMA_C_sensors, "pump_calibration_C"),
+        ):
+            with self.subTest(zone=zone):
+                read_names = []
+
+                def fake_read(name):
+                    read_names.append(name)
+                    return {"name": name}
+
+                recorded = {}
+
+                def fake_train(reference, calibration_data, target_sensors):
+                    recorded.update(
+                        reference=reference["name"],
+                        calibration=calibration_data["name"],
+                        sensors=list(target_sensors),
+                    )
+                    return {"fitted": zone}, {}
+
+                with patch.object(workflow, "_read_measurements", side_effect=fake_read), \
+                        patch.object(workflow, "train_pump_models", side_effect=fake_train):
+                    models = workflow.prepare_pump_models(zone)
+                self.assertEqual(models, {"fitted": zone})
+                self.assertEqual(read_names, ["no_leak_dataset_2018", calibration])
+                self.assertEqual(recorded["reference"], "no_leak_dataset_2018")
+                self.assertEqual(recorded["calibration"], calibration)
+                self.assertEqual(recorded["sensors"], list(sensors))
+                target = self.results / f"pump_response_model_{zone}.pickle"
+                self.assertEqual(pd.read_pickle(target), {"fitted": zone})

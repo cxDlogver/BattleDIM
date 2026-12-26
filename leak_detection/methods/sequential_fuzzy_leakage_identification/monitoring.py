@@ -3,7 +3,7 @@
 import pickle
 
 from wdn_ld.leak_detection.methods.ablation_studies.detectors import run_no_fis, run_no_state
-from wdn_ld.leak_detection.methods.benchmark import DMA_AB_sensors, DMA_C_sensors
+from wdn_ld.datasets.l_town.metadata import DMA_AB_sensors, DMA_C_sensors
 from wdn_ld.leak_detection.methods.paths import handoff_output, prepared_input
 from wdn_ld.leak_detection.methods.rfloma.cases import CASES, ZONES
 

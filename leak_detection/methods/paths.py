@@ -60,42 +60,41 @@ LOCALIZATION_ARTIFACTS = {
     "sensor_sort.pickle", "Sensitivity_Matrix.pickle", "sensor_max.pickle",
     "pipe_clusters.csv", "cluster_sensitivity_vectors.csv",
 }
-VALIDATION_TABLES = {"pumps_diff_Q.csv", "sensors_diff_P.csv"}
 GROUND_TRUTH = {"2018_leak_demand.csv", "2019_leak_demand.csv"}
 MASKING_SCENARIO = "strong_weak_leak_masking"
 _LEGACY_MASKING_SCENARIO = "pressure_reset"
-PRESSURE_FEATURES = {
-    "pressure": ("leak_dataset", "pressure_diff"),
-    "fix_pressure": ("leak_dataset", "corrected_pressure_diff"),
-    "real_pressure": ("real_dataset", "pressure_diff"),
-    "real_fix_pressure": ("real_dataset", "corrected_pressure_diff"),
-}
+PRESSURE_NETWORKS = ("ideal", "real")
+PRESSURE_PERIODS = ("2018", "2019", "2018_2019")
+PRESSURE_STATUSES = ("raw", "corrected")
 
 
-def pressure_filename(stem, year=None):
-    """Name a pressure difference after its leaking scenario and time span."""
-    source, feature = PRESSURE_FEATURES[stem]
+def pressure_filename(network, year=None, status="raw"):
+    """Name a pressure difference by network, time span and correction status."""
+    if network not in PRESSURE_NETWORKS:
+        raise ValueError(f"Unknown pressure network: {network}")
+    if status not in PRESSURE_STATUSES:
+        raise ValueError(f"Unknown pressure status: {status}")
     period = "2018_2019" if year is None else str(year)
-    return f"{source}_{period}_{feature}.pickle"
+    if period not in PRESSURE_PERIODS:
+        raise ValueError(f"Unsupported pressure period: {period}")
+    return f"pressure_diff_{network}_{period}_{status}.pickle"
 
 
-# Accept existing callers and older caches with names like fix_pressure_2018.
-_PRESSURE_ALIASES = {
-    f"{stem}{suffix}.pickle": pressure_filename(stem, year)
-    for stem in PRESSURE_FEATURES
-    for year, suffix in ((None, ""), (2018, "_2018"), (2019, "_2019"))
-}
 _ARTIFACT_ALIASES = {
-    **_PRESSURE_ALIASES,
     f"{_LEGACY_MASKING_SCENARIO}.pickle": f"{MASKING_SCENARIO}.pickle",
 }
 _LEGACY_NAMES = {new: old for old, new in _ARTIFACT_ALIASES.items()}
 
 # Groups are used only to locate copies made before the flat layout.
 DETECTION_ARTIFACTS = {
-    **{name: "pressure_features" for name in _PRESSURE_ALIASES.values()},
-    "PUMP_AB_model.pickle": "pump_response_models",
-    "PUMP_C_model.pickle": "pump_response_models",
+    **{
+        pressure_filename(network, year, status): "pressure_features"
+        for network in PRESSURE_NETWORKS
+        for year in (2018, 2019, None)
+        for status in PRESSURE_STATUSES
+    },
+    "pump_response_model_AB.pickle": "pump_response_models",
+    "pump_response_model_C.pickle": "pump_response_models",
 }
 PREPROCESSING_INPUTS = {
     **{
@@ -104,8 +103,8 @@ PREPROCESSING_INPUTS = {
         for year in (2018, 2019)
     },
     "no_leak_dataset_2018.pickle": "hydraulic_baselines",
-    "PUMP_DMA_AB.pickle": "pump_response_calibration",
-    "PUMP_DMA_C.pickle": "pump_response_calibration",
+    "pump_calibration_AB.pickle": "pump_response_calibration",
+    "pump_calibration_C.pickle": "pump_response_calibration",
     f"{MASKING_SCENARIO}.pickle": "hydraulic_validation",
 }
 
@@ -114,8 +113,6 @@ def _dataset_input(name):
     """Fixed data and archived experiments are read-only under WDN_DATA_ROOT."""
     if str(name) in GROUND_TRUTH:
         return _isolated_path(OBSERVATIONS, "leakage_ground_truth", name)
-    if str(name) in VALIDATION_TABLES:
-        return _isolated_path(DATA_ROOT, "hydraulic_validation", name)
     if name.parts and name.parts[0] == "pump_response_trials":
         return _isolated_path(DATA_ROOT, "history", DETECTION, name)
     if str(name) in {"leakage_center.pickle", "pipe_values_fix", "pipe_values_no_fix",
@@ -215,10 +212,6 @@ def _prepared_artifact(filename, preprocessing_group=None):
         return LOCALIZATION_CACHE, name
     if str(name) in LOCALIZATION_ARTIFACTS:
         return LOCALIZATION_RESULTS, name
-    if len(name.parts) == 1 and name.suffix == ".csv":
-        # Historical preparation scripts also export the original CSV names.
-        if name.with_suffix(".pickle").name in _PRESSURE_ALIASES:
-            return DETECTION_RESULTS, name
     raise ValueError(f"Unknown prepared file: {name}")
 
 

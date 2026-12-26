@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from wdn_ld.leak_detection.methods import paths
-from wdn_ld.leak_detection.methods.benchmark import DMA_AB_sensors, DMA_C_sensors
+from wdn_ld.datasets.l_town.metadata import DMA_AB_sensors, DMA_C_sensors
 from wdn_ld.datasets.data_preprocessing.measurements import read_dataset, time_indexed
 from wdn_ld.datasets.l_town.scenario_generation.simulation import annual
 from wdn_ld.datasets.l_town.scenario_generation.simulation.generate_annual import annual_plan
@@ -19,7 +19,7 @@ def scenario_plan():
     """Use the same INP overrides and no-leak flags as generate-annual."""
     plan = {name: (config, network, leakage)
             for config, name, network, leakage in annual_plan()}
-    for name in ("PUMP_DMA_AB", "PUMP_DMA_C", paths.MASKING_SCENARIO):
+    for name in ("pump_calibration_C", "pump_calibration_AB", paths.MASKING_SCENARIO):
         plan[name] = (f"{name}.yalm", None, None)
     if {f"{name}.pickle" for name in plan} != set(paths.PREPROCESSING_INPUTS):
         raise ValueError("The simulation plan and preprocessing cache names disagree.")

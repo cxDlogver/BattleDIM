@@ -4,16 +4,16 @@ import multiprocessing as mp
 import os
 import pickle
 from copy import deepcopy
-from wdn_ld.leak_detection.methods.benchmark import (DMA_AB_sensors, DMA_C_sensors,
+from wdn_ld.datasets.l_town.metadata import (DMA_AB_sensors, DMA_C_sensors,
                               leak_2018_data, leak_2019_data)
 from wdn_ld.leak_detection.methods.paths import DETECTION, output_directory, prepared_input, pressure_filename
 from wdn_ld.leak_detection.methods.rfloma.diagnostics import ConcurrentLeakDiagnostic as Main
 
 
 
-with open(prepared_input(pressure_filename("fix_pressure", 2018)), "rb") as f:
+with open(prepared_input(pressure_filename("ideal", 2018, "corrected")), "rb") as f:
     fix_pressure_2018 = pickle.load(f)
-with open(prepared_input(pressure_filename("fix_pressure", 2019)), "rb") as f:
+with open(prepared_input(pressure_filename("ideal", 2019, "corrected")), "rb") as f:
     fix_pressure_2019 = pickle.load(f)
 
 

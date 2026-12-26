@@ -1,7 +1,7 @@
 import os
 import pickle
 from pathlib import Path
-from wdn_ld.leak_detection.methods.benchmark import DMA_AB_sensors, DMA_C_sensors
+from wdn_ld.datasets.l_town.metadata import DMA_AB_sensors, DMA_C_sensors
 from wdn_ld.leak_detection.methods.paths import (
     localization_cache_pair, prepared_input, prepared_output, save_pickle, simulation_input,
 )

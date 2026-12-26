@@ -5,7 +5,7 @@ import pandas as pd
 import pickle
 import wntr
 from pathlib import Path
-from wdn_ld.leak_detection.methods.benchmark import DMA_AB_sensors, DMA_C_sensors
+from wdn_ld.datasets.l_town.metadata import DMA_AB_sensors, DMA_C_sensors
 from wdn_ld.leak_detection.methods.localization_evaluation.geometry import get_coordinate
 from wdn_ld.leak_detection.methods.localization_evaluation.scoring import (
     calculate_economic_value,

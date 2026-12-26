@@ -24,7 +24,7 @@ class DetectionCacheTests(unittest.TestCase):
             self.assertEqual(path, self.cache / filename)
             path.touch()
             self.assertEqual(paths.prepared_input(filename), path)
-        for filename in ("PUMP_C_model.pickle", "leak_dataset_2018_pressure_diff.pickle"):
+        for filename in ("pump_response_model_AB.pickle", "pressure_diff_ideal_2018_raw.pickle"):
             self.assertEqual(paths.prepared_output(filename),
                              self.out / "experimental_results/leak_detection" / filename)
         self.assertEqual(paths.prepared_output("Sensitivity_Matrix.pickle"),

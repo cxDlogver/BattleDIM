@@ -1,13 +1,15 @@
 """Metadata regression checks; no WNTR simulation or historical data required."""
+import subprocess
+import sys
 import unittest
 
-from wdn_ld.leak_detection.methods.benchmark import (
+from wdn_ld.datasets.l_town.metadata import (
     DMA_AB_sensors, DMA_C_sensors, annual_events, leak_2018_data,
     leak_2019_data, leak_data, load_annual_config, merge_events,
 )
 
 
-class BenchmarkTests(unittest.TestCase):
+class MetadataTests(unittest.TestCase):
     def test_annual_event_counts_and_order(self):
         self.assertEqual(len(leak_2018_data), 14)
         self.assertEqual(len(leak_2019_data), 23)
@@ -34,6 +36,21 @@ class BenchmarkTests(unittest.TestCase):
         for year in (2018, 2019):
             self.assertEqual(set(DMA_AB_sensors + DMA_C_sensors),
                              set(load_annual_config(year)["pressure_sensors"]))
+
+    def test_sensor_access_does_not_load_annual_configs(self):
+        code = "\n".join([
+            "import importlib",
+            "from unittest.mock import patch",
+            "from wdn_ld.datasets.l_town import metadata",
+            "metadata = importlib.reload(metadata)",
+            "with patch.object(metadata, 'load_annual_config',",
+            "                  side_effect=AssertionError('YAML read during sensor access')):",
+            "    assert len(metadata.DMA_AB_sensors) == 30",
+            "    assert metadata.DMA_C_sensors == ['n1', 'n4', 'n31']",
+            "    assert metadata.merge_events([], []) == []",
+        ])
+        result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
 
 if __name__ == "__main__":

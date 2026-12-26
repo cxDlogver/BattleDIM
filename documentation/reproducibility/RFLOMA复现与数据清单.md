@@ -17,10 +17,10 @@
 
 | 代码位置 | 读写与职责 |
 | --- | --- |
-| [data_preprocessing/](../../datasets/data_preprocessing/) | 将仿真工作簿转换为同名场景的测量缓存。 |
-| [assemble.py](../../leak_detection/methods/assemble.py) | 保存年度压力差和修正压力差，分别拼接两年的压力表和漏量真值。 |
-| [dynamic_hydraulic_feature_correction/](../../leak_detection/methods/dynamic_hydraulic_feature_correction/) | 计算并扣除泵响应，按 SFLI 反馈更新已有泄漏的压力基线。 |
-| [sequential_fuzzy_leakage_identification/](../../leak_detection/methods/sequential_fuzzy_leakage_identification/) | 运行多尺度模糊推理和门控累积，写出 AB/C 告警日、日压力及告警压力。 |
+| [data_preprocessing/](../../datasets/data_preprocessing/) | 将仿真工作簿转换为同名场景的测量缓存，并合并漏量真值。 |
+| [pressure_correction_workflow.py](../../leak_detection/methods/dynamic_hydraulic_feature_correction/pressure_correction_workflow.py) · [leakage_truth.py](../../datasets/data_preprocessing/leakage_truth.py) | 生成年度与跨年压力差表，并合并两年漏量真值。 |
+| [dynamic_hydraulic_feature_correction/](../../leak_detection/methods/dynamic_hydraulic_feature_correction/) | 训练泵响应模型并计算/扣除泵响应压力。 |
+| [sequential_fuzzy_leakage_identification/](../../leak_detection/methods/sequential_fuzzy_leakage_identification/) | 运行多尺度模糊推理和门控累积，按反馈更新压力基线，写出 AB/C 告警日、日压力及告警压力。 |
 | [localization_evaluation/](../../leak_detection/methods/localization_evaluation/) | 从告警压力匹配单管模板，计算重心和真实事件命中，生成定位明细和合并评分。 |
 | [ablation_studies/](../../leak_detection/methods/ablation_studies/) | 管理消融组顺序和表头，提供传统 CUSUM 与关闭噪声容忍的检测变体。 |
 
@@ -29,10 +29,10 @@
 | 层级 | 正式数据 | 加工和用途 |
 | --- | --- | --- |
 | 水力模型 | `L-TOWN_v2_Model.inp`、`L-TOWN_v2_Real.inp`及关闭水泵对照模型 `L-TOWN_v2_Model_PumpOff.inp` | 原标称模型为按 T1 水位自动启停的 Ideal Model，用于两年主实验与消融；PumpOff 保留相同管网参数但将 PUMP_1 初始状态设为关闭并移除两条启停规则。两年迁移与单年入口使用 Real Model 管网坐标。 [管网模型](../../datasets/l_town/network_models/) |
-| 基准观测与真值 | `2018_real_leak.xlsx`、`2019_SCADA.xlsx`；`2018_leak_demand.csv`、`2019_leak_demand.csv` | SCADA 工作簿和原始真值是基准证据。两年的流量序列拼接并对空列补零，生成两年评分用 `leak_demands.csv`。事件时段由公共 `benchmark.py` 从两份年度 YAML 提取，按连续时间边界合并为 `leak_data`；单年事件为 `leak_2019_data`。 [基准观测](../../datasets/l_town/benchmark_observations/) · [真值](../../datasets/l_town/benchmark_observations/leakage_ground_truth/) · [事件定义](../../leak_detection/methods/benchmark.py) |
+| 基准观测与真值 | `2018_real_leak.xlsx`、`2019_SCADA.xlsx`；`2018_leak_demand.csv`、`2019_leak_demand.csv` | SCADA 工作簿和原始真值是基准证据。两年的流量序列拼接并对空列补零，生成两年评分用 `leak_demands.csv`。事件时段由公共 [metadata.py](../../datasets/l_town/metadata.py) 按需从两份年度 YAML 提取，按连续时间边界合并为 `leak_data`；单年事件为 `leak_2019_data`。 [基准观测](../../datasets/l_town/benchmark_observations/) · [真值](../../datasets/l_town/benchmark_observations/leakage_ground_truth/) · |
 | 年度有漏、无漏工况 | Ideal 的 `(no_)leak_dataset_{2018,2019}`，Real 的 `real_(no_)dataset_{2018,2019}` | 仿真工作簿保存在各场景的 `Measurements.xlsx`。按工作表缓存为 pickle 供压力建模。2018 无漏缓存由检测与定位共用。 [仿真场景](../../datasets/l_town/simulated_scenarios/) · [年度缓存与共享无漏基线](../../datasets/data_preprocessing/) |
-| 泵修正与水力验证 | `PUMP_DMA_AB.pickle`、`PUMP_DMA_C.pickle`、`PUMP_AB_model.pickle`、`PUMP_C_model.pickle`；`strong_weak_leak_masking.pickle` 和两份泵响应验证表 | 前两份是工况差分与回归训练的输入，随后两份是已拟合的随机森林。[双漏场景](../../datasets/l_town/simulated_scenarios/strong_weak_leak_masking/)用于验证压力校正能否识别被强漏 `p461` 遮蔽的弱漏 `p427`。 [校准与验证输入](../../datasets/data_preprocessing/) · [泵响应模型](../../experimental_results/leak_detection/README.md) · [AB 区泵响应验证表](../../datasets/README.md#泵响应验证) |
-| 实验压力 | `<有漏场景>_pressure_diff.pickle`、`<有漏场景>_corrected_pressure_diff.pickle` | 前者是同年无漏基线减有漏压力，后者再扣除泵响应预测。`2018_2019` 表示两年合并。压力表按 15 分钟采样，检测时逐日聚合。 压力表与两个泵模型均位于 `experimental_results/leak_detection/`。[检测实验说明](../../leak_detection/methods/目录结构与复现说明.md) |
+| 泵响应校准与修正 | `pump_calibration_C.pickle`、`pump_calibration_AB.pickle`、`pump_response_model_AB.pickle`、`pump_response_model_C.pickle`；`strong_weak_leak_masking.pickle` | 前两份是工况差分与回归训练的输入，随后两份是已拟合的随机森林。[双漏场景](../../datasets/l_town/simulated_scenarios/strong_weak_leak_masking/)用于验证压力校正能否识别被强漏 `p461` 遮蔽的弱漏 `p427`。 [校准与验证输入](../../datasets/data_preprocessing/) · [泵响应模型](../../experimental_results/leak_detection/README.md) · |
+| 实验压力 | `pressure_diff_<network>_<period>_<status>.pickle` | `raw` 为同年无漏基线减有漏压力，`corrected` 再扣除泵响应预测；`period` 可取 `2018`、`2019`、`2018_2019`。压力表按 15 分钟采样，检测时逐日聚合。压力表与两个泵模型均位于 `experimental_results/leak_detection/`。[检测实验说明](../../leak_detection/methods/目录结构与复现说明.md) |
 | 评分与空间模板 | `leak_demands.csv`、`sensor_sort.pickle` | `prepare` 将两年漏量真值合并到 `leak_detection/cache/`。定位评估读取 `experimental_results/leak_localization/` 下的单管响应模板，详见[定位实验数据](../../experimental_results/leak_localization/README.md)。 |
 
 ## 七组实验的代码和产物
@@ -41,13 +41,13 @@
 
 | 命令组 | 压力输入 | 相对于基准的实验操作 | 文件前缀 |
 | --- | --- | --- | --- |
-| `baseline` | `leak_dataset_2018_2019_corrected_pressure_diff.pickle` | 完整 RFLOMA，Ideal Model，两年事件 | 无 |
-| `no-correction` | `leak_dataset_2018_2019_pressure_diff.pickle` | 用泵校正前的压力差运行同一检测器 | `no_cor_` |
-| `no-removal` | `leak_dataset_2018_2019_corrected_pressure_diff.pickle` | 检测阶段保留原告警，将告警日的定位输入换为未做事件基线反馈的日均压力。该历史对照测量空间输入变化后的联合命中率。 | `no_re_` |
-| `no-fis` | `leak_dataset_2018_2019_corrected_pressure_diff.pickle` | 用单侧传统 CUSUM 代替状态门控的 SFLI | `no_fis_` |
-| `no-state` | `leak_dataset_2018_2019_corrected_pressure_diff.pickle` | 关闭持续泄漏中的短暂噪声容忍，作为单独补充对照 | `no_state_` |
-| `transfer` | `real_dataset_2018_2019_corrected_pressure_diff.pickle` | Real Model 两年迁移 | `real_` |
-| `2019` | `leak_dataset_2019_corrected_pressure_diff.pickle` | 单年压力与 Real Model 管网，使用 23 个事件及单年漏量真值 | `2019_` |
+| `baseline` | `pressure_diff_ideal_2018_2019_corrected.pickle` | 完整 RFLOMA，Ideal Model，两年事件 | 无 |
+| `no-correction` | `pressure_diff_ideal_2018_2019_raw.pickle` | 用泵校正前的压力差运行同一检测器 | `no_cor_` |
+| `no-removal` | `pressure_diff_ideal_2018_2019_corrected.pickle` | 检测阶段保留原告警，将告警日的定位输入换为未做事件基线反馈的日均压力。该历史对照测量空间输入变化后的联合命中率。 | `no_re_` |
+| `no-fis` | `pressure_diff_ideal_2018_2019_corrected.pickle` | 用单侧传统 CUSUM 代替状态门控的 SFLI | `no_fis_` |
+| `no-state` | `pressure_diff_ideal_2018_2019_corrected.pickle` | 关闭持续泄漏中的短暂噪声容忍，作为单独补充对照 | `no_state_` |
+| `transfer` | `pressure_diff_real_2018_2019_corrected.pickle` | Real Model 两年迁移 | `real_` |
+| `2019` | `pressure_diff_ideal_2019_corrected.pickle` | 单年压力与 Real Model 管网，使用 23 个事件及单年漏量真值 | `2019_` |
 
 每个前缀对应三层结果。历史路径使用 `historical/`，新运行在同一位置的 `runs/<run_id>/` 写入。
 

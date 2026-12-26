@@ -2,7 +2,7 @@
 
 import numpy as np
 import pandas as pd
-from wdn_ld.leak_detection.methods.dynamic_hydraulic_feature_correction.baseline_feedback import apply_baseline_feedback
+from wdn_ld.leak_detection.methods.sequential_fuzzy_leakage_identification.baseline_feedback import apply_baseline_feedback
 from wdn_ld.leak_detection.methods.sequential_fuzzy_leakage_identification.fuzzy_inference import (
     LeakageFIS,
     compute_multiscale_features,
