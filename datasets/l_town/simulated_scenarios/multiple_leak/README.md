@@ -19,14 +19,16 @@
 ```powershell
 python -m pip install -e .
 $env:WDN_RUN_ID = "multi-replay"
-python -m wdn_ld.simulation.multiple_leak --all --dry-run
-python -m wdn_ld.simulation.multiple_leak --all --count 3 --id 0 --type both
+python -m wdn_ld.datasets.l_town.scenario_generation.simulation.multiple_leak --all --dry-run
+python -m wdn_ld.datasets.l_town.scenario_generation.simulation.multiple_leak --all --count 3 --id 0 --type both
 ```
 
 `--count` 表示泄漏管道数，`--id` 在每种管道数量和泄漏类型下分别编号。按清单生成全部 4,005 个样本时，测量和泄漏文件约占 14.4 GiB。再次使用同一运行编号会跳过校验通过的样本。
 
 ```powershell
-python -m wdn_ld.simulation.multiple_leak --all --workers 2
+python -m wdn_ld.datasets.l_town.scenario_generation.simulation.multiple_leak --all --workers 2
 ```
 
 默认输出在 `datasets/l_town/simulated_scenarios/runs/multi-replay/multiple_leak/`。上述两个样本分别写入 `3/0/` 和 `3_abrupt/0/`。每个目录含 `Measurements.xlsx`、`Measurements.pickle`、各管道的 `Leak_<管道>.xlsx`、生效配置 `configuration.yalm` 和校验清单 `manifest.json`。生成新组合的方法见[随机抽样](../../../README.md#随机抽样)。
+
+SARLL 汇总这些样本与 2018 无漏基线，在 `leak_localization/cache/` 下保存 `multiple_leak_pressures.pickle` 和 `multiple_leak_demands.pickle`，分别用于读取多漏压力差和漏量真值。数据依赖及重建方法见[定位实验数据](../../../../experimental_results/leak_localization/README.md)。

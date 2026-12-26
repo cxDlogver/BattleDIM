@@ -1,5 +1,5 @@
 
-from wdn_ld.localization_evaluation.sparse_inversion import solve_sparse_weights_scaled
+from wdn_ld.leak_detection.methods.localization_evaluation.sparse_inversion import solve_sparse_weights_scaled
 import numpy as np
 import pandas as pd
 from typing import Dict, Any, Tuple

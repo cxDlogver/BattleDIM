@@ -1,8 +1,8 @@
 
 import pickle
 import wntr
-from wdn_ld.localization_evaluation.geometry import get_coordinate
-from wdn_ld.paths import NETWORKS, prepared_input, prepared_output
+from wdn_ld.leak_detection.methods.localization_evaluation.geometry import get_coordinate
+from wdn_ld.leak_detection.methods.paths import NETWORKS, prepared_input, prepared_output
 import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
@@ -1201,7 +1201,7 @@ if __name__ == "__main__":
 # # =======================
 # if __name__ == "__main__":
 #     import pickle
-#     from wdn_ld.localization_evaluation.geometry import NETWORKS, OBSERVATIONS, get_coordinate
+#     from wdn_ld.leak_detection.methods.localization_evaluation.geometry import NETWORKS, OBSERVATIONS, get_coordinate
 #     import wntr
 #
 #     # 1. 加载管网与坐标

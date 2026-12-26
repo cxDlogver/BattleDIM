@@ -6,9 +6,9 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from wdn_ld import paths
-from wdn_ld.assemble import PRESSURE_STEMS, assemble_benchmark_inputs, write_pressure
-from wdn_ld.data_preprocessing.measurements import read_dataset
+from wdn_ld.leak_detection.methods import paths
+from wdn_ld.leak_detection.methods.assemble import PRESSURE_STEMS, assemble_benchmark_inputs, write_pressure
+from wdn_ld.datasets.data_preprocessing.measurements import read_dataset
 
 
 class PreprocessingTests(unittest.TestCase):
@@ -101,7 +101,7 @@ class PreprocessingTests(unittest.TestCase):
         self.assertEqual({f.name for f in self.output.iterdir()}, {"PUMP_DMA_C.pickle", "custom.pickle"})
 
     def test_existing_pump_models_and_training_destination(self):
-        from wdn_ld.dynamic_hydraulic_feature_correction import workflow
+        from wdn_ld.leak_detection.methods.dynamic_hydraulic_feature_correction import workflow
 
         filename = "PUMP_AB_model.pickle"
         previous = self.root / "experimental_results/historical/pump_response_models" / filename

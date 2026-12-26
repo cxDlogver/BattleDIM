@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 
-from wdn_ld.paths import LOCALIZATION, historical_outputs, output_directory
+from wdn_ld.leak_detection.methods.paths import LOCALIZATION, historical_outputs, output_directory
 
 
 def lambda_sort_key(name: str) -> float:

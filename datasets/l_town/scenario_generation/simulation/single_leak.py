@@ -1,7 +1,7 @@
 """Generate specified pipes or reproduce the archived single-leak set."""
 import argparse
 
-from wdn_ld.simulation.batch_simulation import Case, add_options, historical_cases, run_cases
+from wdn_ld.datasets.l_town.scenario_generation.simulation.batch_simulation import Case, add_options, historical_cases, run_cases
 
 
 def main(argv=None):

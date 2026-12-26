@@ -25,23 +25,24 @@ dependencies = [
 [project.optional-dependencies]
 notebooks = ["ipykernel", "jupyterlab", "statsmodels"]
 
+# wdn_ld 包以 WDN_LD 仓库根目录为根，子包按各阶段目录层级定义。
 [tool.setuptools]
+package-dir = { "wdn_ld" = "." }
 packages = [
     "wdn_ld",
-    "wdn_ld.data_preprocessing",
-    "wdn_ld.dynamic_hydraulic_feature_correction",
-    "wdn_ld.sequential_fuzzy_leakage_identification",
-    "wdn_ld.localization_evaluation",
-    "wdn_ld.ablation_studies",
-    "wdn_ld.rfloma",
-    "wdn_ld.simulation",
-    "wdn_ld.sarll",
-    "wdn_ld.sarll.prototypes",
+    "wdn_ld.leak_detection",
+    "wdn_ld.leak_detection.methods",
+    "wdn_ld.leak_detection.methods.ablation_studies",
+    "wdn_ld.leak_detection.methods.dynamic_hydraulic_feature_correction",
+    "wdn_ld.leak_detection.methods.localization_evaluation",
+    "wdn_ld.leak_detection.methods.rfloma",
+    "wdn_ld.leak_detection.methods.sequential_fuzzy_leakage_identification",
+    "wdn_ld.leak_localization",
+    "wdn_ld.leak_localization.methods",
+    "wdn_ld.leak_localization.methods.sarll",
+    "wdn_ld.datasets",
+    "wdn_ld.datasets.data_preprocessing",
+    "wdn_ld.datasets.l_town",
+    "wdn_ld.datasets.l_town.scenario_generation",
+    "wdn_ld.datasets.l_town.scenario_generation.simulation",
 ]
-
-[tool.setuptools.package-dir]
-"" = "leak_detection/methods"
-"wdn_ld.data_preprocessing" = "datasets/data_preprocessing"
-"wdn_ld.simulation" = "datasets/l_town/scenario_generation/simulation"
-"wdn_ld.sarll" = "leak_localization/methods/sarll"
-"wdn_ld.sarll.prototypes" = "leak_localization/methods/history/prototypes"

@@ -3,9 +3,9 @@ import argparse
 import os
 from pathlib import Path
 
-from wdn_ld.benchmark import ANNUAL_CONFIGS
-from wdn_ld.paths import network_path, simulation_run_path
-from wdn_ld.simulation.annual import configured_events, load_config, run
+from wdn_ld.leak_detection.methods.benchmark import ANNUAL_CONFIGS
+from wdn_ld.leak_detection.methods.paths import network_path, simulation_run_path
+from wdn_ld.datasets.l_town.scenario_generation.simulation.annual import configured_events, load_config, run
 
 CONFIGS = ANNUAL_CONFIGS
 NETWORKS = {"Model": "L-TOWN_v2_Model.inp", "Real": "L-TOWN_v2_Real.inp"}

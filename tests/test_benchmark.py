@@ -1,7 +1,7 @@
 """Metadata regression checks; no WNTR simulation or historical data required."""
 import unittest
 
-from wdn_ld.benchmark import (
+from wdn_ld.leak_detection.methods.benchmark import (
     DMA_AB_sensors, DMA_C_sensors, annual_events, leak_2018_data,
     leak_2019_data, leak_data, load_annual_config, merge_events,
 )

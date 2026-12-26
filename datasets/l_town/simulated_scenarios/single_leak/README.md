@@ -18,14 +18,16 @@
 ```powershell
 python -m pip install -e .
 $env:WDN_RUN_ID = "single-replay"
-python -m wdn_ld simulate --all --dry-run
-python -m wdn_ld simulate --pipe p100 --type both
+python -m wdn_ld.leak_detection.methods simulate --all --dry-run
+python -m wdn_ld.leak_detection.methods simulate --pipe p100 --type both
 ```
 
 按清单生成全部 1,514 个样本时，测量和泄漏文件约占 9.1 GiB。可用 `--workers` 设置并行进程数，同一运行编号下会跳过校验通过的样本。
 
 ```powershell
-python -m wdn_ld simulate --all --workers 2
+python -m wdn_ld.leak_detection.methods simulate --all --workers 2
 ```
 
 默认输出在 `datasets/l_town/simulated_scenarios/runs/single-replay/single_leak/<管道>_<类型>/`。每个样本含 `Measurements.xlsx`、`Measurements.pickle`、`Leak_<管道>.xlsx`、生效配置 `configuration.yalm` 和校验清单 `manifest.json`。更改输出磁盘及读取方式见[数据集指南](../../../README.md#输出与读取)。
+
+灵敏度计算读取这些样本与 2018 无漏基线，在 `leak_localization/cache/` 下保存 `pipe_leak_pressures.pickle` 和 `pipe_leak_demands.pickle`，再生成传感器与管段的灵敏度矩阵。数据依赖及重建方法见[定位实验数据](../../../../experimental_results/leak_localization/README.md)。

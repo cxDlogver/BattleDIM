@@ -10,10 +10,10 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from wdn_ld import paths
-from wdn_ld.__main__ import main
-from wdn_ld.data_preprocessing.measurements import read_dataset
-from wdn_ld.simulation import annual, batch_simulation, multiple_leak
+from wdn_ld.leak_detection.methods import paths
+from wdn_ld.leak_detection.methods.__main__ import main
+from wdn_ld.datasets.data_preprocessing.measurements import read_dataset
+from wdn_ld.datasets.l_town.scenario_generation.simulation import annual, batch_simulation, multiple_leak
 
 
 class GenerationTests(unittest.TestCase):

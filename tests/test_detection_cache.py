@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from wdn_ld import paths
+from wdn_ld.leak_detection.methods import paths
 
 
 class DetectionCacheTests(unittest.TestCase):

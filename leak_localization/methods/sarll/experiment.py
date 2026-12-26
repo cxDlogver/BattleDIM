@@ -5,32 +5,31 @@ import pandas as pd
 import pickle
 import wntr
 from pathlib import Path
-from wdn_ld.benchmark import DMA_AB_sensors, DMA_C_sensors
-from wdn_ld.localization_evaluation.geometry import get_coordinate
-from wdn_ld.localization_evaluation.scoring import (
+from wdn_ld.leak_detection.methods.benchmark import DMA_AB_sensors, DMA_C_sensors
+from wdn_ld.leak_detection.methods.localization_evaluation.geometry import get_coordinate
+from wdn_ld.leak_detection.methods.localization_evaluation.scoring import (
     calculate_economic_value,
     generate_detection_correction,
 )
-from wdn_ld.localization_evaluation.sparse_inversion import (
+from wdn_ld.leak_detection.methods.localization_evaluation.sparse_inversion import (
     compute_leakage_center,
     leak_probability_cluster,
 )
-from wdn_ld.paths import (
+from wdn_ld.leak_detection.methods.paths import (
     LOCALIZATION,
     NETWORKS,
+    localization_cache_pair,
     output_directory,
     prepared_input,
     prepared_output,
+    save_pickle,
     simulation_input,
 )
 
 def read_multiple_leak_pressures():
-    if os.path.exists(prepared_input("multiple_leak_pressures.pickle")):
-        with open(prepared_input("multiple_leak_pressures.pickle"), "rb") as f:
-            multiple_leak_pressures = pickle.load(f)
-        with open(prepared_input("multiple_leak_demands.pickle"), "rb") as f:
-            multiple_leak_demands = pickle.load(f)
-        return multiple_leak_pressures, multiple_leak_demands
+    cached = localization_cache_pair("multiple")
+    if cached is not None:
+        return pd.read_pickle(cached[0]), pd.read_pickle(cached[1])
 
     DATA_DIR = simulation_input("multiple_leak")
     no_leak_dataset_file = prepared_input("no_leak_dataset_2018.pickle")
@@ -71,10 +70,10 @@ def read_multiple_leak_pressures():
                     multiple_leak_pressures[leak_type][leak_num][leak_id] = pressure
                     multiple_leak_demands[leak_type][leak_num][leak_id] = demand
 
-    with open(prepared_output("multiple_leak_pressures.pickle"), "wb") as f:
-        pickle.dump(multiple_leak_pressures, f)
-    with open(prepared_output("multiple_leak_demands.pickle"), "wb") as f:
-        pickle.dump(multiple_leak_demands, f)
+    if not any(multiple_leak_pressures.values()):
+        raise FileNotFoundError(f"No multiple-leak measurements in {DATA_DIR}")
+    save_pickle(prepared_output("multiple_leak_pressures.pickle"), multiple_leak_pressures)
+    save_pickle(prepared_output("multiple_leak_demands.pickle"), multiple_leak_demands)
     return multiple_leak_pressures, multiple_leak_demands
 
 
